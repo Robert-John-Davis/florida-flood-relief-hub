@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRAFT / MOCKUP] Website Sponsor Spotlight Card — Florida Flood Relief Initiative</title>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --slate: #1E3E62;
+      --orange: #FF6B00;
+      --orange-hover: #E05E00;
+      --sky: #F4F7FE;
+      --white: #FFFFFF;
+      --text-dark: #0B192C;
+      --text-muted: #4A5D78;
+      --border: #D8E2F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--sky);
+      color: var(--text-dark);
+      line-height: 1.5;
+      padding: 32px 20px 64px;
+    }
+
+    .draft-ribbon {
+      max-width: 1040px;
+      margin: 0 auto 28px;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 6px solid var(--orange);
+      border-radius: 10px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.12);
+    }
+
+    .draft-ribbon strong {
+      color: var(--orange);
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+    }
+
+    .draft-ribbon span {
+      font-size: 0.88rem;
+      color: #DCE6F5;
+    }
+
+    .page-header {
+      max-width: 1040px;
+      margin: 0 auto 28px;
+    }
+
+    .page-header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .mockup-grid {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .sponsor-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(11, 25, 44, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sponsor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(11, 25, 44, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #FFF0E5;
+      color: #C95100;
+      border: 1px solid #FFD2B3;
+    }
+
+    .tier-badge.slate {
+      background: #EAF0F8;
+      color: var(--slate);
+      border-color: #C9D8EC;
+    }
+
+    .draft-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-placeholder {
+      height: 82px;
+      border: 2px dashed #B9C8DF;
+      border-radius: 12px;
+      background: var(--sky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .logo-placeholder small {
+      font-weight: 400;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sponsor-card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .impact-box {
+      background: var(--sky);
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0 18px;
+    }
+
+    .impact-box .impact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate);
+      margin-bottom: 3px;
+    }
+
+    .impact-box .impact-text {
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .meta-row {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.18s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--slate);
+    }
+
+    .cta-btn.orange {
+      background: var(--orange);
+    }
+
+    .cta-btn.orange:hover {
+      background: var(--orange-hover);
+    }
+
+    .compliance-footer {
+      max-width: 1040px;
+      margin: 28px auto 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .compliance-footer strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-ribbon">
+    <strong>[DRAFT / MOCKUP — REVIEW BEFORE OFFERING]</strong>
+    <span>Gate: <code>HOLD_FOR_MONDAY_GO_LIVE</code> — Do not publish live or list unconfirmed partners until Monday Fiscal Sponsorship, Track B Insurance Rider &amp; FL Counsel sign-off.</span>
+  </div>
+
+  <header class="page-header">
+    <h1>Website Sponsor Spotlight Card — Partner Recognition Mockups</h1>
+    <p>Preview showing how supporting businesses are featured on the Florida Flood Relief Initiative portal (<code>squad_05</code> / <code>squad_02</code>). All partner names and metrics below are unconfirmed template placeholders.</p>
+  </header>
+
+  <main class="mockup-grid">
+    <!-- Card 1: Cooling Partner -->
+    <article class="sponsor-card">
+      <div>
+        <div class="card-top">
+          <span class="tier-badge">Cooling Partner</span>
+          <span class="draft-tag">Template A</span>
+        </div>
+        <div class="logo-placeholder">
+          [PARTNER LOGO PLACEHOLDER]
+          <small>SVG / PNG Transparent Logo (min 320px wide)</small>
+        </div>
+        <h2>[Cooling / HVAC Partner Name]</h2>
+        <p class="meta-row">Supporting Phase 1 portable stabilization &amp; commercial LGR dehumidification across Brevard staging hubs (Palm Bay, West Melbourne, Cocoa).</p>
+        <div class="impact-box">
+          <div class="impact-label">Program Alignment</div>
+          <div class="impact-text">Supports <strong>$1,500 Commercial LGR Dehumidifier</strong> &amp; <strong>$3,500 Mobile Cold-Chain Triage Kit</strong> deployments (DBPR Phase 1 compliant).</div>
+        </div>
+      </div>
+      <a href="#preview-only" class="cta-btn orange" onclick="return false;">Visit Partner Website (Preview) &rarr;</a>
+    </article>
+
+    <!-- Card 2: Fuel & Tow Partner -->
+    <article class="sponsor-card">
+      <div>
+        <div class="card-top">
+          <span class="tier-badge slate">Fuel &amp; Tow Partner</span>
+          <span class="draft-tag">Template B</span>
+        </div>
+        <div class="logo-placeholder">
+          [PARTNER LOGO PLACEHOLDER]
+          <small>SVG / PNG Transparent Logo (min 320px wide)</small>
+        </div>
+        <h2>[Fuel / Fleet / Sponsor-a-Tow Partner]</h2>
+        <p class="meta-row">Funding verified volunteer RV hauler routes into the 12/13-county declared Florida flood recovery footprint.</p>
+        <div class="impact-box">
+          <div class="impact-label">Program Alignment</div>
+          <div class="impact-text">Aligned to <strong>$250 Driver Fuel &amp; Tolls</strong> tier ($250–$500 per RV relocation) with 48-hour PII-scrubbed GPS route updates.</div>
+        </div>
+      </div>
+      <a href="#preview-only" class="cta-btn" onclick="return false;">View Partner &amp; Relief Impact (Preview) &rarr;</a>
+    </article>
+
+    <!-- Card 3: Local Community Relief Partner -->
+    <article class="sponsor-card">
+      <div>
+        <div class="card-top">
+          <span class="tier-badge">Relief Partner</span>
+          <span class="draft-tag">Template C</span>
+        </div>
+        <div class="logo-placeholder">
+          [LOCAL BREVARD BUSINESS LOGO]
+          <small>Restaurant / Retail / Hardware Partner</small>
+        </div>
+        <h2>[Local Brevard Business Name]</h2>
+        <p class="meta-row">Hosting a Florida Chapter 496 compliant POS checkout add-on / Counter QR drive for flood-displaced families.</p>
+        <div class="impact-box">
+          <div class="impact-label">Program Alignment</div>
+          <div class="impact-text">Supports <strong>$1,250 6-Tote Move-In Kits</strong> for 15-point QA-inspected emergency RV placements.</div>
+        </div>
+      </div>
+      <a href="#preview-only" class="cta-btn" onclick="return false;">See Participating Locations (Preview) &rarr;</a>
+    </article>
+  </main>
+
+  <footer class="compliance-footer">
+    <strong>Compliance &amp; Disclosure Notice (`HOLD_FOR_MONDAY_GO_LIVE`):</strong> Disaster Relief and Energy Equity Foundation — Florida Flood Relief Initiative (v2.4.0). Contributions and Commercial Co-Venturer (CCV) promotions are subject to active Fiscal Sponsorship confirmation, <strong>FDACS-10100</strong> registration, and prior written consent under <strong>Fla. Stat. &sect; 496.414</strong>. Zero uncoordinated deployment; referrals strictly via United Way Space Coast (ESF 15) / EmergencyRV.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRAFT / MOCKUP] Business Partner Promo Previews</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header class="bg-[var(--card)] border-b border-[var(--border)] sticky top-0 z-20 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-sm font-bold">Business Partner Promotion &amp; Thank-You Mockups (4 Templates)</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">[DRAFT / MOCKUP — HOLD_FOR_MONDAY_GO_LIVE] · Review before offering to businesses</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button onclick="showMockup(1)" id="btn1" class="m-btn px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">1. Website Sponsor Card</button>
+        <button onclick="showMockup(2)" id="btn2" class="m-btn px-3 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold">2. Social Shoutout</button>
+        <button onclick="showMockup(3)" id="btn3" class="m-btn px-3 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold">3. Counter QR Flyer</button>
+        <button onclick="showMockup(4)" id="btn4" class="m-btn px-3 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold">4. Receipt &amp; Badge</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4">
+    <!-- MOCKUP 1: WEBSITE SPONSOR CARD -->
+    <section id="m1" class="m-panel space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white text-[#0B192C] border border-[#D8E2F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-[#FFF0E5] text-[#C95100] border border-[#FFD2B3]">Cooling Partner</span>
+              <span class="text-[11px] font-bold text-[#4A5D78]">Template A</span>
+            </div>
+            <div class="h-20 border-2 border-dashed border-[#B9C8DF] rounded-xl bg-[#F4F7FE] grid place-items-center text-center text-xs font-semibold text-[#1E3E62] mb-3">[PARTNER LOGO PLACEHOLDER]</div>
+            <h2 class="text-base font-bold mb-1">[Cooling / HVAC Partner Name]</h2>
+            <p class="text-xs text-[#4A5D78] mb-3">Supporting Phase 1 portable stabilization &amp; commercial LGR dehumidification across Brevard staging hubs (Palm Bay, West Melbourne, Cocoa).</p>
+            <div class="bg-[#F4F7FE] border-l-4 border-[#FF6B00] rounded-md p-2.5 text-xs mb-4">
+              <div class="text-[10px] font-bold uppercase text-[#1E3E62]">Program Alignment</div>
+              <div>Supports <strong>$1,500 LGR Dehumidifier</strong> &amp; <strong>$3,500 Cold-Chain Kit</strong> deployments.</div>
+            </div>
+          </div>
+          <div class="w-full py-2.5 rounded-lg bg-[#FF6B00] text-white text-center text-xs font-bold">Visit Partner Website (Preview) →</div>
+        </div>
+
+        <div class="bg-white text-[#0B192C] border border-[#D8E2F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-[#EAF0F8] text-[#1E3E62] border border-[#C9D8EC]">Fuel &amp; Tow Partner</span>
+              <span class="text-[11px] font-bold text-[#4A5D78]">Template B</span>
+            </div>
+            <div class="h-20 border-2 border-dashed border-[#B9C8DF] rounded-xl bg-[#F4F7FE] grid place-items-center text-center text-xs font-semibold text-[#1E3E62] mb-3">[PARTNER LOGO PLACEHOLDER]</div>
+            <h2 class="text-base font-bold mb-1">[Fuel / Fleet / Sponsor-a-Tow]</h2>
+            <p class="text-xs text-[#4A5D78] mb-3">Funding verified volunteer RV hauler routes into the 12/13-county declared Florida flood recovery footprint.</p>
+            <div class="bg-[#F4F7FE] border-l-4 border-[#FF6B00] rounded-md p-2.5 text-xs mb-4">
+              <div class="text-[10px] font-bold uppercase text-[#1E3E62]">Program Alignment</div>
+              <div>Aligned to <strong>$250 Driver Fuel &amp; Tolls</strong> tier with 48-hr PII-scrubbed route updates.</div>
+            </div>
+          </div>
+          <div class="w-full py-2.5 rounded-lg bg-[#0B192C] text-white text-center text-xs font-bold">View Partner Impact (Preview) →</div>
+        </div>
+
+        <div class="bg-white text-[#0B192C] border border-[#D8E2F0] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-[#FFF0E5] text-[#C95100] border border-[#FFD2B3]">Relief Partner</span>
+              <span class="text-[11px] font-bold text-[#4A5D78]">Template C</span>
+            </div>
+            <div class="h-20 border-2 border-dashed border-[#B9C8DF] rounded-xl bg-[#F4F7FE] grid place-items-center text-center text-xs font-semibold text-[#1E3E62] mb-3">[LOCAL BREVARD BUSINESS LOGO]</div>
+            <h2 class="text-base font-bold mb-1">[Local Brevard Business Name]</h2>
+            <p class="text-xs text-[#4A5D78] mb-3">Hosting a Florida Chapter 496 compliant POS checkout add-on / Counter QR drive for flood-displaced families.</p>
+            <div class="bg-[#F4F7FE] border-l-4 border-[#FF6B00] rounded-md p-2.5 text-xs mb-4">
+              <div class="text-[10px] font-bold uppercase text-[#1E3E62]">Program Alignment</div>
+              <div>Supports <strong>$1,250 6-Tote Move-In Kits</strong> for QA-inspected emergency RV placements.</div>
+            </div>
+          </div>
+          <div class="w-full py-2.5 rounded-lg bg-[#0B192C] text-white text-center text-xs font-bold">See Participating Locations →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 2: SOCIAL THANK YOU SHOUTOUT -->
+    <section id="m2" class="m-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="rounded-2xl p-7 text-white relative overflow-hidden shadow-lg aspect-square flex flex-col justify-between" style="background: linear-gradient(155deg, #0B192C 0%, #122845 65%, #1E3E62 100%);">
+          <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-[#FFD1AE]">
+            <span>Florida Flood Relief Initiative</span>
+            <span>Brevard &amp; 12/13 FL Counties</span>
+          </div>
+          <div>
+            <span class="inline-block bg-[#FF6B00] text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded mb-3">Community Relief Partner</span>
+            <h2 class="text-2xl font-extrabold leading-tight mb-4">Thank You, [Partner Business Name]!</h2>
+            <div class="bg-white/10 border border-white/20 rounded-xl p-4 grid grid-cols-3 items-center gap-2 text-center mb-3">
+              <div class="bg-white text-[#0B192C] rounded-lg p-2.5 text-xs font-bold">Florida Flood Relief</div>
+              <div class="text-xl font-extrabold text-[#FF6B00]">+</div>
+              <div class="bg-white text-[#0B192C] rounded-lg p-2.5 text-xs font-bold">[Partner Logo]</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-2.5 py-1 rounded-full bg-[#FF6B00]/20 border border-[#FF6B00]/50">$250 Driver Fuel</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#FF6B00]/20 border border-[#FF6B00]/50">$1,250 6-Tote Kit</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#FF6B00]/20 border border-[#FF6B00]/50">$1,500 LGR Dehumidifier</span>
+            </div>
+          </div>
+          <div class="border-t border-white/20 pt-3 flex items-center justify-between text-xs">
+            <span class="text-[#DCE6F5]">Palm Bay · West Melbourne · Cocoa</span>
+            <span class="bg-white text-[#0B192C] px-2.5 py-1 rounded font-extrabold">Text <span class="text-[#FF6B00]">SEND HELP</span> to 727727</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">Copyable Social Caption Template</h3>
+          <pre class="whitespace-pre-wrap text-xs bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 leading-relaxed">[DRAFT] Huge thank you to @[PartnerHandle] in [City, FL] for stepping up as an Official Community Relief Partner for the Florida Flood Relief Initiative!
+
+Your support helps move QA-inspected emergency RV loaner units, $1,250 6-tote move-in kits, and commercial LGR dehumidifiers from our Brevard staging hubs to verified flood-displaced families across 12/13 declared Florida counties.
+
+• Text SEND HELP to 727727
+• Check employer match via Double the Donation on our portal!</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 3: COUNTER QR FLYER & 4x6 TENT CARD -->
+    <section id="m3" class="m-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white text-[#0B192C] border border-[#D2DFEE] rounded-2xl overflow-hidden shadow">
+          <div class="bg-[#0B192C] text-white p-6 border-b-4 border-[#FF6B00]">
+            <span class="inline-block bg-[#FF6B00] text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-2">[DRAFT 8.5×11 COUNTER FLYER]</span>
+            <h2 class="text-xl font-extrabold">Round Up or Scan to Support Florida Flood Relief</h2>
+            <p class="text-xs text-[#DCE6F5] mt-1">Helping flood-displaced families across Brevard &amp; 12/13 declared Florida counties.</p>
+          </div>
+          <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-5 items-center">
+            <div class="sm:col-span-2 space-y-3 text-xs">
+              <div class="bg-[#FFF3EA] border-l-4 border-[#FF6B00] rounded p-3">
+                <div class="font-bold text-[#B84A00]">Business Match Callout: [Partner Name]</div>
+                <div>Matching customer round-ups 1:1 up to $____ (requires Written CCV Consent).</div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="bg-[#F4F7FE] p-2 rounded border border-[#D2DFEE]"><strong>$250 Tier:</strong> Volunteer Driver Fuel &amp; Tolls</div>
+                <div class="bg-[#F4F7FE] p-2 rounded border border-[#D2DFEE]"><strong>$1,250 Kit:</strong> Complete 6-Tote Move-In Kit</div>
+                <div class="bg-[#F4F7FE] p-2 rounded border border-[#D2DFEE]"><strong>$1,500 Tier:</strong> Commercial LGR Dehumidifier</div>
+              </div>
+              <div class="bg-[#1E3E62] text-white p-2.5 rounded-lg text-center font-bold">Text <span class="text-[#FFD1AE]">SEND HELP</span> to <span class="text-[#FFD1AE]">727727</span></div>
+            </div>
+            <div class="border-2 border-dashed border-[#1E3E62] rounded-xl p-3 text-center bg-[#F4F7FE]">
+              <svg viewBox="0 0 100 100" class="w-28 h-28 mx-auto mb-1.5">
+                <rect width="100" height="100" fill="#FFFFFF"/>
+                <rect x="6" y="6" width="28" height="28" fill="#0B192C"/><rect x="11" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="15" width="10" height="10" fill="#0B192C"/>
+                <rect x="66" y="6" width="28" height="28" fill="#0B192C"/><rect x="71" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="75" y="15" width="10" height="10" fill="#0B192C"/>
+                <rect x="6" y="66" width="28" height="28" fill="#0B192C"/><rect x="11" y="71" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="75" width="10" height="10" fill="#0B192C"/>
+                <rect x="40" y="40" width="20" height="20" fill="#0B192C"/><rect x="45" y="45" width="10" height="10" fill="#FF6B00"/>
+              </svg>
+              <div class="text-[11px] font-bold">[QR PLACEHOLDER]<br/>Direct 501(c)(3) Portal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white text-[#0B192C] border-2 border-[#0B192C] rounded-2xl overflow-hidden shadow max-w-sm mx-auto w-full">
+          <div class="bg-[#0B192C] text-white p-4 text-center border-b-4 border-[#FF6B00]">
+            <span class="inline-block bg-[#FF6B00] text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-1">[DRAFT 4×6 TENT CARD]</span>
+            <h3 class="text-base font-extrabold">Round Up or Scan to Support Florida Flood Relief</h3>
+          </div>
+          <div class="p-5 text-center space-y-3 text-xs">
+            <div class="font-bold text-[#1E3E62]">Proudly Hosted by [Partner Business Name]</div>
+            <div class="inline-block p-2.5 border-2 border-dashed border-[#1E3E62] rounded-xl bg-[#F4F7FE]">
+              <svg viewBox="0 0 100 100" class="w-24 h-24">
+                <rect width="100" height="100" fill="#FFFFFF"/>
+                <rect x="6" y="6" width="28" height="28" fill="#0B192C"/><rect x="11" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="15" width="10" height="10" fill="#0B192C"/>
+                <rect x="66" y="6" width="28" height="28" fill="#0B192C"/><rect x="71" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="75" y="15" width="10" height="10" fill="#0B192C"/>
+                <rect x="6" y="66" width="28" height="28" fill="#0B192C"/><rect x="11" y="71" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="75" width="10" height="10" fill="#0B192C"/>
+                <rect x="40" y="40" width="20" height="20" fill="#0B192C"/><rect x="45" y="45" width="10" height="10" fill="#FF6B00"/>
+              </svg>
+            </div>
+            <div class="bg-[#FF6B00] text-white font-extrabold py-2 rounded-lg">Text SEND HELP to 727727</div>
+            <p class="text-[#4A5D78]">Scan QR for a 501(c)(3) tax receipt or ask your cashier to add $1 / $5 at checkout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 4: RECEIPT & BADGE -->
+    <section id="m4" class="m-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">1. Digital Partner Thank-You Badge</h3>
+          <div class="rounded-2xl p-6 text-white text-center border-2 border-[#FF6B00]" style="background: linear-gradient(140deg, #0B192C 0%, #1E3E62 100%);">
+            <span class="inline-block bg-[#FF6B00] text-[10px] font-extrabold uppercase px-3 py-1 rounded-full mb-3">[DRAFT] Verified Partner Badge</span>
+            <h4 class="text-lg font-extrabold mb-2">Official Community Relief Partner — Florida Flood Relief Initiative</h4>
+            <p class="text-xs text-[#DCE6F5] mb-3">Supporting QA-inspected emergency RV housing, $1,250 6-tote kits, and portable climate stabilization.</p>
+            <div class="bg-white/10 rounded-lg p-2.5 text-xs">Partner: <strong>[Partner Business Name]</strong> · Text <strong>SEND HELP</strong> to <strong>727727</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">2. Thermal / Digital POS Receipt Footer</h3>
+          <div class="bg-[#FCFDFD] text-[#111827] border border-dashed border-[#9EB1C9] rounded-lg p-5 font-mono text-xs max-w-sm mx-auto">
+            <div class="text-center font-bold">[PARTNER BUSINESS NAME]<br/>[Brevard City, FL]<br/>[DRAFT RECEIPT PREVIEW]</div>
+            <div class="border-t border-dashed border-gray-400 my-3"></div>
+            <div class="flex justify-between"><span>Purchase Subtotal</span><span>$24.55</span></div>
+            <div class="flex justify-between"><span>FL Flood Relief (Non-Tax)</span><span>$0.45</span></div>
+            <div class="flex justify-between font-bold"><span>TOTAL</span><span>$25.00</span></div>
+            <div class="border-t border-dashed border-gray-400 my-3"></div>
+            <div class="text-center text-[11px] leading-snug">
+              <strong>THANK YOU FOR SUPPORTING<br/>FLORIDA FLOOD RELIEF INITIATIVE</strong><br/>Text SEND HELP to 727727<br/><br/>
+              TAX NOTICE: POS register round-ups settled by merchant are NOT individual IRS 501(c)(3) tax receipts. For a direct tax-deductible receipt, donate via our portal QR.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showMockup(n) {
+      document.querySelectorAll('.m-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('m' + n).classList.remove('hidden');
+      document.querySelectorAll('.m-btn').forEach(b => {
+        b.className = 'm-btn px-3 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold';
+      });
+      document.getElementById('btn' + n).className = 'm-btn px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
+    }
+  </script>
+</body>
+</html>

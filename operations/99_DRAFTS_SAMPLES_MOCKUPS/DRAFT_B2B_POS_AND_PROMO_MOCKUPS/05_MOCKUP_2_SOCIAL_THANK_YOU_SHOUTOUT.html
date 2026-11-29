@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRAFT / MOCKUP] Social Media Thank-You Shoutout — Florida Flood Relief Initiative</title>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --slate: #1E3E62;
+      --orange: #FF6B00;
+      --sky: #F4F7FE;
+      --white: #FFFFFF;
+      --border: #D6E1F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--sky);
+      color: var(--navy);
+      padding: 32px 20px 64px;
+      line-height: 1.5;
+    }
+
+    .draft-banner {
+      max-width: 980px;
+      margin: 0 auto 28px;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 6px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 0.9rem;
+    }
+
+    .draft-banner strong { color: var(--orange); }
+
+    .layout {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* 1:1 Social Graphic Canvas */
+    .social-canvas {
+      background: linear-gradient(155deg, var(--navy) 0%, #122845 65%, var(--slate) 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(11, 25, 44, 0.22);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 18px;
+      right: -46px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 52px;
+      transform: rotate(35deg);
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .canvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .initiative-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFD1AE;
+    }
+
+    .thank-you-headline {
+      margin: 18px 0 14px;
+    }
+
+    .thank-you-headline .kicker {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .thank-you-headline h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .co-brand-strip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .brand-slot {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .brand-plus {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .impact-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .impact-pill {
+      background: rgba(255, 107, 0, 0.16);
+      border: 1px solid rgba(255, 107, 0, 0.5);
+      color: #FFE4D1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .canvas-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #DCE6F5;
+    }
+
+    .sms-callout {
+      background: var(--white);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .sms-callout span { color: var(--orange); }
+
+    /* Caption Panel */
+    .caption-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.06);
+    }
+
+    .caption-panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .caption-panel p.sub {
+      font-size: 0.86rem;
+      color: #4A5D78;
+      margin-bottom: 14px;
+    }
+
+    .caption-box {
+      background: var(--sky);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #E05E00; }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #4A5D78;
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    <strong>[DRAFT / MOCKUP — REVIEW BEFORE OFFERING]</strong> — Social Media Thank-You Shoutout Graphic &amp; Caption Template (<code>HOLD_FOR_MONDAY_GO_LIVE</code>). Zero unverified partner claims or survivor PII.
+  </div>
+
+  <main class="layout">
+    <!-- Left: 1:1 Social Graphic -->
+    <section class="social-canvas" aria-label="Co-Branded Social Media Thank-You Graphic">
+      <div class="watermark">DRAFT MOCKUP</div>
+
+      <div class="canvas-header">
+        <span class="initiative-tag">Florida Flood Relief Initiative</span>
+        <span class="initiative-tag">Brevard &amp; 12/13 FL Counties</span>
+      </div>
+
+      <div>
+        <div class="thank-you-headline">
+          <span class="kicker">Community Relief Partner</span>
+          <h2>Thank You, [Partner Business Name]!</h2>
+        </div>
+
+        <div class="co-brand-strip">
+          <div class="brand-slot">Florida Flood Relief<br /><small>Disaster Relief &amp; Energy Equity</small></div>
+          <div class="brand-plus">+</div>
+          <div class="brand-slot">[Partner Logo]<br /><small>[Partner City, FL]</small></div>
+        </div>
+
+        <div class="impact-pill-row">
+          <span class="impact-pill">$250 Driver Fuel &amp; Tolls</span>
+          <span class="impact-pill">$1,250 6-Tote Move-In Kit</span>
+          <span class="impact-pill">$1,500 LGR Dehumidifier</span>
+        </div>
+      </div>
+
+      <div class="canvas-footer">
+        <span>Staged in Palm Bay &bull; West Melbourne &bull; Cocoa</span>
+        <span class="sms-callout">Text <span>SEND HELP</span> to 727727</span>
+      </div>
+    </section>
+
+    <!-- Right: Copyable Social Caption -->
+    <aside class="caption-panel">
+      <h3>Copyable Social Caption Template</h3>
+      <p class="sub">Use on Instagram, Facebook, LinkedIn, and Nextdoor after Monday Go-Live + Written CCV Consent.</p>
+
+      <div class="caption-box" id="socialCaption">[DRAFT] Huge thank you to @[PartnerHandle] in [City, FL] for stepping up as an Official Community Relief Partner for the Florida Flood Relief Initiative!
+
+Your support helps move 15-point QA-inspected emergency RV loaner units, $1,250 6-tote move-in kits, and commercial LGR dehumidifiers from our Brevard staging hubs (Palm Bay, West Melbourne, Cocoa) to verified flood-displaced families across 12/13 declared Florida counties.
+
+Want to help?
+- Text SEND HELP to 727727
+- Check if your employer matches gifts 1:1 or 2:1 via Double the Donation on our portal!
+
+[Disclosures: Operated via Fiscal Sponsor (501(c)(3)) | FDACS-10100 | Referrals strictly via United Way Space Coast ESF 15 &amp; EmergencyRV.]</div>
+
+      <button class="copy-btn" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('socialCaption').innerText)">Copy Draft Caption</button>
+
+      <p class="note"><strong>Privacy Shield Reminder:</strong> Never tag or show survivor faces, license plates, or street addresses in partner shoutout posts.</p>
+    </aside>
+  </main>
+</body>
+</html>

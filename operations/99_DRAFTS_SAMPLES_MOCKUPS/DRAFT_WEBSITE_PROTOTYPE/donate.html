@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate &amp; Corporate Match | Florida Flood Relief Initiative [DRAFT]</title>
+  <meta name="description" content="Pre-launch donation and Double the Donation corporate match prototype for the Florida Flood Relief Initiative. Segregated restricted funds and 48-hour PII-scrubbed donor stewardship.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pre-Launch Gate Banner -->
+  <div class="draft-gate-banner" role="region" aria-label="Pre-Launch Status Notice">
+    <div class="draft-gate-inner">
+      <div>
+        <span class="draft-badge">DRAFT — HOLD FOR MONDAY GO-LIVE</span>
+        <span>Pre-launch donation prototype pending Fiscal Sponsorship, Track B Insurance Rider &amp; Florida Counsel Sign-Off. Live payment &amp; SMS solicitation are disabled.</span>
+      </div>
+      <span class="draft-gate-meta">FDACS-10100 | IRS PUB 3833 | PRE-LAUNCH</span>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Florida Flood Relief Initiative Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="8" fill="#0B192C"/>
+          <path d="M8 22L20 11L32 22" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 20V30H28V20" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 30V24H23V30" stroke="#FDBA74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Disaster Relief &amp; Energy Equity Foundation</span>
+          <span class="brand-subtitle">Donate &amp; Corporate Matching Engine (Draft Prototype)</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Relief Hub</a>
+        <a href="#donation-meter-section" class="nav-link">Fund Meter</a>
+        <a href="#dtd-section" class="nav-link">Employer Match</a>
+        <a href="#tiers-section" class="nav-link">3-Tier Stewardship</a>
+        <a href="donate.html" class="nav-link nav-cta active" aria-current="page">Donate &amp; Match</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">Squad 03 &bull; Squad 06 &bull; Restricted Fund Segregation</p>
+          <h1>Fund Restricted Flood Stabilization &amp; Verified RV Relief</h1>
+          <p class="hero-lead">
+            100% of restricted gifts are tracked by fund category under IRS Pub 3833 &amp; Accountable Plan rules, paired with our <strong>48-hour PII-scrubbed donor stewardship loop</strong> and <strong>Double the Donation</strong> employer matching.
+          </p>
+          <div class="hero-actions">
+            <a href="#donation-meter-section" class="btn btn-primary">Test Fund Meter Simulator</a>
+            <a href="#dtd-section" class="btn btn-outline-light">Preview Employer Match</a>
+            <a href="index.html" class="btn btn-outline-light">&larr; Back to 5-Portal Hub</a>
+          </div>
+        </div>
+
+        <aside class="hero-status-card" aria-label="Live Donation Baseline">
+          <p class="hero-status-title">Verified Live Ledger Baseline</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-value accent" id="donate-hero-live">$0</span>
+              <span class="stat-label">Verified Live Raised</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">$150,000</span>
+              <span class="stat-label">Wave 1 Preview Target</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">48 Hours</span>
+              <span class="stat-label">Asset Stewardship Loop</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">$1,250</span>
+              <span class="stat-label">6-Tote Move-In Unit</span>
+            </div>
+          </div>
+          <p class="hero-status-note">
+            <strong>Factuality Lock:</strong> Live raised is initialized at <code>$0</code> (<code>Pre-Launch Draft — HOLD_FOR_MONDAY_GO_LIVE</code>). Use the Preview Simulator below to test meter behavior.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Real-Time Donation & Match Meter + Preview Simulator -->
+    <section class="section" id="donation-meter-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 05 &amp; Squad 06 &bull; Segregated Fund Tracking</p>
+          <h2>Real-Time Donation &amp; Match Meter</h2>
+          <p>Tracks progress across the three restricted relief buckets against the Wave 1 <strong>$150,000</strong> operational target.</p>
+        </div>
+
+        <article class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <span class="badge badge-success" id="meter-mode-badge">LIVE VERIFIED BASELINE: $0 (PRE-LAUNCH DRAFT)</span>
+              <h3 style="margin: 8px 0 0;">
+                <span id="meter-total-display">$0</span>
+                <span style="font-weight: 500; font-size: 1rem; color: var(--text-muted);">raised of $150,000 Wave 1 target (<span id="meter-pct-display">0%</span>)</span>
+              </h3>
+            </div>
+            <span class="badge badge-steel" id="meter-match-estimate">Employer Match Preview: $0</span>
+          </div>
+
+          <div class="meter-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="150000" aria-valuenow="0" id="meter-progressbar" aria-label="Donation progress toward $150,000 target">
+            <div class="meter-seg-relocation" id="meter-seg-relocation" style="width: 0%;"></div>
+            <div class="meter-seg-hardware" id="meter-seg-hardware" style="width: 0%;"></div>
+            <div class="meter-seg-totes" id="meter-seg-totes" style="width: 0%;"></div>
+          </div>
+
+          <div class="meter-legend">
+            <div class="meter-legend-item">
+              <div style="font-size: 0.84rem; color: var(--text-muted);">
+                <span class="legend-dot" style="background-color: var(--navy);"></span>
+                <strong>Volunteer Driver Relocation Fund (Restricted)</strong>
+              </div>
+              <div style="font-size: 1.25rem; font-weight: 700; margin-top: 6px;" id="fund-relocation-amount">$0</div>
+              <div style="font-size: 0.8rem; color: var(--text-light);">Fuel, tolls, GSA-capped $166/night Brevard lodging (35% allocation)</div>
+            </div>
+
+            <div class="meter-legend-item">
+              <div style="font-size: 0.84rem; color: var(--text-muted);">
+                <span class="legend-dot" style="background-color: var(--steel);"></span>
+                <strong>Hardware Procurement Fund (Restricted)</strong>
+              </div>
+              <div style="font-size: 1.25rem; font-weight: 700; margin-top: 6px;" id="fund-hardware-amount">$0</div>
+              <div style="font-size: 0.8rem; color: var(--text-light);">Commercial LGR dehumidifiers, spot coolers, generators (40% allocation)</div>
+            </div>
+
+            <div class="meter-legend-item">
+              <div style="font-size: 0.84rem; color: var(--text-muted);">
+                <span class="legend-dot" style="background-color: var(--orange);"></span>
+                <strong>Move-In Kits ($1,250 6-Tote Unit Budget)</strong>
+              </div>
+              <div style="font-size: 1.25rem; font-weight: 700; margin-top: 6px;" id="fund-totes-amount">$0</div>
+              <div style="font-size: 0.8rem; color: var(--text-light);"><span id="fund-totes-units">0</span> complete 6-tote kits funded (25% allocation)</div>
+            </div>
+          </div>
+
+          <!-- Interactive Preview Simulator -->
+          <div class="simulator-box" role="region" aria-label="Founder Preview Simulator">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+              <strong>[PREVIEW SIMULATOR] Test Meter &amp; Fund Breakdown (Non-Live)</strong>
+              <span style="font-size: 0.82rem; color: var(--warning);">Does not alter verified $0 live baseline</span>
+            </div>
+            <div class="simulator-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-preset-0">Reset to $0 Live</button>
+              <button type="button" class="btn btn-navy btn-sm" id="sim-preset-1">Simulate $15,000 Seed</button>
+              <button type="button" class="btn btn-navy btn-sm" id="sim-preset-2">Simulate $50,000 Match Surge</button>
+              <label for="sim-custom-amount" class="sr-only">Custom simulation amount</label>
+              <input type="number" id="sim-custom-amount" min="0" max="500000" step="250" placeholder="Custom $" style="width: 120px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border-strong);">
+              <button type="button" class="btn btn-primary btn-sm" id="sim-apply-btn">Apply Preview</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-reset-btn">Clear</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Double the Donation Employer Match Widget Preview -->
+    <section class="section section-alt" id="dtd-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 05 &bull; Corporate Matching Engine</p>
+          <h2>Double the Donation Employer Match Preview</h2>
+          <p>Runs in <strong>DRAFT / PREVIEW</strong> mode (Essentials / Standard integration preview, zero live API calls). Search an employer to see how corporate gift matching multiplies restricted funds.</p>
+        </div>
+
+        <article class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span class="badge badge-warning">DRAFT / PREVIEW MODE — ZERO LIVE API CALLS</span>
+            <span style="font-size: 0.84rem; color: var(--text-muted);">Integration Target: Double the Donation (Essentials / Standard)</span>
+          </div>
+
+          <form id="dtd-search-form" class="form-grid" style="align-items: end;" novalidate>
+            <div class="form-field">
+              <label for="dtd-employer-input">Search Employer Name</label>
+              <input type="text" id="dtd-employer-input" placeholder="Try: AAON, Generac, Marriott, Hilton, Home Depot, L3Harris..." autocomplete="off">
+            </div>
+            <div class="form-field" style="flex-direction: row; gap: 10px; align-items: center;">
+              <button type="submit" class="btn btn-primary" id="dtd-search-btn">Check Match Eligibility</button>
+              <button type="button" class="btn btn-secondary" id="dtd-sample-btn">Try &ldquo;AAON&rdquo;</button>
+            </div>
+          </form>
+
+          <div id="dtd-results" class="card-subtle" style="margin-top: 18px;" aria-live="polite">
+            <p style="margin: 0; color: var(--text-muted);">Enter an employer name above to preview matching-gift guidance (e.g., <code>AAON</code> 2:1 employee match, <code>Generac</code>, <code>Marriott</code>, <code>Home Depot</code>, or <code>L3Harris</code>).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3-Tier Crowdfunding & 48-Hour Stewardship Loop -->
+    <section class="section" id="tiers-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 03 &amp; Squad 06 &bull; 48-Hour Stewardship</p>
+          <h2>3-Tier Crowdfunding &amp; 48-Hour PII-Scrubbed Stewardship Loop</h2>
+          <p>Every tier links your contribution directly to a verified field asset within 48 hours of deployment—with strict Privacy Shield scrubbing (zero survivor names or street addresses).</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card tier-card" id="tier-card-250">
+            <div>
+              <span class="badge badge-navy">Restricted: Relocation Fund</span>
+              <div class="tier-amount" style="margin-top: 10px;">$250</div>
+              <h3 style="margin: 4px 0 8px;">Driver Fuel &amp; Tolls</h3>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Funds one volunteer tow relocation haul under IRS Accountable Plan audit rules.</p>
+              <p style="margin: 10px 0 0; font-size: 0.86rem; color: var(--steel);"><strong>48-Hr Loop:</strong> Matches donor to verified GPS tow route and fuel manifest of volunteer driver (PII-scrubbed).</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm tier-select-btn" data-tier="250" id="select-tier-250">Preview $250 Pledge</button>
+          </article>
+
+          <article class="card tier-card" id="tier-card-1500">
+            <div>
+              <span class="badge badge-steel">Restricted: Hardware Fund</span>
+              <div class="tier-amount" style="margin-top: 10px;">$1,500</div>
+              <h3 style="margin: 4px 0 8px;">Commercial LGR Dehumidifier</h3>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Deploys a commercial low-grain refrigerant dehumidifier for active flood &amp; mold stabilization.</p>
+              <p style="margin: 10px 0 0; font-size: 0.86rem; color: var(--steel);"><strong>48-Hr Loop:</strong> Matches donor to photo and active county/ZIP deployment coordinates of the specific LGR unit.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm tier-select-btn" data-tier="1500" id="select-tier-1500">Preview $1,500 Pledge</button>
+          </article>
+
+          <article class="card tier-card" id="tier-card-3500">
+            <div>
+              <span class="badge badge-orange">Restricted: Hardware &amp; Triage</span>
+              <div class="tier-amount" style="margin-top: 10px;">$3,500</div>
+              <h3 style="margin: 4px 0 8px;">Mobile Cold-Chain Triage Kit</h3>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Supports field hub cold-chain preservation and emergency stabilization triage for food &amp; medical needs.</p>
+              <p style="margin: 10px 0 0; font-size: 0.86rem; color: var(--steel);"><strong>48-Hr Loop:</strong> Matches donor to mobile cold-chain triage kit operating at a Brevard field staging hub.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm tier-select-btn" data-tier="3500" id="select-tier-3500">Preview $3,500 Pledge</button>
+          </article>
+        </div>
+
+        <div id="tier-preview-output" class="card-subtle" style="margin-top: 20px;" aria-live="polite">
+          <strong>48-Hour Donor Stewardship Preview:</strong> Select any tier above to preview the Squad 03 / Squad 06 stewardship timeline and draft payload (no live payment processing).
+        </div>
+      </div>
+    </section>
+
+    <!-- SMS Shortcode CTA -->
+    <section class="section section-alt" id="sms-section">
+      <div class="container">
+        <div class="sms-box">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <p class="hero-kicker" style="margin-bottom: 8px;">Squad 13 &bull; Mobile Giving &amp; Intake</p>
+              <h2 style="color: #FFFFFF; margin: 0 0 12px;">Text SEND HELP to 727727</h2>
+              <p style="color: #E2E8F0; margin: 0 0 16px;">Preview the three SMS micro-engagement flows scheduled for activation after Monday Go-Live:</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <button type="button" class="btn btn-primary btn-sm" id="sms-flow-1">Flow 1: Need Shelter / Video Intake</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="sms-flow-2">Flow 2: Volunteer Driver / 6-Tote</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="sms-flow-3">Flow 3: 1-Click Donate + Match</button>
+              </div>
+            </div>
+            <div class="sms-preview-screen" id="sms-preview-output" aria-live="polite">
+              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #FDBA74; margin-bottom: 6px;">
+                [PRE-LAUNCH PREVIEW — SHORTCODE ACTIVATES AFTER MONDAY GO-LIVE]
+              </div>
+              <p style="margin: 0 0 8px;"><strong>Flow 3 — 1-Click Donate + Double the Donation:</strong></p>
+              <p style="margin: 0; color: #E2E8F0;">Delivers a mobile 1-click checkout link with Double the Donation employer match pre-selected and restricted fund routing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Privacy, Legal & Compliance Disclaimers -->
+    <section class="section" id="compliance-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 07 &bull; Donor &amp; Regulatory Disclosures</p>
+          <h2>Privacy, Legal &amp; Compliance Disclaimers</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Solicitation, Licensing &amp; Charter</h3>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); display: grid; gap: 8px;">
+              <li><strong>Pre-Launch Gate (<code>HOLD_FOR_MONDAY_GO_LIVE</code>):</strong> Pending Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-Off. No live financial solicitation is active on this draft page.</li>
+              <li><strong>FDACS-10100 &amp; Charleston Principles:</strong> Digital crowdfunding &amp; Florida charitable solicitation disclosures aligned with Chapter 496, F.S.</li>
+              <li><strong>Dual-Branch Charter:</strong> Branch 1 (Immediate Disaster Response) &amp; Branch 2 (Permanent National Energy Equity aligned with HHS LIHEAP &amp; DOE WAP).</li>
+              <li><strong>Zero Uncoordinated Deployment:</strong> All deployments match verified referrals from United Way Space Coast (ESF 15) / EmergencyRV / 211 Brevard / Florida VOAD.</li>
+              <li><strong>Phase 1 DBPR Boundary &amp; 15-Point RV QA:</strong> Portable stabilization gear only (no permanent central HVAC, breaker drops, or sewer taps without FL DBPR Class A/B). All RVs require a <strong>15-point RV QA inspection</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Strict Do-Not-Donate List (8 Prohibited Items)</h3>
+            <p style="margin: 0 0 10px; color: var(--text-muted); font-size: 0.92rem;">Physical supply drives at Brevard Staging Hubs cannot accept any of the following 8 items:</p>
+            <div class="do-not-donate-grid">
+              <div class="dnd-item">1. NO used clothing</div>
+              <div class="dnd-item">2. NO loose bedding</div>
+              <div class="dnd-item">3. NO used furniture</div>
+              <div class="dnd-item">4. NO standard household TP</div>
+              <div class="dnd-item">5. NO powder detergents</div>
+              <div class="dnd-item">6. NO glass containers</div>
+              <div class="dnd-item">7. NO opened / expired goods</div>
+              <div class="dnd-item">8. NO bleach inside sealed buckets</div>
+            </div>
+            <p style="margin: 14px 0 0; font-size: 0.86rem; color: var(--text-muted);">
+              <strong>IRS Pub 3833 &amp; Privacy Shield:</strong> Indefinite Charitable Class across Central, East Central &amp; South Florida. Zero survivor PII in public stewardship updates.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Disaster Relief &amp; Energy Equity Foundation</h3>
+        <p style="margin: 0;">Florida Flood Relief Initiative (v2.4.0) &bull; Founder &amp; Lead Ops: Robert Davis.</p>
+      </div>
+      <div>
+        <h3>Brevard Staging Hubs</h3>
+        <p style="margin: 0;">Tony Rosa Community Center (Palm Bay, FL)<br>Veterans Memorial Complex (West Melbourne, FL)<br>Cocoa Relief Staging Depot (Cocoa, FL)</p>
+      </div>
+      <div>
+        <h3>Prototype Navigation</h3>
+        <p style="margin: 0;">
+          <a href="index.html">Public Relief Hub</a> &bull; <a href="donate.html">Donate &amp; Corporate Match</a><br>
+          Status: <code>HOLD_FOR_MONDAY_GO_LIVE</code> (Offline Draft)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

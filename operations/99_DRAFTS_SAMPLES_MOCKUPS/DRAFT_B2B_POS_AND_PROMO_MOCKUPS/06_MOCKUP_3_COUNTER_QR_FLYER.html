@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRAFT / MOCKUP] Counter QR Flyer (8.5x11) &amp; Tent Card (4x6) — Florida Flood Relief</title>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --slate: #1E3E62;
+      --orange: #FF6B00;
+      --sky: #F4F7FE;
+      --white: #FFFFFF;
+      --border: #D2DFEE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--sky);
+      color: var(--navy);
+      padding: 28px 20px 60px;
+      line-height: 1.45;
+    }
+
+    .toolbar {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 6px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar strong { color: var(--orange); }
+
+    .print-btn {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-pair {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .sheet-pair { grid-template-columns: 1fr; }
+    }
+
+    /* 8.5x11 Flyer */
+    .flyer-85x11 {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(11, 25, 44, 0.1);
+      position: relative;
+    }
+
+    .flyer-top {
+      background: var(--navy);
+      color: var(--white);
+      padding: 28px 30px 24px;
+      border-bottom: 5px solid var(--orange);
+    }
+
+    .draft-pill {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .flyer-top h1 {
+      font-size: 1.85rem;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .flyer-top p {
+      color: #DCE6F5;
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    .flyer-body {
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .flyer-body { grid-template-columns: 1fr; }
+    }
+
+    .match-box {
+      background: #FFF3EA;
+      border: 1px solid #FFCBA6;
+      border-left: 5px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .match-box h2 {
+      font-size: 0.98rem;
+      color: #B84A00;
+      margin-bottom: 4px;
+    }
+
+    .tier-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .tier-list li {
+      background: var(--sky);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .tier-list strong { color: var(--navy); }
+
+    .sms-bar {
+      background: var(--slate);
+      color: var(--white);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .sms-bar span { color: #FFD1AE; }
+
+    .qr-box {
+      border: 2px dashed var(--slate);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--sky);
+    }
+
+    .qr-box svg {
+      width: 150px;
+      height: 150px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .qr-box span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+
+    .flyer-footer {
+      background: var(--sky);
+      border-top: 1px solid var(--border);
+      padding: 14px 30px;
+      font-size: 0.74rem;
+      color: #4A5D78;
+    }
+
+    /* 4x6 Tent Card */
+    .tent-card {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(11, 25, 44, 0.1);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .tent-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 18px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .tent-header h2 {
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin-top: 6px;
+    }
+
+    .tent-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .tent-content p.partner-line {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+
+    .tent-qr {
+      display: inline-block;
+      padding: 12px;
+      border: 2px dashed var(--slate);
+      border-radius: 12px;
+      background: var(--sky);
+      margin-bottom: 12px;
+    }
+
+    .tent-qr svg { width: 132px; height: 132px; display: block; }
+
+    .tent-sms {
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .tent-footer {
+      background: var(--sky);
+      padding: 10px 14px;
+      font-size: 0.7rem;
+      color: #4A5D78;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet-pair { display: block; }
+      .flyer-85x11 {
+        box-shadow: none;
+        border: 1px solid #CCC;
+        page-break-after: always;
+        margin-bottom: 24px;
+      }
+      .tent-card {
+        box-shadow: none;
+        max-width: 4in;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>[DRAFT / MOCKUP — REVIEW BEFORE OFFERING]</strong> — Left: <code>8.5x11</code> Counter/Window QR Flyer &bull; Right: <code>4x6</code> Tent Card (<code>HOLD_FOR_MONDAY_GO_LIVE</code>)
+    </div>
+    <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF Preview</button>
+  </div>
+
+  <main class="sheet-pair">
+    <!-- 8.5x11 Counter / Window Flyer -->
+    <section class="flyer-85x11" aria-label="8.5 by 11 Counter and Window QR Flyer">
+      <div class="flyer-top">
+        <span class="draft-pill">[DRAFT / MOCKUP — REVIEW BEFORE OFFERING]</span>
+        <h1>Round Up or Scan to Support Florida Flood Relief</h1>
+        <p>Helping flood-displaced families across Brevard County &amp; 12/13 declared Florida counties with 15-point inspected emergency RV housing and stabilization gear.</p>
+      </div>
+
+      <div class="flyer-body">
+        <div>
+          <div class="match-box">
+            <h2>Business Match Callout: [Partner Business Name]</h2>
+            <p style="font-size:0.86rem;">[Optional CCV Match Terms: e.g., &ldquo;Matching customer round-ups 1:1 up to $____ through ____/____/2026&rdquo; — requires prior Written CCV Consent.]</p>
+          </div>
+
+          <ul class="tier-list">
+            <li><strong>$250 Tier:</strong> Volunteer Driver Fuel &amp; Tolls for RV relocation</li>
+            <li><strong>$1,250 Kit:</strong> Complete 6-Tote Survivor Move-In Kit</li>
+            <li><strong>$1,500 Tier:</strong> Commercial LGR Dehumidifier deployment</li>
+            <li><strong>$3,500 Tier:</strong> Mobile Cold-Chain Triage Kit at staging hub</li>
+          </ul>
+
+          <div class="sms-bar">Text <span>SEND HELP</span> to <span>727727</span> to Donate or Volunteer</div>
+        </div>
+
+        <div class="qr-box">
+          <!-- Placeholder QR SVG -->
+          <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder QR Code">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="28" height="28" fill="#0B192C"/><rect x="11" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="15" width="10" height="10" fill="#0B192C"/>
+            <rect x="66" y="6" width="28" height="28" fill="#0B192C"/><rect x="71" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="75" y="15" width="10" height="10" fill="#0B192C"/>
+            <rect x="6" y="66" width="28" height="28" fill="#0B192C"/><rect x="11" y="71" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="75" width="10" height="10" fill="#0B192C"/>
+            <rect x="42" y="10" width="8" height="8" fill="#0B192C"/><rect x="52" y="18" width="8" height="8" fill="#FF6B00"/>
+            <rect x="40" y="40" width="20" height="20" fill="#0B192C"/><rect x="45" y="45" width="10" height="10" fill="#FF6B00"/>
+            <rect x="12" y="44" width="14" height="8" fill="#0B192C"/><rect x="70" y="44" width="18" height="8" fill="#0B192C"/>
+            <rect x="44" y="70" width="12" height="12" fill="#0B192C"/><rect x="66" y="68" width="10" height="20" fill="#0B192C"/><rect x="82" y="74" width="12" height="14" fill="#FF6B00"/>
+          </svg>
+          <span>[QR PLACEHOLDER]<br />Direct 501(c)(3) Portal</span>
+        </div>
+      </div>
+
+      <div class="flyer-footer">
+        <strong>Florida Chapter 496 / FDACS-10100 Disclosure:</strong> Disaster Relief and Energy Equity Foundation — Florida Flood Relief Initiative (via Fiscal Sponsor: [Insert Confirmed Sponsor Name &amp; FDACS-10100 #]). Commercial Co-Venturer promotion operated with prior written consent under Fla. Stat. &sect; 496.414. Staging Hubs: Palm Bay, West Melbourne, Cocoa.
+      </div>
+    </section>
+
+    <!-- 4x6 Tent Card -->
+    <aside class="tent-card" aria-label="4 by 6 Counter Tent Card">
+      <div class="tent-header">
+        <span class="draft-pill">[DRAFT 4&times;6 TENT CARD]</span>
+        <h2>Round Up or Scan to Support Florida Flood Relief</h2>
+      </div>
+      <div class="tent-content">
+        <p class="partner-line">Proudly Hosted by [Partner Business Name]</p>
+        <div class="tent-qr">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Placeholder QR Code">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="28" height="28" fill="#0B192C"/><rect x="11" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="15" width="10" height="10" fill="#0B192C"/>
+            <rect x="66" y="6" width="28" height="28" fill="#0B192C"/><rect x="71" y="11" width="18" height="18" fill="#FFFFFF"/><rect x="75" y="15" width="10" height="10" fill="#0B192C"/>
+            <rect x="6" y="66" width="28" height="28" fill="#0B192C"/><rect x="11" y="71" width="18" height="18" fill="#FFFFFF"/><rect x="15" y="75" width="10" height="10" fill="#0B192C"/>
+            <rect x="40" y="40" width="20" height="20" fill="#0B192C"/><rect x="45" y="45" width="10" height="10" fill="#FF6B00"/>
+            <rect x="44" y="70" width="12" height="14" fill="#0B192C"/><rect x="68" y="68" width="18" height="14" fill="#FF6B00"/>
+          </svg>
+        </div>
+        <div class="tent-sms">Text SEND HELP to 727727</div>
+        <p style="font-size:0.78rem; color:#4A5D78;">Scan QR for a direct 501(c)(3) tax receipt or ask your cashier to add $1 / $5 at checkout.</p>
+      </div>
+      <div class="tent-footer">
+        <strong>FDACS-10100 / Fla. Stat. &sect; 496.414:</strong> [Fiscal Sponsor Placeholder]. <code>HOLD_FOR_MONDAY_GO_LIVE</code>.
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

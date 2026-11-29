@@ -1,0 +1,106 @@
+[
+  {
+    "grant_proposal_id": "GRANT-FLDF-001",
+    "grantor_agency": "Volunteer Florida Foundation — Florida Disaster Fund",
+    "funding_requested": 0,
+    "project_focus": "Branch 1 Immediate Disaster Response (VOAD/MOU Track): 6-tote survivor move-in kits ($1,250/unit), commercial LGR dehumidifiers ($1,500 benchmark), and volunteer tow-driver relocation support ($250-$500/relocation, GSA $166/night lodging cap) across Brevard staging hubs and declared Florida disaster counties via ESF 15 / EmergencyRV referrals.",
+    "performance_metrics_projected": {
+      "status_note": "Total funding ask TBD pending Monday fiscal sponsorship & Volunteer Florida MOU scoping; unit-cost benchmarks grounded in manifest",
+      "unit_cost_six_tote_kit_usd": 1250.0,
+      "unit_cost_lgr_dehumidifier_usd": 1500.0,
+      "gsa_brevard_lodging_cap_usd": 166.0,
+      "staging_hubs": [
+        "Tony Rosa Community Center (Palm Bay, FL)",
+        "Veterans Memorial Complex (West Melbourne, FL)",
+        "Cocoa Relief Staging Depot (Cocoa, FL)"
+      ],
+      "referral_gate": "Zero Uncoordinated Deployment (ESF 15 / EmergencyRV)"
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "GRANT-FEMA-CDBGBR-002",
+    "grantor_agency": "FEMA Public Assistance Category B (44 CFR Part 206) & HUD CDBG-DR (Local Gov Pass-Through)",
+    "funding_requested": 0,
+    "project_focus": "Phase B Emergency Protective Measures & LMI Disaster Recovery via Local Government Pass-Through / Subrecipient Agreement: 2 CFR 200 auditable temporary RV housing stabilization, LGR dehumidification, and 6-tote kits with strict 501(c)(3) vs for-profit LLC (NAICS 238220/811310) firewall.",
+    "performance_metrics_projected": {
+      "status_note": "Phase B Near-Term pass-through; total ask TBD pending Sunbiz (PENDING_FILE_70), Full Form 1023 (FULL_1023_600_FEE), and county subrecipient scoping",
+      "fema_federal_cost_share_pct": 75,
+      "compliance_standards": [
+        "44 CFR Part 206 Subparts G & H",
+        "2 CFR 200.404 Reasonable Costs",
+        "2 CFR 200.318(i) Procurement History"
+      ],
+      "entity_firewall": "Strict separation from for-profit LLC (NAICS 238220/811310)"
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "GRANT-LIHEAP-WAP-003",
+    "grantor_agency": "HHS LIHEAP & DOE Weatherization Assistance Program (WAP) via FloridaCommerce / CAAs",
+    "funding_requested": 0,
+    "project_focus": "Branch 2 Permanent National Energy Equity: Year-round HVAC remediation, mini-split and heat pump installations for <=200% FPL (WAP, 10 CFR Part 440) and <=60% SMI (LIHEAP) households via Community Action Agencies, strictly under Florida DBPR Certified Class A/B licensing.",
+    "performance_metrics_projected": {
+      "status_note": "Phase C Long-Term Energy Equity; total ask TBD pending CAA subcontractor MOU and DBPR Certified Class A/B licensing verification",
+      "wap_income_threshold": "<= 200% FPL (10 CFR Part 440)",
+      "liheap_income_threshold": "60% State Median Income (SMI)",
+      "licensing_gate": "DBPR Certified Class A/B required for permanent HVAC; Phase 1 portable stabilization only"
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "LOI-CORP-GENERAC-004",
+    "grantor_agency": "Generac Gives",
+    "funding_requested": 0,
+    "project_focus": "In-kind / grant request for 2,200W-3,500W inverter generators to power off-grid RV stabilization units, commercial LGR dehumidifiers, and mobile cold-chain triage kits ($3,500 benchmark) under Phase 1 portable stabilization boundaries.",
+    "performance_metrics_projected": {
+      "status_note": "Quantity and FMV TBD pending Monday fiscal sponsorship EIN confirmation",
+      "target_equipment": "2,200W-3,500W inverter generators",
+      "cold_chain_triage_kit_benchmark_usd": 3500.0
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "LOI-CORP-HD-LOWES-005",
+    "grantor_agency": "The Home Depot Foundation / Lowe's",
+    "funding_requested": 1250,
+    "project_focus": "Building and cleanup supplies aligned to the standardized $1,250.00 6-tote survivor move-in kit ($240+$180+$260+$220+$160+$190) with Strict Do-Not-Donate compliance for ESF 15 / EmergencyRV verified households.",
+    "performance_metrics_projected": {
+      "status_note": "Unit-cost baseline of $1,250 per 6-tote kit; aggregate kit count TBD pending Monday fiscal sponsorship",
+      "six_tote_unit_budget_usd": 1250.0,
+      "tote_breakdown_usd": {
+        "priority_1_cleanup_tools": 240.0,
+        "tote_1_water_hookup": 180.0,
+        "tote_2_food_kitchen": 260.0,
+        "tote_3_bedding_linens": 220.0,
+        "tote_4_hygiene_first_aid": 160.0,
+        "tote_6_power_lighting": 190.0
+      }
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "LOI-CORP-MARRIOTT-HILTON-006",
+    "grantor_agency": "Marriott Serve360 & Hilton Global Foundation",
+    "funding_requested": 166,
+    "project_focus": "Emergency lodging room blocks / vouchers for volunteer RV tow drivers and displaced households, strictly capped at the GSA FY 2026 Brevard County Per Diem of $166.00/night under IRS Accountable Plan controls.",
+    "performance_metrics_projected": {
+      "status_note": "Per-night rate cap baseline of $166.00/night; total room-nights TBD pending Monday fiscal sponsorship",
+      "gsa_fy2026_lodging_cap_brevard_usd": 166.0,
+      "irs_volunteer_mileage_rate_usd": 0.14
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  },
+  {
+    "grant_proposal_id": "LOI-CORP-AAON-007",
+    "grantor_agency": "AAON Social Impact",
+    "funding_requested": 0,
+    "project_focus": "Air handling / commercial HVAC equipment support (IRC 170(e)(3) eligible for 501(c)(3) / fiscal sponsor) and 2:1 employee charitable match integration via Double the Donation, supporting Branch 1 stabilization and Branch 2 DBPR Class A/B energy equity.",
+    "performance_metrics_projected": {
+      "status_note": "Equipment FMV and match volume TBD pending Monday fiscal sponsorship EIN confirmation",
+      "employee_match_ratio": "2:1",
+      "tax_framework": "IRC 170(e)(3) & IRS Pub 526 (501(c)(3) / fiscal sponsor only)"
+    },
+    "status": "DRAFT_HOLD_FOR_MONDAY_GO_LIVE"
+  }
+]

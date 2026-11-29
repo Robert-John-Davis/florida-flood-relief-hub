@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[DRAFT — PREVIEW ONLY] Disaster Reactors — Light Civic-Relief Dashboard</title>
+  <meta name="description" content="Standalone Light Civic-Relief UI preview for Disaster Reactors Central Coordinator Hub (v2.4.0) — HOLD_FOR_MONDAY_GO_LIVE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7FE;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ice: #EEF4FC;
+      --navy: #0B192C;
+      --slate: #1E3E62;
+      --orange: #FF6B00;
+      --orange-hover: #E05E00;
+      --teal: #0D9488;
+      --teal-bg: #CCFBF1;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --border: #DCE4F0;
+      --muted: #52637A;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(11, 25, 44, 0.05), 0 4px 14px rgba(11, 25, 44, 0.04);
+      --sidebar-w: 240px;
+      --sidebar-collapsed-w: 68px;
+      --topbar-h: 56px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .draft-banner {
+      background: var(--amber-bg);
+      border-bottom: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 30px);
+      background: var(--bg);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 50;
+      flex-shrink: 0;
+      transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar {
+      width: var(--sidebar-collapsed-w);
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(255, 107, 0, 0.28);
+    }
+
+    .brand-text { overflow: hidden; white-space: nowrap; }
+    .brand-title { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .brand-ver { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    .app-shell.sidebar-collapsed .brand-text,
+    .app-shell.sidebar-collapsed .nav-group-label,
+    .app-shell.sidebar-collapsed .nav-label,
+    .app-shell.sidebar-collapsed .nav-badge,
+    .app-shell.sidebar-collapsed .gate-pill-text {
+      display: none;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-item:hover { background: var(--surface-muted); color: var(--navy); }
+    .nav-item.active { background: var(--ice); color: var(--navy); border-color: #C9DAEE; }
+    .nav-item.active .nav-icon { color: var(--orange); }
+    .nav-icon { width: 18px; height: 18px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--slate); }
+    .app-shell.sidebar-collapsed .nav-item { justify-content: center; padding: 10px; }
+    .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-badge { background: var(--orange); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+
+    .sidebar-footer { padding: 12px 10px; border-top: 1px solid var(--border); background: var(--surface-muted); }
+    .gate-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .app-shell.sidebar-collapsed .gate-pill { justify-content: center; padding: 8px; }
+    .gate-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+
+    .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--slate); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-muted); color: var(--navy); }
+    .mobile-menu-btn { display: none; }
+    .topbar-title { font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .topbar-sub { font-size: 11.5px; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .cmd-trigger {
+      display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-muted);
+      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .cmd-trigger:hover { background: var(--ice); color: var(--navy); }
+    .kbd { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; color: var(--slate); }
+
+    .kpi-chip {
+      display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-muted);
+      font-size: 12px; color: var(--muted); font-weight: 500;
+    }
+    .kpi-chip strong { color: var(--navy); font-weight: 700; }
+    .kpi-chip.alert { background: var(--red-bg); border-color: #FECACA; color: #991B1B; }
+    .kpi-chip.alert strong { color: var(--red); }
+
+    .main-content { padding: 20px 24px 48px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .card-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .card-body { padding: 18px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid transparent; border-radius: var(--radius-sm); padding: 8px 14px;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: var(--orange); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-slate { background: var(--slate); color: #FFFFFF; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--navy); }
+    .btn-outline:hover { background: var(--surface-muted); }
+    .btn-danger { background: var(--red-bg); border-color: #FECACA; color: var(--red); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .bento-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+    .stat-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stat-card-val { font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .stat-card-foot { font-size: 11.5px; color: var(--muted); }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+
+    .spotlight-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface-muted); margin-bottom: 8px;
+    }
+    .spotlight-row:last-child { margin-bottom: 0; }
+
+    .quick-actions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .quick-action-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 13px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--navy); font-family: inherit; text-align: left; cursor: pointer;
+    }
+    .quick-action-btn:hover { background: var(--ice); border-color: #B9C7DA; }
+    .quick-action-title { font-size: 13px; font-weight: 700; }
+    .quick-action-sub { font-size: 11.5px; color: var(--muted); }
+
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .urg-5 { background: var(--red-bg); color: #991B1B; }
+    .urg-4 { background: #FFEDD5; color: #9A3412; }
+    .urg-3 { background: var(--amber-bg); color: #92400E; }
+    .urg-2, .urg-1 { background: var(--ice); color: var(--slate); }
+    .badge-teal { background: var(--teal-bg); color: #0F766E; }
+    .badge-amber { background: var(--amber-bg); color: #92400E; }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+
+    .tag-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--ice); color: var(--slate); padding: 3px 8px; border-radius: 5px; font-weight: 600; border: 1px solid #D3E1F3; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 600; color: var(--navy); }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 13px; color: var(--navy); background: var(--surface);
+    }
+
+    .queue-layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+    .queue-item { padding: 13px 16px; border-bottom: 1px solid var(--border); cursor: pointer; text-align: left; background: transparent; border-left: 4px solid transparent; border-right: none; border-top: none; width: 100%; font-family: inherit; }
+    .queue-item.selected { background: var(--ice); border-left-color: var(--orange); }
+
+    .qa-layout, .files-layout, .editor-layout, .suggestions-layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
+    .files-layout, .editor-layout, .suggestions-layout { grid-template-columns: 340px 1fr; }
+
+    .qa-zone-header { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--slate); background: var(--ice); padding: 8px 12px; border-radius: 6px; margin: 12px 0 8px; border-left: 3px solid var(--orange); }
+    .qa-item-row { display: grid; grid-template-columns: 110px 190px 1fr; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-muted); margin-bottom: 8px; font-size: 12.5px; }
+
+    .code-editor { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; min-height: 440px; background: var(--surface-muted); color: var(--navy); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius-sm); }
+    .doc-preview { background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; }
+
+    .cmd-backdrop { position: fixed; inset: 0; background: rgba(11, 25, 44, 0.35); backdrop-filter: blur(2px); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding-top: 90px; }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal { width: 100%; max-width: 540px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 20px 50px rgba(11, 25, 44, 0.18); overflow: hidden; margin: 0 16px; }
+    .cmd-input-row { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .cmd-input-row input { border: none; outline: none; padding: 4px 0; font-size: 14px; }
+    .cmd-results { max-height: 320px; overflow-y: auto; padding: 8px; }
+    .cmd-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border: none; background: transparent; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--navy); cursor: pointer; text-align: left; }
+    .cmd-item:hover, .cmd-item.selected { background: var(--ice); }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: var(--surface); color: var(--navy);
+      padding: 11px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      border-left: 4px solid var(--orange); box-shadow: 0 10px 28px rgba(11, 25, 44, 0.14);
+      font-size: 13px; font-weight: 600; z-index: 120; opacity: 0; transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      .bento-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-span-7, .col-span-5, .col-span-6 { grid-column: span 12; }
+    }
+    @media (max-width: 980px) {
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); }
+      .app-shell.mobile-open .sidebar { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .desktop-collapse-btn { display: none; }
+      .queue-layout, .qa-layout, .files-layout, .editor-layout, .suggestions-layout, .form-grid, .form-grid-3, .qa-item-row { grid-template-columns: 1fr; }
+      .kpi-chip { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-banner">
+    [DRAFT — PREVIEW ONLY | HOLD_FOR_MONDAY_GO_LIVE] · Standalone Light Civic-Relief Preview (localStorage Demo Mode · Zero Live Dispatch or Solicitation)
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">DR</div>
+        <div class="brand-text">
+          <div class="brand-title">Disaster Reactors</div>
+          <div class="brand-ver">Preview · v2.4.0</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Command &amp; Triage</div>
+          <button class="nav-item active" data-view="overviewTab"><span class="nav-icon">⊞</span><span class="nav-label">Command Overview</span></button>
+          <button class="nav-item" data-view="queueTab"><span class="nav-icon">▶</span><span class="nav-label">Video Review Queue</span><span class="nav-badge" id="navQueueBadge">2</span></button>
+          <button class="nav-item" data-view="intakeTab"><span class="nav-icon">＋</span><span class="nav-label">Public Survivor Intake</span></button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Field &amp; Fleet Ops</div>
+          <button class="nav-item" data-view="qaTab"><span class="nav-icon">✓</span><span class="nav-label">18-Point RV QA</span></button>
+          <button class="nav-item" data-view="regionalTab"><span class="nav-icon">◎</span><span class="nav-label">Regional Footprint &amp; GIS</span></button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Docs &amp; Coordination</div>
+          <button class="nav-item" data-view="filesTab"><span class="nav-icon">▤</span><span class="nav-label">Files, Forms &amp; Packets</span></button>
+          <button class="nav-item" data-view="editorTab"><span class="nav-icon">✎</span><span class="nav-label">Asset &amp; Prompt Editor</span></button>
+          <button class="nav-item" data-view="suggestionsTab"><span class="nav-icon">⚑</span><span class="nav-label">Squad Tasks &amp; Notes</span></button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="gate-pill"><span class="gate-dot"></span><span class="gate-pill-text">HOLD_FOR_MONDAY_GO_LIVE</span></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn">☰</button>
+          <button class="icon-btn desktop-collapse-btn" id="collapseSidebarBtn">⇄</button>
+          <div>
+            <div class="topbar-title" id="topbarTitle">Command Overview</div>
+            <div class="topbar-sub" id="topbarSub">[DEMO / DRAFT] Light Civic-Relief Bento Home · Brevard Initial Staging</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="cmd-trigger" id="cmdTriggerBtn" type="button"><span>Search views &amp; packets...</span><span class="kbd">⌘K</span></button>
+          <div class="kpi-chip">Submissions: <strong id="statSubs">2</strong></div>
+          <div class="kpi-chip alert">Urgency 4–5: <strong id="statCrit">2</strong></div>
+          <div class="kpi-chip">Open Tasks: <strong id="statSugs">3</strong></div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- VIEW 1: BENTO OVERVIEW -->
+        <section id="overviewTab" class="tab-panel active">
+          <div class="bento-kpis">
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Demo Intake Queue</span><span class="badge urg-2">[DEMO]</span></div>
+              <div class="stat-card-val" id="bentoTotalSubs">2</div>
+              <div class="stat-card-foot">Stored locally in browser</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Urgency 4–5 Triage</span><span class="badge urg-5">Priority</span></div>
+              <div class="stat-card-val" id="bentoCritSubs" style="color:var(--red);">2</div>
+              <div class="stat-card-foot">Simulated critical flood cases</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Open Squad Tasks</span><span class="badge badge-amber">13 Squads</span></div>
+              <div class="stat-card-val" id="bentoOpenTasks">3</div>
+              <div class="stat-card-foot">Manifest-grounded directives</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Saved RV QA Forms</span><span class="badge badge-teal">Fleet</span></div>
+              <div class="stat-card-val" id="bentoQaCount">0</div>
+              <div class="stat-card-foot">18-Point Zones A/B/C</div>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <div class="card col-span-7">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Urgent Triage Spotlight [DEMO / DRAFT]</div>
+                  <div class="card-subtitle">Non-PII sample submissions demonstrating Urgency 4–5 workflow</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('queueTab')">Open Queue →</button>
+              </div>
+              <div class="card-body" id="bentoUrgentList"></div>
+            </div>
+
+            <div class="card col-span-5">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Quick Coordinator Actions</div>
+                  <div class="card-subtitle">Interactive preview workflows</div>
+                </div>
+                <span class="tag-pill">SEND HELP → 727727</span>
+              </div>
+              <div class="card-body">
+                <div class="quick-actions-grid">
+                  <button class="quick-action-btn" onclick="switchView('intakeTab')">
+                    <span class="quick-action-title">+ Log Demo Intake</span>
+                    <span class="quick-action-sub">Adds to localStorage queue</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="switchView('qaTab')">
+                    <span class="quick-action-title">✓ Start 18-Pt RV QA</span>
+                    <span class="quick-action-sub">Zones A/B/C checklist</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="switchView('filesTab')">
+                    <span class="quick-action-title">▤ Open Launch Packets</span>
+                    <span class="quick-action-sub">Day-1 &amp; RV Order bundles</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="switchView('suggestionsTab')">
+                    <span class="quick-action-title">⚑ Add Squad Directive</span>
+                    <span class="quick-action-sub">Squads 00–13 tasking</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card col-span-6">
+              <div class="card-header">
+                <div class="card-title">Squad Directives Snapshot</div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('suggestionsTab')">All Tasks →</button>
+              </div>
+              <div class="card-body" id="bentoTasksList"></div>
+            </div>
+
+            <div class="card col-span-6">
+              <div class="card-header">
+                <div class="card-title">13-County Regional Corridor (IRS Pub 3833)</div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('regionalTab')">Full GIS →</button>
+              </div>
+              <div class="card-body">
+                <div style="background:var(--ice); border:1px solid #C9DAEE; border-left:4px solid var(--orange); border-radius:8px; padding:11px 13px; font-size:12.5px; margin-bottom:10px;">
+                  <strong>3 Brevard Staging Hubs:</strong> Tony Rosa Community Center (Palm Bay) · Veterans Memorial Complex (West Melbourne) · Cocoa Relief Staging Depot (Cocoa)
+                </div>
+                <div style="font-size:12px; color:var(--muted);">
+                  Donor Tiers: <strong>$250</strong> · <strong>$1,500</strong> · <strong>$3,500</strong> | 6-Tote Kit: <strong>$1,250</strong> | GSA Cap: <strong>$166/night</strong> | IRS Mileage: <strong>$0.14/mi</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: VIDEO REVIEW QUEUE -->
+        <section id="queueTab" class="tab-panel">
+          <div class="queue-layout">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Squad 11 Queue [DEMO]</span></div>
+              <div id="queueList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title" id="detailTitle">Submission Detail</span></div>
+              <div class="card-body" id="detailBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PUBLIC SURVIVOR INTAKE -->
+        <section id="intakeTab" class="tab-panel">
+          <div class="card" style="max-width:820px; margin:0 auto;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Survivor Housing &amp; Damage Intake [DEMO]</div>
+                <div class="card-subtitle">Saves to browser localStorage for standalone preview</div>
+              </div>
+              <span class="tag-pill">SEND HELP → 727727</span>
+            </div>
+            <div class="card-body">
+              <form id="intakeForm" class="form-grid">
+                <div class="form-group"><label>Name / Reference *</label><input type="text" id="intakeName" required placeholder="[DEMO] Household #3" /></div>
+                <div class="form-group"><label>Phone (Masked in Demo) *</label><input type="tel" id="intakePhone" required placeholder="e.g., (321) 000-0000" /></div>
+                <div class="form-group"><label>Neighborhood / Zip *</label><input type="text" id="intakeAddress" required placeholder="Palm Bay, FL 32907" /></div>
+                <div class="form-group">
+                  <label>County</label>
+                  <select id="intakeCounty">
+                    <option value="Brevard">Brevard County (Staging Hub)</option>
+                    <option value="Volusia">Volusia County</option>
+                    <option value="Indian River">Indian River County</option>
+                    <option value="St. Johns">St. Johns County</option>
+                    <option value="Palm Beach">Palm Beach County</option>
+                    <option value="Miami-Dade">Miami-Dade County</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Urgency Score (1–5)</label>
+                  <select id="intakeUrgency">
+                    <option value="5">5 — Critical Displacement</option>
+                    <option value="4">4 — Active Flood / Mold Risk</option>
+                    <option value="3">3 — Cold-Chain / Moderate</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select id="intakeCategory">
+                    <option value="Displaced Homeowner">Displaced Homeowner</option>
+                    <option value="Restaurant / Food Hub">Restaurant / Food Hub</option>
+                    <option value="Community Observer">Community Observer</option>
+                  </select>
+                </div>
+                <div class="form-group full"><label>Damage Details *</label><textarea id="intakeDetails" rows="3" required placeholder="Describe waterlines, LGR need, or 30A/50A hookups..."></textarea></div>
+                <div class="form-group full" style="align-items:flex-end;"><button type="submit" class="btn btn-primary">Add Demo Submission</button></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: 18-POINT RV QA -->
+        <section id="qaTab" class="tab-panel">
+          <div class="qa-layout">
+            <div class="card">
+              <div class="card-header"><span class="card-title">18-Point RV Safety &amp; HVAC QA [DEMO]</span></div>
+              <div class="card-body">
+                <form id="qaForm">
+                  <div class="form-grid-3" style="margin-bottom:12px;">
+                    <div class="form-group"><label>Camper # *</label><input type="text" id="qaCamperNum" required placeholder="DR-RV-DEMO-01" /></div>
+                    <div class="form-group"><label>Owner Name *</label><input type="text" id="qaOwnerName" required placeholder="[DEMO] RV Donor" /></div>
+                    <div class="form-group">
+                      <label>QA Sign-Off</label>
+                      <select id="qaSignoff"><option value="Cleared for Dispatch">Cleared for Dispatch</option><option value="Hold for Repair">Hold for Repair</option></select>
+                    </div>
+                  </div>
+                  <div id="qaChecklistContainer"></div>
+                  <div style="margin-top:14px; display:flex; justify-content:flex-end;"><button type="submit" class="btn btn-primary">Save Demo Inspection</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Saved Demo Inspections</span></div>
+              <div id="qaHistoryList" style="padding:12px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REGIONAL FOOTPRINT & GIS -->
+        <section id="regionalTab" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Regional Footprint &amp; IRS Pub 3833 (13 Counties · 3 Brevard Staging Hubs)</div>
+              <span class="badge urg-4">Indefinite Charitable Class</span>
+            </div>
+            <div class="card-body" style="background:var(--ice);">
+              <svg viewBox="0 0 920 215" style="width:100%; height:auto; display:block;">
+                <line x1="60" y1="72" x2="860" y2="72" stroke="#1E3E62" stroke-width="4" stroke-dasharray="6 4" />
+                <line x1="310" y1="72" x2="310" y2="158" stroke="#1E3E62" stroke-width="3" />
+                <line x1="310" y1="158" x2="540" y2="158" stroke="#1E3E62" stroke-width="3" />
+                <g transform="translate(60,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">St. Johns</text></g>
+                <g transform="translate(155,72)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="-16" text-anchor="middle" fill="#1E3E62" font-size="11">Flagler</text></g>
+                <g transform="translate(245,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Volusia</text></g>
+                <g transform="translate(360,72)"><circle r="14" fill="#FF6B00" stroke="#FFFFFF" stroke-width="3"/><text y="-22" text-anchor="middle" fill="#0B192C" font-size="12" font-weight="800">Brevard (Staging Hub)</text><text y="28" text-anchor="middle" fill="#FF6B00" font-size="10.5" font-weight="700">Cocoa · Melbourne · Palm Bay</text></g>
+                <g transform="translate(490,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Indian River</text></g>
+                <g transform="translate(590,72)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="-16" text-anchor="middle" fill="#1E3E62" font-size="11">Martin</text></g>
+                <g transform="translate(700,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Palm Beach</text></g>
+                <g transform="translate(830,72)"><circle r="10" fill="#FFFFFF" stroke="#FF6B00" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Miami-Dade</text></g>
+                <g transform="translate(155,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11">Putnam</text></g>
+                <g transform="translate(310,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11">Seminole &amp; Orange</text></g>
+                <g transform="translate(430,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11">Osceola</text></g>
+                <g transform="translate(540,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11">Okeechobee</text></g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: FILES, FORMS & PACKETS -->
+        <section id="filesTab" class="tab-panel">
+          <div class="files-layout">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Operational Packets (14)</span></div>
+              <div id="filesList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title" id="fileDetailTitle">Select a file</span></div>
+              <div class="card-body" id="fileDetailBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ASSET & PROMPT EDITOR -->
+        <section id="editorTab" class="tab-panel">
+          <div class="editor-layout">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Squad Markdown Packs [DEMO]</span></div>
+              <div id="packList" style="padding:10px;"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title" id="editorFileTitle">squad_04_social_media_launch_pack.md</span>
+                <button class="btn btn-primary btn-sm" onclick="showToast('Saved to localStorage [DEMO]')">Save Demo</button>
+              </div>
+              <div class="card-body">
+                <textarea id="packEditorArea" class="code-editor"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: SQUAD TASKS & NOTES -->
+        <section id="suggestionsTab" class="tab-panel">
+          <div class="suggestions-layout">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Add Demo Directive</span></div>
+              <div class="card-body">
+                <form id="suggestionForm" style="display:flex; flex-direction:column; gap:12px;">
+                  <div class="form-group"><label>Title *</label><input type="text" id="sugTitle" required placeholder="Directive title" /></div>
+                  <div class="form-group">
+                    <label>Squad</label>
+                    <select id="sugSquad">
+                      <option value="squad_01_logistics_supply_chain">squad_01_logistics_supply_chain</option>
+                      <option value="squad_02_b2b_partnerships">squad_02_b2b_partnerships</option>
+                      <option value="squad_13_merch_mobile_engagement">squad_13_merch_mobile_engagement</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Priority</label>
+                    <select id="sugPriority"><option value="Critical">Critical</option><option value="High">High</option><option value="Normal" selected>Normal</option></select>
+                  </div>
+                  <div class="form-group"><label>Details *</label><textarea id="sugContent" rows="3" required></textarea></div>
+                  <button type="submit" class="btn btn-primary">Save Demo Task</button>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Squad Directives [DEMO]</span></div>
+              <div id="suggestionsList" style="padding:14px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <span style="color:var(--muted); font-weight:700;">⌘</span>
+        <input type="text" id="cmdInput" placeholder="Jump to view..." />
+        <button class="btn btn-outline btn-sm" id="cmdCloseBtn" type="button">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEMO_SUBMISSIONS = [
+      { id: 1, tracking_code: 'DR-DEMO01', name: '[DEMO] Palm Bay Household', county: 'Brevard', address: 'Malabar Rd Corridor, Palm Bay, FL 32907', urgency_score: 5, status: 'Pending Review', damage_details: '[DEMO] 14-inch interior waterline, 30A RV hookup cleared in driveway.' },
+      { id: 2, tracking_code: 'DR-DEMO02', name: '[DEMO] Cocoa Cold-Chain Kitchen', county: 'Brevard', address: 'US-1 Corridor, Cocoa, FL 32922', urgency_score: 4, status: 'LGR / Tote 5 Queued', damage_details: '[DEMO] Walk-in cooler compressor fault & drywall moisture; LGR dehumidifier requested.' }
+    ];
+
+    const DEMO_TASKS = [
+      { id: 1, title: 'Verify Palm Bay & West Melbourne Staging Hub RV Hookups', squad_tag: 'squad_01_logistics_supply_chain', priority: 'Critical', status: 'In Progress' },
+      { id: 2, title: 'Schedule Doral Dock-to-Truck Pickup for LGR Dehumidifiers', squad_tag: 'squad_02_b2b_partnerships', priority: 'High', status: 'Open' },
+      { id: 3, title: 'Deploy 727727 SMS Shortcode QR Magnets on First 5 Tow Vehicles', squad_tag: 'squad_13_merch_mobile_engagement', priority: 'Normal', status: 'Open' }
+    ];
+
+    const DEMO_FILES = [
+      { id: 'pkt_rv_order', category: 'Packet', title: 'RV Owner Intake & Order Execution Packet', desc: 'Track A/B SOP, Bailment, 18-Point QA, 6-Tote $1,250 Manifest.' },
+      { id: 'pkt_day1_launch', category: 'Packet', title: 'Day-1 & Monday Go-Live Launch Packet', desc: 'Founder Action Queue, Day-1 outreach, Monday Go-Live Switch.' },
+      { id: 'form_18pt_qa', category: 'Form', title: '18-Point Physical RV QA Inspection Form (Squad 10)', desc: 'Zones A/B/C safety, slide-out, awning & HVAC checklist.' },
+      { id: 'draft_track_b', category: 'Draft', title: 'Track B: 60–180 Day RV Bailment Agreement', desc: '[DRAFT — NEEDS COUNSEL REVIEW] Max Return May 24, 2027.' }
+    ];
+
+    const QA_ITEMS = [
+      { zone: 'Zone A — Exterior Walk-Around, Chassis & Envelope', num: 1, title: 'Hitch & Coupler' },
+      { num: 2, title: 'Tires' },
+      { num: 3, title: 'Running Gear' },
+      { num: 4, title: 'Leveling & Stabilization' },
+      { num: 5, title: 'Waste Holding Tanks' },
+      { num: 6, title: 'Door Locks & Keys' },
+      { num: 7, title: 'Slide-Out Verification & Seals' },
+      { num: 8, title: 'Awning Condition & Operation' },
+      { num: 9, title: 'Roof & Sealing' },
+      { zone: 'Zone B — Utilities Hookup & Systems Power-Up', num: 10, title: 'Battery Health' },
+      { num: 11, title: 'Shore Power Electrical' },
+      { num: 12, title: 'LP Gas System' },
+      { num: 13, title: 'Fresh Water System' },
+      { zone: 'Zone C — Interior Systems & Life Safety', num: 14, title: 'Outlets & GFCI' },
+      { num: 15, title: 'HVAC / Climate Control' },
+      { num: 16, title: 'Life Safety Detectors' },
+      { num: 17, title: 'Fire Extinguisher' },
+      { num: 18, title: 'Emergency Egress' }
+    ];
+
+    const state = {
+      submissions: JSON.parse(localStorage.getItem('dr_preview_subs') || 'null') || DEMO_SUBMISSIONS,
+      tasks: JSON.parse(localStorage.getItem('dr_preview_tasks') || 'null') || DEMO_TASKS,
+      inspections: JSON.parse(localStorage.getItem('dr_preview_qa') || '[]'),
+      selectedSubId: 1
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === viewId));
+      const activeBtn = document.querySelector(`.nav-item[data-view="${viewId}"] .nav-label`);
+      if (activeBtn) document.getElementById('topbarTitle').textContent = activeBtn.textContent;
+      document.getElementById('appShell').classList.remove('mobile-open');
+    }
+    window.switchView = switchView;
+
+    document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    document.getElementById('collapseSidebarBtn').addEventListener('click', () => document.getElementById('appShell').classList.toggle('sidebar-collapsed'));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('appShell').classList.toggle('mobile-open'));
+
+    function renderAll() {
+      const crit = state.submissions.filter(s => s.urgency_score >= 4).length;
+      document.getElementById('statSubs').textContent = state.submissions.length;
+      document.getElementById('statCrit').textContent = crit;
+      document.getElementById('statSugs').textContent = state.tasks.length;
+      document.getElementById('navQueueBadge').textContent = state.submissions.length;
+      document.getElementById('bentoTotalSubs').textContent = state.submissions.length;
+      document.getElementById('bentoCritSubs').textContent = crit;
+      document.getElementById('bentoOpenTasks').textContent = state.tasks.length;
+      document.getElementById('bentoQaCount').textContent = state.inspections.length;
+
+      document.getElementById('bentoUrgentList').innerHTML = state.submissions.slice(0, 4).map(s => `
+        <div class="spotlight-row">
+          <div><strong>${s.tracking_code}</strong> · ${s.name}<div style="font-size:11.5px; color:var(--muted);">${s.county} · ${s.address}</div></div>
+          <span class="badge urg-${s.urgency_score}">Urgency ${s.urgency_score}/5</span>
+        </div>
+      `).join('');
+
+      document.getElementById('bentoTasksList').innerHTML = state.tasks.slice(0, 4).map(t => `
+        <div class="spotlight-row">
+          <div><strong>${t.title}</strong><div><span class="tag-pill">${t.squad_tag}</span></div></div>
+          <span class="badge ${t.priority === 'Critical' ? 'urg-5' : 'urg-4'}">${t.priority}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('queueList').innerHTML = state.submissions.map(s => `
+        <button class="queue-item ${s.id === state.selectedSubId ? 'selected' : ''}" onclick="selectSub(${s.id})">
+          <div style="display:flex; justify-content:space-between;"><strong>${s.name}</strong><span class="badge urg-${s.urgency_score}">Score ${s.urgency_score}</span></div>
+          <div style="font-size:11.5px; color:var(--muted);">${s.tracking_code} · ${s.county}</div>
+        </button>
+      `).join('');
+
+      const sel = state.submissions.find(s => s.id === state.selectedSubId) || state.submissions[0];
+      if (sel) {
+        document.getElementById('detailTitle').textContent = `${sel.tracking_code} — ${sel.name}`;
+        document.getElementById('detailBody').innerHTML = `
+          <div style="padding:28px; text-align:center; background:var(--surface-muted); border:1px solid var(--border); border-radius:8px; margin-bottom:14px; color:var(--muted);">[DEMO PREVIEW] HTML5 Video Stage (Light Theme)</div>
+          <p style="font-size:13px;"><strong>Location:</strong> ${sel.address} (${sel.county})</p>
+          <p style="font-size:13px; margin-top:6px;"><strong>Details:</strong> ${sel.damage_details}</p>
+        `;
+      }
+
+      document.getElementById('qaHistoryList').innerHTML = state.inspections.length
+        ? state.inspections.map(q => `<div class="spotlight-row"><div><strong>${q.camper_number}</strong><div style="font-size:11.5px; color:var(--muted);">${q.owner_name}</div></div><span class="badge badge-teal">${q.qa_signoff}</span></div>`).join('')
+        : '<div style="font-size:12.5px; color:var(--muted);">No demo inspections yet.</div>';
+
+      document.getElementById('suggestionsList').innerHTML = state.tasks.map(t => `
+        <div class="spotlight-row"><div><strong>${t.title}</strong><div><span class="tag-pill">${t.squad_tag}</span></div></div><span class="badge urg-4">${t.priority}</span></div>
+      `).join('');
+    }
+
+    window.selectSub = function(id) { state.selectedSubId = id; renderAll(); };
+
+    document.getElementById('intakeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rec = {
+        id: Date.now(),
+        tracking_code: 'DR-' + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('intakeName').value,
+        county: document.getElementById('intakeCounty').value,
+        address: document.getElementById('intakeAddress').value,
+        urgency_score: parseInt(document.getElementById('intakeUrgency').value, 10),
+        status: 'Pending Review',
+        damage_details: document.getElementById('intakeDetails').value
+      };
+      state.submissions.unshift(rec);
+      localStorage.setItem('dr_preview_subs', JSON.stringify(state.submissions));
+      e.target.reset();
+      showToast(`Added ${rec.tracking_code} [DEMO]`);
+      renderAll();
+      switchView('queueTab');
+    });
+
+    document.getElementById('qaChecklistContainer').innerHTML = QA_ITEMS.map(i => `
+      ${i.zone ? `<div class="qa-zone-header">${i.zone}</div>` : ''}
+      <div class="qa-item-row">
+        <div><label><input type="radio" name="qa_${i.num}" value="PASS" checked /> PASS</label> <label><input type="radio" name="qa_${i.num}" value="FAIL" /> FAIL</label></div>
+        <div><strong>${i.num}. ${i.title}</strong></div>
+        <div><input type="text" placeholder="Inspector note..." /></div>
+      </div>
+    `).join('');
+
+    document.getElementById('qaForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.inspections.unshift({
+        camper_number: document.getElementById('qaCamperNum').value,
+        owner_name: document.getElementById('qaOwnerName').value,
+        qa_signoff: document.getElementById('qaSignoff').value
+      });
+      localStorage.setItem('dr_preview_qa', JSON.stringify(state.inspections));
+      showToast('Saved demo inspection');
+      renderAll();
+    });
+
+    document.getElementById('suggestionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.tasks.unshift({
+        id: Date.now(),
+        title: document.getElementById('sugTitle').value,
+        squad_tag: document.getElementById('sugSquad').value,
+        priority: document.getElementById('sugPriority').value,
+        status: 'Open'
+      });
+      localStorage.setItem('dr_preview_tasks', JSON.stringify(state.tasks));
+      e.target.reset();
+      showToast('Added demo directive');
+      renderAll();
+    });
+
+    document.getElementById('filesList').innerHTML = DEMO_FILES.map(f => `
+      <button type="button" class="queue-item" onclick="document.getElementById('fileDetailTitle').textContent='${f.title}'; document.getElementById('fileDetailBody').innerHTML='<div class=doc-preview>${f.desc}</div>'">
+        <strong>${f.title}</strong>
+        <div style="font-size:11.5px; color:var(--muted);">${f.category}</div>
+      </button>
+    `).join('');
+    document.getElementById('fileDetailTitle').textContent = DEMO_FILES[0].title;
+    document.getElementById('fileDetailBody').innerHTML = `<div class="doc-preview">${DEMO_FILES[0].desc}</div>`;
+    document.getElementById('packList').innerHTML = `<div class="tag-pill">squad_04_social_media_launch_pack.md</div>`;
+    document.getElementById('packEditorArea').value = '# [DEMO / DRAFT] Squad 04 Social Media Launch Pack\n- Gate: HOLD_FOR_MONDAY_GO_LIVE\n- Palette: #F4F7FE, #FFFFFF, #0B192C, #1E3E62, #FF6B00';
+
+    // Cmd+K Palette
+    const views = Array.from(document.querySelectorAll('.nav-item')).map(b => ({ label: b.querySelector('.nav-label').textContent, view: b.dataset.view }));
+    document.getElementById('cmdTriggerBtn').addEventListener('click', () => {
+      document.getElementById('cmdBackdrop').classList.add('open');
+      document.getElementById('cmdResults').innerHTML = views.map(v => `<button class="cmd-item" onclick="switchView('${v.view}'); document.getElementById('cmdBackdrop').classList.remove('open');">${v.label}</button>`).join('');
+      document.getElementById('cmdInput').focus();
+    });
+    document.getElementById('cmdCloseBtn').addEventListener('click', () => document.getElementById('cmdBackdrop').classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('cmdTriggerBtn').click(); }
+      if (e.key === 'Escape') document.getElementById('cmdBackdrop').classList.remove('open');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

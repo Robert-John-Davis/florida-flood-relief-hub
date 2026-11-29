@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Reactors — Central Coordinator Hub (v2.4.0)</title>
+  <meta name="description" content="Live operational hub for the Florida Flood Relief Initiative: Bento Command Overview, video damage intake, 18-point RV QA, GIS footprint, packet viewer, asset editor, and squad task coordination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7FE;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ice: #EEF4FC;
+      --navy: #0B192C;
+      --slate: #1E3E62;
+      --orange: #FF6B00;
+      --orange-hover: #E05E00;
+      --teal: #0D9488;
+      --teal-bg: #CCFBF1;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --border: #DCE4F0;
+      --muted: #52637A;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(11, 25, 44, 0.05), 0 4px 14px rgba(11, 25, 44, 0.04);
+      --sidebar-w: 240px;
+      --sidebar-collapsed-w: 68px;
+      --topbar-h: 56px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar {
+      width: var(--sidebar-collapsed-w);
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(255, 107, 0, 0.28);
+    }
+
+    .brand-text {
+      overflow: hidden;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-ver {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .app-shell.sidebar-collapsed .brand-text,
+    .app-shell.sidebar-collapsed .nav-group-label,
+    .app-shell.sidebar-collapsed .nav-label,
+    .app-shell.sidebar-collapsed .nav-badge,
+    .app-shell.sidebar-collapsed .gate-pill-text {
+      display: none;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 4px 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-muted);
+      color: var(--navy);
+    }
+
+    .nav-item.active {
+      background: var(--ice);
+      color: var(--navy);
+      border-color: #C9DAEE;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--orange);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate);
+    }
+
+    .app-shell.sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .nav-label {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-badge {
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .sidebar-footer {
+      padding: 12px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .gate-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .app-shell.sidebar-collapsed .gate-pill {
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .gate-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.2s ease;
+    }
+
+    .app-shell.sidebar-collapsed .workspace {
+      margin-left: var(--sidebar-collapsed-w);
+    }
+
+    /* 56px Light Utility Topbar */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-muted);
+      border-color: #B9C7DA;
+      color: var(--navy);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .topbar-title-wrap {
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .cmd-trigger:hover {
+      background: var(--ice);
+      border-color: #B9C7DA;
+      color: var(--navy);
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--slate);
+    }
+
+    .kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi-chip strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .kpi-chip.alert {
+      background: var(--red-bg);
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+
+    .kpi-chip.alert strong {
+      color: var(--red);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 20px 24px 48px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card-body { padding: 18px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--orange-hover); }
+
+    .btn-slate {
+      background: var(--slate);
+      color: #FFFFFF;
+    }
+    .btn-slate:hover { background: #16304D; }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--navy);
+    }
+    .btn-outline:hover { background: var(--surface-muted); border-color: #B9C7DA; }
+
+    .btn-danger {
+      background: var(--red-bg);
+      border-color: #FECACA;
+      color: var(--red);
+    }
+    .btn-danger:hover { background: #FECACA; }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Bento Overview Grid */
+    .bento-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stat-card-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .stat-card-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-12 { grid-column: span 12; }
+
+    .spotlight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      margin-bottom: 8px;
+    }
+
+    .spotlight-row:last-child { margin-bottom: 0; }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quick-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--navy);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .quick-action-btn:hover {
+      background: var(--ice);
+      border-color: #B9C7DA;
+    }
+
+    .quick-action-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quick-action-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--navy);
+      background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--slate);
+      box-shadow: 0 0 0 3px rgba(30, 62, 98, 0.1);
+    }
+
+    /* Queue Master-Detail */
+    .queue-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .queue-list {
+      max-height: 72vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .queue-item {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+      text-align: left;
+      background: transparent;
+      border-left: 4px solid transparent;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .queue-item:hover { background: var(--surface-muted); }
+    .queue-item.selected {
+      background: var(--ice);
+      border-left-color: var(--orange);
+    }
+
+    .queue-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .queue-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .queue-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+      align-items: center;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .urg-5 { background: var(--red-bg); color: #991B1B; }
+    .urg-4 { background: #FFEDD5; color: #9A3412; }
+    .urg-3 { background: var(--amber-bg); color: #92400E; }
+    .urg-2, .urg-1 { background: var(--ice); color: var(--slate); }
+
+    .status-badge {
+      background: var(--surface-muted);
+      color: var(--slate);
+      border: 1px solid var(--border);
+    }
+
+    .status-Verified, .status-Dispatched { background: var(--teal-bg); color: #0F766E; border-color: #99F6E4; }
+    .status-Resolved { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
+
+    .badge-teal { background: var(--teal-bg); color: #0F766E; }
+    .badge-amber { background: var(--amber-bg); color: #92400E; }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+
+    /* Light Video Stage */
+    .video-stage {
+      background: var(--surface-muted);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .video-stage video {
+      width: 100%;
+      max-height: 420px;
+      display: block;
+    }
+
+    .no-video-box {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--surface-muted);
+    }
+
+    .photo-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .photo-strip img {
+      width: 124px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .detail-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* 18-Point RV QA */
+    .qa-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .qa-zone-header {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      background: var(--ice);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .qa-item-row {
+      display: grid;
+      grid-template-columns: 110px 200px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .qa-pf-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Files, Forms & Packets */
+    .files-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .file-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      background: transparent;
+      border-left: 4px solid transparent;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .file-item:hover { background: var(--surface-muted); }
+    .file-item.active {
+      background: var(--ice);
+      border-left-color: var(--orange);
+    }
+
+    .doc-preview {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--navy);
+      white-space: pre-wrap;
+    }
+
+    /* Asset & Prompt Editor */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .pack-item {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      background: transparent;
+      border-left: 4px solid transparent;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .pack-item:hover { background: var(--surface-muted); }
+    .pack-item.active {
+      background: var(--ice);
+      border-left-color: var(--orange);
+    }
+
+    .pack-filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-all;
+    }
+
+    .pack-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .code-editor {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 500px;
+      resize: vertical;
+      background: var(--surface-muted);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .code-editor:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
+    }
+
+    /* Suggestions Hub */
+    .suggestions-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .suggestion-card {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .suggestion-card:last-child { border-bottom: none; }
+
+    .suggestion-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .suggestion-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .suggestion-body {
+      font-size: 13px;
+      color: var(--slate);
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .suggestion-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--ice);
+      color: var(--slate);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      border: 1px solid #D3E1F3;
+    }
+
+    .upload-drop {
+      border: 2px dashed #B9C7DA;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      background: var(--surface-muted);
+      text-align: center;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Light Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface);
+      color: var(--navy);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Command Palette Modal */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 90px;
+    }
+
+    .cmd-backdrop.open { display: flex; }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(11, 25, 44, 0.18);
+      overflow: hidden;
+      margin: 0 16px;
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cmd-input-row input {
+      border: none;
+      box-shadow: none;
+      padding: 4px 0;
+      font-size: 14px;
+    }
+
+    .cmd-input-row input:focus {
+      box-shadow: none;
+    }
+
+    .cmd-results {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cmd-item:hover, .cmd-item.selected {
+      background: var(--ice);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.3);
+      z-index: 45;
+    }
+
+    @media (max-width: 1120px) {
+      .bento-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-span-7, .col-span-5, .col-span-6 { grid-column: span 12; }
+      .kpi-chip.hide-md { display: none; }
+    }
+
+    @media (max-width: 980px) {
+      .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-w) !important;
+      }
+      .app-shell.mobile-open .sidebar {
+        transform: translateX(0);
+      }
+      .app-shell.mobile-open .sidebar-backdrop {
+        display: block;
+      }
+      .workspace {
+        margin-left: 0 !important;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .desktop-collapse-btn {
+        display: none;
+      }
+      .queue-layout, .editor-layout, .suggestions-layout, .qa-layout, .files-layout, .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .qa-item-row {
+        grid-template-columns: 1fr;
+      }
+      .kpi-chip { display: none; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .no-print { display: none !important; }
+      .workspace { margin-left: 0 !important; }
+      .card { box-shadow: none; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- 240px Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">DR</div>
+        <div class="brand-text">
+          <div class="brand-title">Disaster Reactors</div>
+          <div class="brand-ver">Florida Flood Relief · v2.4.0</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Command &amp; Triage</div>
+          <button class="nav-item active" data-view="overviewTab" id="navOverview">
+            <span class="nav-icon">⊞</span>
+            <span class="nav-label">Command Overview</span>
+          </button>
+          <button class="nav-item" data-view="queueTab" id="navQueue">
+            <span class="nav-icon">▶</span>
+            <span class="nav-label">Video Review Queue</span>
+            <span class="nav-badge" id="navQueueBadge">0</span>
+          </button>
+          <button class="nav-item" data-view="intakeTab" id="navIntake">
+            <span class="nav-icon">＋</span>
+            <span class="nav-label">Public Survivor Intake</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Field &amp; Fleet Ops</div>
+          <button class="nav-item" data-view="qaTab" id="navQa">
+            <span class="nav-icon">✓</span>
+            <span class="nav-label">18-Point RV QA</span>
+          </button>
+          <button class="nav-item" data-view="regionalTab" id="navRegional">
+            <span class="nav-icon">◎</span>
+            <span class="nav-label">Regional Footprint &amp; GIS</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Docs &amp; Coordination</div>
+          <button class="nav-item" data-view="filesTab" id="navFiles">
+            <span class="nav-icon">▤</span>
+            <span class="nav-label">Files, Forms &amp; Packets</span>
+          </button>
+          <button class="nav-item" data-view="editorTab" id="navEditor">
+            <span class="nav-icon">✎</span>
+            <span class="nav-label">Asset &amp; Prompt Editor</span>
+          </button>
+          <button class="nav-item" data-view="suggestionsTab" id="navSuggestions">
+            <span class="nav-icon">⚑</span>
+            <span class="nav-label">Squad Tasks &amp; Notes</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="gate-pill" title="Pre-Launch Gate: Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-Off">
+          <span class="gate-dot"></span>
+          <span class="gate-pill-text">HOLD_FOR_MONDAY_GO_LIVE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- 56px Light Utility Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+          <button class="icon-btn desktop-collapse-btn" id="collapseSidebarBtn" aria-label="Toggle sidebar">⇄</button>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title" id="topbarTitle">Command Overview</div>
+            <div class="topbar-sub" id="topbarSub">Bento operations hub · Brevard Initial Staging · Central, East Central &amp; South FL (IRS Pub 3833)</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="cmd-trigger" id="cmdTriggerBtn" type="button">
+            <span>Jump to view or packet...</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <div class="kpi-chip">Submissions: <strong id="statSubs">0</strong></div>
+          <div class="kpi-chip alert">Urgency 4–5: <strong id="statCrit">0</strong></div>
+          <div class="kpi-chip hide-md">Open Tasks: <strong id="statSugs">0</strong></div>
+          <div class="kpi-chip hide-md">Media: <strong id="statMedia">0 MB</strong></div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- VIEW 1: BENTO COMMAND OVERVIEW -->
+        <section id="overviewTab" class="tab-panel active">
+          <div class="bento-kpis">
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Total Intake Submissions</span><span class="badge urg-2">Squad 11</span></div>
+              <div class="stat-card-val" id="bentoTotalSubs">0</div>
+              <div class="stat-card-foot">Live SQLite telemetry &amp; media queue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Urgency 4–5 Triage</span><span class="badge urg-5">Priority</span></div>
+              <div class="stat-card-val" id="bentoCritSubs" style="color:var(--red);">0</div>
+              <div class="stat-card-foot">Active critical &amp; mold-risk cases</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Open Squad Tasks</span><span class="badge badge-amber">13 Squads</span></div>
+              <div class="stat-card-val" id="bentoOpenTasks">0</div>
+              <div class="stat-card-foot">Directives across Central Hub</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-top"><span>Stored Media &amp; RV QA</span><span class="badge badge-teal">Fleet</span></div>
+              <div class="stat-card-val" id="bentoMediaMb">0 MB</div>
+              <div class="stat-card-foot"><span id="bentoQaCount">0</span> saved 18-Point RV inspections</div>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Urgent Triage Spotlight -->
+            <div class="card col-span-7">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Urgent Triage Spotlight (Urgency 4–5)</div>
+                  <div class="card-subtitle">Immediate displacement &amp; active flood/mold risk submissions</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('queueTab')">Open Queue →</button>
+              </div>
+              <div class="card-body" id="bentoUrgentList">
+                <div class="empty-state">Loading urgent submissions...</div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card col-span-5">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Quick Coordinator Actions</div>
+                  <div class="card-subtitle">1-click jump to active workflows</div>
+                </div>
+                <span class="tag-pill">SEND HELP → 727727</span>
+              </div>
+              <div class="card-body">
+                <div class="quick-actions-grid">
+                  <button class="quick-action-btn" onclick="switchView('intakeTab')">
+                    <span class="quick-action-title">+ Log Survivor Intake</span>
+                    <span class="quick-action-sub">Upload video, photos &amp; urgency 1–5</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="switchView('qaTab')">
+                    <span class="quick-action-title">✓ Start 18-Pt RV QA</span>
+                    <span class="quick-action-sub">Zones A/B/C safety &amp; HVAC check</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="openPacketFromOverview('pkt_day1_launch')">
+                    <span class="quick-action-title">▤ Open Day-1 Launch Packet</span>
+                    <span class="quick-action-sub">Founder queue &amp; Monday switch</span>
+                  </button>
+                  <button class="quick-action-btn" onclick="switchView('suggestionsTab')">
+                    <span class="quick-action-title">⚑ Add Squad Directive</span>
+                    <span class="quick-action-sub">Assign priority task to Squads 00–13</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Squad Directives Snapshot -->
+            <div class="card col-span-6">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Squad Directives Snapshot (Critical &amp; High)</div>
+                  <div class="card-subtitle">Open operational priorities from Squad Hub</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('suggestionsTab')">All Tasks →</button>
+              </div>
+              <div class="card-body" id="bentoTasksList">
+                <div class="empty-state">Loading squad directives...</div>
+              </div>
+            </div>
+
+            <!-- 13-County Regional Corridor Mini-Card -->
+            <div class="card col-span-6">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">13-County Regional Corridor (IRS Pub 3833)</div>
+                  <div class="card-subtitle">Brevard initial staging hub · 5 Primary + 8 Declared counties</div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="switchView('regionalTab')">Full GIS →</button>
+              </div>
+              <div class="card-body">
+                <div style="background:var(--ice); border:1px solid #C9DAEE; border-left:4px solid var(--orange); border-radius:8px; padding:11px 13px; font-size:12.5px; margin-bottom:12px;">
+                  <strong>3 Brevard Staging Hubs:</strong> Tony Rosa Community Center (Palm Bay) · Veterans Memorial Complex (West Melbourne) · Cocoa Relief Staging Depot (Cocoa)
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                  <span class="badge urg-4">Brevard (Staging)</span>
+                  <span class="badge urg-2">Volusia</span>
+                  <span class="badge urg-2">Indian River</span>
+                  <span class="badge urg-2">St. Johns</span>
+                  <span class="badge urg-2">Palm Beach</span>
+                  <span class="tag-pill">+8 Declared Counties</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">
+                  Donor Tiers: <strong>$250</strong> · <strong>$1,500</strong> · <strong>$3,500</strong> | 6-Tote Kit: <strong>$1,250</strong> | GSA Cap: <strong>$166/night</strong> | IRS Mileage: <strong>$0.14/mi</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: VIDEO REVIEW QUEUE -->
+        <section id="queueTab" class="tab-panel">
+          <div class="queue-layout">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Squad 11 Telemetry Queue</span>
+                <select id="queueFilterStatus" style="width:auto; padding:5px 9px; font-size:12px;">
+                  <option value="All">All Statuses</option>
+                  <option value="Pending Review">Pending Review</option>
+                  <option value="Verified - Dispatched">Verified - Dispatched</option>
+                  <option value="LGR / Tote 5 Queued">LGR / Tote 5 Queued</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <div class="queue-list" id="queueList">
+                <div class="empty-state">Loading intake submissions...</div>
+              </div>
+            </div>
+
+            <div class="card" id="detailCard">
+              <div class="card-header">
+                <span class="card-title" id="detailTitle">Select a submission to inspect footage</span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <button class="btn btn-outline btn-sm" id="refreshQueueBtn">Refresh</button>
+                  <button class="btn btn-danger btn-sm" id="deleteSubBtn" style="display:none;">Delete</button>
+                </div>
+              </div>
+              <div class="card-body" id="detailBody">
+                <div class="empty-state">
+                  No submission selected yet. Submit a test video in <strong>Public Survivor Intake</strong> or click an entry on the left to play its footage immediately.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PUBLIC SURVIVOR INTAKE -->
+        <section id="intakeTab" class="tab-panel">
+          <div class="card" style="max-width: 880px; margin: 0 auto;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Survivor Housing &amp; Video Damage Intake</div>
+                <div class="card-subtitle">Uploads real video (.mp4, .mov, .webm) and photos directly to persistent storage &amp; Squad 11 triage queue.</div>
+              </div>
+              <span class="tag-pill">SMS Shortcode: SEND HELP → 727727</span>
+            </div>
+            <div class="card-body">
+              <form id="intakeForm" class="form-grid">
+                <div class="form-group">
+                  <label for="intakeName">Full Name *</label>
+                  <input type="text" id="intakeName" name="name" required placeholder="e.g. Maria Gonzalez" />
+                </div>
+                <div class="form-group">
+                  <label for="intakePhone">Phone Number *</label>
+                  <input type="tel" id="intakePhone" name="phone" required placeholder="e.g. (321) 000-0000" />
+                </div>
+                <div class="form-group">
+                  <label for="intakeAddress">Street Address &amp; City *</label>
+                  <input type="text" id="intakeAddress" name="address" required placeholder="e.g. 1420 Malabar Rd, Palm Bay, FL 32907" />
+                </div>
+                <div class="form-group">
+                  <label for="intakeCounty">Declared County (13-County Footprint)</label>
+                  <select id="intakeCounty" name="county">
+                    <optgroup label="Primary Hardest-Hit &amp; Staging Counties (5)">
+                      <option value="Brevard">Brevard County (Initial Staging &amp; Launch Hub)</option>
+                      <option value="Volusia">Volusia County</option>
+                      <option value="Indian River">Indian River County</option>
+                      <option value="St. Johns">St. Johns County</option>
+                      <option value="Palm Beach">Palm Beach County</option>
+                    </optgroup>
+                    <optgroup label="Declared Regional Recovery Counties (8)">
+                      <option value="Flagler">Flagler County</option>
+                      <option value="Orange">Orange County</option>
+                      <option value="Seminole">Seminole County</option>
+                      <option value="Putnam">Putnam County</option>
+                      <option value="Osceola">Osceola County</option>
+                      <option value="Martin">Martin County</option>
+                      <option value="Okeechobee">Okeechobee County</option>
+                      <option value="Miami-Dade">Miami-Dade County</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="intakeCategory">Submitter Category</label>
+                  <select id="intakeCategory" name="submitter_category">
+                    <option value="Displaced Homeowner">Displaced Homeowner (RV / LGR Assessment)</option>
+                    <option value="Restaurant / Food Hub">Restaurant, Bar or Food Hub (Cold-Chain / Cooler)</option>
+                    <option value="Community Observer">Onlooker / Community Observer (Street &amp; Flood Telemetry)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="intakeUrgency">Urgency Score (1–5 Matrix)</label>
+                  <select id="intakeUrgency" name="urgency_score">
+                    <option value="5">5 — Critical Displacement (Uninhabitable, family on-site)</option>
+                    <option value="4">4 — Active Flood / Mold Risk (Needs LGR dehumidifier &amp; Tote 5)</option>
+                    <option value="3" selected>3 — Commercial Kitchen / Cold-Chain Down</option>
+                    <option value="2">2 — Moderate Damage / Neighborhood Telemetry</option>
+                    <option value="1">1 — General Observation / Storytelling Clip</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="intakeDetails">Damage Details &amp; Hookup Availability *</label>
+                  <textarea id="intakeDetails" name="damage_details" rows="3" required placeholder="Describe interior waterlines, drywall saturation, yard clearance for RV trailer, 30A/50A power & water hookups, or walk-in cooler failure..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="intakeVideo">Upload Damage Video (.mp4, .mov, .webm)</label>
+                  <div class="upload-drop">
+                    <input type="file" id="intakeVideo" name="video" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm" />
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">Saved to /home/antigravity/uploads/videos/</div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="intakePhotos">Upload Photos (.jpg, .png, .webp — optional, multiple)</label>
+                  <div class="upload-drop">
+                    <input type="file" id="intakePhotos" name="photos" accept=".jpg,.jpeg,.png,.webp,image/*" multiple />
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">Waterlines, breaker panel, driveway clearance</div>
+                  </div>
+                </div>
+                <div class="form-group full" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+                  <span id="uploadStatusText" style="font-size:12.5px; color:var(--muted);"></span>
+                  <button type="submit" class="btn btn-primary" id="intakeSubmitBtn">Submit Intake &amp; Upload Media</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: 18-POINT RV QA -->
+        <section id="qaTab" class="tab-panel">
+          <div class="qa-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">18-Point Physical RV Safety, Slide-Out, Awning &amp; HVAC QA Form (Squad 10)</div>
+                  <div class="card-subtitle">Track A (Donated) &amp; Track B (Loaned · Max Return May 24, 2027) · Persisted to SQLite /api/inspections</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm no-print" onclick="window.print()">Print Form</button>
+              </div>
+              <div class="card-body">
+                <form id="qaForm">
+                  <div class="form-grid-3" style="margin-bottom:14px;">
+                    <div class="form-group">
+                      <label for="qaCamperNum">Assigned Camper # *</label>
+                      <input type="text" id="qaCamperNum" required placeholder="e.g. DR-RV-001" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaAssetNum">Asset #</label>
+                      <input type="text" id="qaAssetNum" placeholder="e.g. AST-2026-01" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaDisposition">Unit Disposition</label>
+                      <select id="qaDisposition">
+                        <option value="Loaned (Track B)">Loaned (Track B — Max May 24, 2027)</option>
+                        <option value="Donated (Track A)">Donated (Track A)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qaLoanStart">Loan Start</label>
+                      <input type="date" id="qaLoanStart" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaLoanEnd">Loan End</label>
+                      <input type="date" id="qaLoanEnd" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaLoanDays">Loan Days</label>
+                      <input type="text" id="qaLoanDays" placeholder="e.g. 90" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-3" style="margin-bottom:14px; padding-top:12px; border-top:1px solid var(--border);">
+                    <div class="form-group">
+                      <label for="qaOwnerName">Owner Full Name *</label>
+                      <input type="text" id="qaOwnerName" required placeholder="e.g. John Doe" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaOwnerPhone">Owner Phone</label>
+                      <input type="tel" id="qaOwnerPhone" placeholder="e.g. (321) 000-0000" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaOwnerEmail">Owner Email</label>
+                      <input type="email" id="qaOwnerEmail" placeholder="owner@example.com" />
+                    </div>
+                    <div class="form-group full">
+                      <label for="qaOwnerAddress">Owner Return Address</label>
+                      <input type="text" id="qaOwnerAddress" placeholder="Street, City, State, ZIP" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-3" style="margin-bottom:14px; padding-top:12px; border-top:1px solid var(--border);">
+                    <div class="form-group">
+                      <label for="qaYear">RV Year</label>
+                      <input type="text" id="qaYear" placeholder="e.g. 2021" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaMake">RV Make</label>
+                      <input type="text" id="qaMake" placeholder="e.g. Keystone" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaModel">RV Model</label>
+                      <input type="text" id="qaModel" placeholder="e.g. Bullet 243BHS" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaPlate">Plate #</label>
+                      <input type="text" id="qaPlate" placeholder="Tag number" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaPlateState">Plate State</label>
+                      <input type="text" id="qaPlateState" placeholder="FL" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaTagExp">Tag Exp</label>
+                      <input type="text" id="qaTagExp" placeholder="MM/YYYY" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaVin">VIN</label>
+                      <input type="text" id="qaVin" placeholder="17-char VIN" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaSerial">Unit Serial No.</label>
+                      <input type="text" id="qaSerial" placeholder="Serial #" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaDimensions">Dimensions (L×H×W)</label>
+                      <input type="text" id="qaDimensions" placeholder="e.g. 28ft x 11ft x 8ft" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaElec">Electrical Service</label>
+                      <select id="qaElec">
+                        <option value="30A">30A</option>
+                        <option value="50A">50A</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qaDoor">Door Location</label>
+                      <select id="qaDoor">
+                        <option value="Curb Side">Curb Side</option>
+                        <option value="Rear">Rear</option>
+                        <option value="Dual / Multi-Door">Dual / Multi-Door</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qaSlide">Slide-Out Location</label>
+                      <select id="qaSlide">
+                        <option value="None">None</option>
+                        <option value="Driver Side">Driver Side</option>
+                        <option value="Curb Side">Curb Side</option>
+                        <option value="Dual">Dual</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div id="qaChecklistContainer"></div>
+
+                  <div class="form-grid-3" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+                    <div class="form-group">
+                      <label for="qaInspector">Inspector Name</label>
+                      <input type="text" id="qaInspector" placeholder="Squad 10 Lead" />
+                    </div>
+                    <div class="form-group">
+                      <label for="qaHub">Staging Hub</label>
+                      <select id="qaHub">
+                        <option value="Tony Rosa Community Center (Palm Bay)">Tony Rosa Community Center (Palm Bay)</option>
+                        <option value="Veterans Memorial Complex (West Melbourne)">Veterans Memorial Complex (West Melbourne)</option>
+                        <option value="Cocoa Relief Staging Depot (Cocoa)">Cocoa Relief Staging Depot (Cocoa)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="qaSignoff">QA Sign-Off</label>
+                      <select id="qaSignoff">
+                        <option value="Cleared for Dispatch">Cleared for Dispatch</option>
+                        <option value="Hold for Repair">Hold for Repair</option>
+                      </select>
+                    </div>
+                    <div class="form-group full">
+                      <label for="qaDefectSummary">Pre-Existing Damage / Defect Summary &amp; Deep-Clean Notes</label>
+                      <textarea id="qaDefectSummary" rows="2" placeholder="Baseline 4-side/roof/interior photos logged; interior deep-cleaned & sanitized..."></textarea>
+                    </div>
+                    <div class="form-group full" style="align-items:flex-end;">
+                      <button type="submit" class="btn btn-primary no-print">Save 18-Point Inspection to DB</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Saved RV Inspections</span>
+                <button class="btn btn-outline btn-sm" onclick="loadInspections()">Refresh</button>
+              </div>
+              <div id="qaHistoryList" style="max-height:76vh; overflow-y:auto;">
+                <div class="empty-state">Loading saved inspections...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REGIONAL FOOTPRINT & GIS -->
+        <section id="regionalTab" class="tab-panel">
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Regional Footprint &amp; IRS Publication 3833 Compliance</div>
+                <div class="card-subtitle">Brevard County is the prospective initial staging &amp; launch hub; charitable mandate covers the full Central, East Central, and South Florida disaster declaration zone.</div>
+              </div>
+              <span class="badge urg-4">Indefinite Charitable Class</span>
+            </div>
+            <div class="card-body">
+              <div style="background:var(--ice); border:1px solid #C6D7EE; border-left:4px solid var(--orange); border-radius:8px; padding:14px 16px; font-size:13px; margin-bottom:18px;">
+                <strong>IRS Pub 3833 "Indefinite Charitable Class" Rule:</strong> Charitable disaster relief funds cannot be restricted to a single narrow group or neighborhood; they must benefit a broad, indefinite class of storm victims. Defining our geographic scope across <strong>13 counties in Central, East Central, and South Florida</strong> satisfies this federal standard for Fiscal Sponsorship Agreements and LOIs.
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; margin-bottom:18px;">
+                <div class="card" style="box-shadow:none; background:var(--surface-muted);">
+                  <div class="card-header" style="padding:11px 15px;"><span class="card-title" style="font-size:13.5px;">Primary Hardest-Hit &amp; Staging (5)</span></div>
+                  <div class="card-body" style="padding:13px 15px; display:flex; flex-direction:column; gap:7px; font-size:13px;">
+                    <div><strong>1. Brevard County</strong> <span class="badge urg-4" style="margin-left:6px;">Initial Staging Hub</span></div>
+                    <div>2. Volusia County</div>
+                    <div>3. Indian River County</div>
+                    <div>4. St. Johns County</div>
+                    <div>5. Palm Beach County</div>
+                  </div>
+                </div>
+
+                <div class="card" style="box-shadow:none; background:var(--surface-muted);">
+                  <div class="card-header" style="padding:11px 15px;"><span class="card-title" style="font-size:13.5px;">Declared Regional Recovery (8)</span></div>
+                  <div class="card-body" style="padding:13px 15px; display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:13px;">
+                    <div>6. Flagler</div>
+                    <div>7. Orange</div>
+                    <div>8. Seminole</div>
+                    <div>9. Putnam</div>
+                    <div>10. Osceola</div>
+                    <div>11. Martin</div>
+                    <div>12. Okeechobee</div>
+                    <div>13. Miami-Dade</div>
+                  </div>
+                </div>
+
+                <div class="card" style="box-shadow:none; background:var(--surface-muted);">
+                  <div class="card-header" style="padding:11px 15px;"><span class="card-title" style="font-size:13.5px;">Priority Municipalities (6) &amp; Staging Hubs (3)</span></div>
+                  <div class="card-body" style="padding:13px 15px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      <span class="tag-pill">Palm Bay</span>
+                      <span class="tag-pill">Cocoa</span>
+                      <span class="tag-pill">Melbourne</span>
+                      <span class="tag-pill">Sebastian</span>
+                      <span class="tag-pill">Hollywood</span>
+                      <span class="tag-pill">Fort Lauderdale</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:8px;">
+                      <strong>Hubs:</strong> Tony Rosa Community Center (Palm Bay) · Veterans Memorial Complex (West Melbourne) · Cocoa Relief Staging Depot (Cocoa)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Light-Themed GIS SVG Card -->
+              <div class="card" style="box-shadow:none; background:var(--surface-muted);">
+                <div class="card-header" style="background:var(--surface);">
+                  <span class="card-title">Multi-County Deployment Corridor (Squad 05 GIS Matrix)</span>
+                  <span class="badge badge-teal">Light Civic-Relief Vector Map</span>
+                </div>
+                <div class="card-body" style="background:var(--ice);">
+                  <svg viewBox="0 0 920 215" style="width:100%; height:auto; display:block;">
+                    <line x1="60" y1="72" x2="860" y2="72" stroke="#1E3E62" stroke-width="4" stroke-dasharray="6 4" />
+                    <line x1="310" y1="72" x2="310" y2="158" stroke="#1E3E62" stroke-width="3" />
+                    <line x1="310" y1="158" x2="540" y2="158" stroke="#1E3E62" stroke-width="3" />
+
+                    <!-- Coastal / East Corridor -->
+                    <g transform="translate(60,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">St. Johns</text><text y="24" text-anchor="middle" fill="#52637A" font-size="10">Primary</text></g>
+                    <g transform="translate(155,72)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="-16" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Flagler</text></g>
+                    <g transform="translate(245,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Volusia</text><text y="24" text-anchor="middle" fill="#52637A" font-size="10">Primary</text></g>
+                    <g transform="translate(360,72)"><circle r="14" fill="#FF6B00" stroke="#FFFFFF" stroke-width="3"/><text y="-22" text-anchor="middle" fill="#0B192C" font-size="12" font-weight="800">Brevard (Staging Hub)</text><text y="28" text-anchor="middle" fill="#FF6B00" font-size="10.5" font-weight="700">Cocoa · Melbourne · Palm Bay</text></g>
+                    <g transform="translate(490,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Indian River</text><text y="24" text-anchor="middle" fill="#52637A" font-size="10">Sebastian</text></g>
+                    <g transform="translate(590,72)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="-16" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Martin</text></g>
+                    <g transform="translate(700,72)"><circle r="10" fill="#FFFFFF" stroke="#1E3E62" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Palm Beach</text><text y="24" text-anchor="middle" fill="#52637A" font-size="10">Primary</text></g>
+                    <g transform="translate(830,72)"><circle r="10" fill="#FFFFFF" stroke="#FF6B00" stroke-width="2.5"/><text y="-18" text-anchor="middle" fill="#0B192C" font-size="11" font-weight="700">Miami-Dade</text><text y="24" text-anchor="middle" fill="#52637A" font-size="10">Hollywood · Ft Laud</text></g>
+
+                    <!-- Central & Interior -->
+                    <g transform="translate(155,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Putnam</text></g>
+                    <g transform="translate(310,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Seminole &amp; Orange</text></g>
+                    <g transform="translate(430,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Osceola</text></g>
+                    <g transform="translate(540,158)"><circle r="8" fill="#FFFFFF" stroke="#52637A" stroke-width="2"/><text y="24" text-anchor="middle" fill="#1E3E62" font-size="11" font-weight="600">Okeechobee</text></g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: FILES, FORMS & PACKETS -->
+        <section id="filesTab" class="tab-panel">
+          <div class="files-layout">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Operational Packets &amp; Forms</div>
+                  <div class="card-subtitle" id="filesCountBadge">14 item(s)</div>
+                </div>
+                <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm files-cat-btn" data-cat="All">All</button>
+                  <button class="btn btn-outline btn-sm files-cat-btn" data-cat="Packet">Packet</button>
+                  <button class="btn btn-outline btn-sm files-cat-btn" data-cat="Form">Form</button>
+                  <button class="btn btn-outline btn-sm files-cat-btn" data-cat="Draft">Draft</button>
+                </div>
+              </div>
+              <div id="filesList" style="max-height:72vh; overflow-y:auto;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title" id="fileDetailTitle">Select a packet or form</div>
+                  <div class="card-subtitle" id="fileDetailPath"></div>
+                </div>
+                <div style="display:flex; gap:8px;" class="no-print">
+                  <button class="btn btn-outline btn-sm" id="printFileBtn">Print</button>
+                  <button class="btn btn-primary btn-sm" id="downloadFileBtn">Download .md</button>
+                </div>
+              </div>
+              <div class="card-body" id="fileDetailBody">
+                <div class="empty-state">Select a packet, form, or draft from the left list.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ASSET & PROMPT EDITOR -->
+        <section id="editorTab" class="tab-panel">
+          <div class="editor-layout">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Squad Markdown Packs</span>
+              </div>
+              <div id="packList">
+                <div class="empty-state">Loading files...</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="card-title" id="editorFileTitle">Select a file</span>
+                  <span id="editorDirtyBadge" class="badge urg-4" style="display:none; margin-left:8px;">Unsaved changes</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <span id="editorMeta" style="font-size:12px; color:var(--muted);"></span>
+                  <button class="btn btn-outline btn-sm" id="reloadPackBtn">Reload</button>
+                  <button class="btn btn-primary btn-sm" id="savePackBtn">Save Changes</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <textarea id="packEditorArea" class="code-editor" spellcheck="false" placeholder="Select a markdown pack from the left to edit..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: SQUAD TASKS & NOTES -->
+        <section id="suggestionsTab" class="tab-panel">
+          <div class="suggestions-layout">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">New Operational Idea / Directive</span>
+              </div>
+              <div class="card-body">
+                <form id="suggestionForm" style="display:flex; flex-direction:column; gap:13px;">
+                  <div class="form-group">
+                    <label for="sugTitle">Title *</label>
+                    <input type="text" id="sugTitle" required placeholder="e.g. Add bilingual Spanish intake toggle" />
+                  </div>
+                  <div class="form-group">
+                    <label for="sugSquad">Target Squad Tag</label>
+                    <select id="sugSquad">
+                      <option value="squad_00_central_coordinator">squad_00_central_coordinator</option>
+                      <option value="squad_01_logistics_supply_chain">squad_01_logistics_supply_chain</option>
+                      <option value="squad_02_b2b_partnerships">squad_02_b2b_partnerships</option>
+                      <option value="squad_03_pr_donor_relations">squad_03_pr_donor_relations</option>
+                      <option value="squad_04_social_media_content">squad_04_social_media_content</option>
+                      <option value="squad_05_web_gis_map_dev">squad_05_web_gis_map_dev</option>
+                      <option value="squad_06_financial_management">squad_06_financial_management</option>
+                      <option value="squad_07_legal_compliance_data_security">squad_07_legal_compliance_data_security</option>
+                      <option value="squad_08_grant_writing_funding">squad_08_grant_writing_funding</option>
+                      <option value="squad_09_project_management_unit">squad_09_project_management_unit</option>
+                      <option value="squad_10_quality_assurance">squad_10_quality_assurance</option>
+                      <option value="squad_11_citizen_telemetry_video_intake">squad_11_citizen_telemetry_video_intake</option>
+                      <option value="squad_12_innovation_cross_squad_lab" selected>squad_12_innovation_cross_squad_lab</option>
+                      <option value="squad_13_merch_mobile_engagement">squad_13_merch_mobile_engagement</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="sugPriority">Priority</label>
+                    <select id="sugPriority">
+                      <option value="Critical">Critical</option>
+                      <option value="High">High</option>
+                      <option value="Normal" selected>Normal</option>
+                      <option value="Idea">Idea / R&amp;D</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="sugAuthor">Author</label>
+                    <input type="text" id="sugAuthor" value="Robert Davis" />
+                  </div>
+                  <div class="form-group">
+                    <label for="sugContent">Details / Change Request *</label>
+                    <textarea id="sugContent" rows="4" required placeholder="Describe the operational change, resource need, or squad directive..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Save to Squad Hub</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">Active Suggestions &amp; Squad Directives</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <select id="sugFilterSquad" style="width:auto; padding:5px 9px; font-size:12px;">
+                    <option value="All">All Squads</option>
+                    <option value="squad_00_central_coordinator">Squad 00 — Central</option>
+                    <option value="squad_01_logistics_supply_chain">Squad 01 — Logistics</option>
+                    <option value="squad_02_b2b_partnerships">Squad 02 — B2B</option>
+                    <option value="squad_03_pr_donor_relations">Squad 03 — PR/Donor</option>
+                    <option value="squad_04_social_media_content">Squad 04 — Social</option>
+                    <option value="squad_05_web_gis_map_dev">Squad 05 — Web/GIS</option>
+                    <option value="squad_06_financial_management">Squad 06 — Finance</option>
+                    <option value="squad_07_legal_compliance_data_security">Squad 07 — Legal</option>
+                    <option value="squad_08_grant_writing_funding">Squad 08 — Grants</option>
+                    <option value="squad_09_project_management_unit">Squad 09 — PMU</option>
+                    <option value="squad_10_quality_assurance">Squad 10 — QA</option>
+                    <option value="squad_11_citizen_telemetry_video_intake">Squad 11 — Telemetry</option>
+                    <option value="squad_12_innovation_cross_squad_lab">Squad 12 — Innovation</option>
+                    <option value="squad_13_merch_mobile_engagement">Squad 13 — Merch/SMS</option>
+                  </select>
+                  <select id="sugFilterStatus" style="width:auto; padding:5px 9px; font-size:12px;">
+                    <option value="All">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Implemented">Implemented</option>
+                  </select>
+                </div>
+              </div>
+              <div id="suggestionsList">
+                <div class="empty-state">Loading suggestions...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Cmd/Ctrl+K Command Palette -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-row">
+        <span style="color:var(--muted); font-weight:700;">⌘</span>
+        <input type="text" id="cmdInput" placeholder="Search views, packets, forms, or quick actions..." autocomplete="off" />
+        <button class="btn btn-outline btn-sm" id="cmdCloseBtn" type="button">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const VIEW_META = {
+      overviewTab: { title: 'Command Overview', sub: 'Bento operations hub · Brevard Initial Staging · Central, East Central & South FL (IRS Pub 3833)' },
+      queueTab: { title: 'Video Review Queue', sub: 'Squad 11 live damage telemetry, HTML5 video playback & triage dispatch' },
+      intakeTab: { title: 'Public Survivor Intake', sub: 'Multipart video & photo damage intake across 13 declared Florida counties' },
+      qaTab: { title: '18-Point RV QA', sub: 'Squad 10 physical safety, slide-out, awning & HVAC inspection persisted to SQLite' },
+      regionalTab: { title: 'Regional Footprint & GIS', sub: 'IRS Pub 3833 Indefinite Charitable Class · 5 Primary + 8 Declared counties · 3 Brevard hubs' },
+      filesTab: { title: 'Files, Forms & Packets', sub: '14 operational packets, forms, and counsel-review drafts' },
+      editorTab: { title: 'Asset & Prompt Editor', sub: 'Live Markdown pack editor wired to /api/packs' },
+      suggestionsTab: { title: 'Squad Tasks & Notes', sub: 'Cross-squad directives & innovation backlog across Squads 00–13' }
+    };
+
+    const QA_ITEMS = [
+      { zone: 'Zone A — Exterior Walk-Around, Chassis & Envelope', num: 1, title: 'Hitch & Coupler', desc: 'Latch mechanism, safety chains, breakaway cable, 7-pin electrical plug verified.' },
+      { num: 2, title: 'Tires', desc: 'DOT date codes under 5 years, no sidewall dry-rot, cold PSI verified.' },
+      { num: 3, title: 'Running Gear', desc: 'Wheel bearings greased, electric drum brakes tested with in-cab controller.' },
+      { num: 4, title: 'Leveling & Stabilization', desc: 'Stabilizer jacks operational, wheel chocks & leveling blocks loaded.' },
+      { num: 5, title: 'Waste Holding Tanks', desc: 'Black and gray gate valves operate smoothly without weeping, sewer collar intact.' },
+      { num: 6, title: 'Door Locks & Keys', desc: 'Entry door, compartment locks, and deadbolt latch securely; physical key(s) verified & tagged.' },
+      { num: 7, title: 'Slide-Out Verification & Seals', desc: 'Slide-out(s) extend/retract smoothly without binding; top/side/bottom wiper & bulb seals intact.' },
+      { num: 8, title: 'Awning Condition & Operation', hasAwningType: true, desc: 'Check fabric for tears/rot, arms & latches secure, smooth extend & retract.' },
+      { num: 9, title: 'Roof & Sealing', desc: 'Lap sealant checked, roof seams intact, zero active water ingress.' },
+      { zone: 'Zone B — Utilities Hookup & Systems Power-Up', num: 10, title: 'Battery Health', desc: '12V deep-cycle auxiliary battery load tested (holds >= 12.4V resting).' },
+      { num: 11, title: 'Shore Power Electrical', desc: '30A/50A main breaker tested, polarity checked, converter 13.6–14.4V DC output.' },
+      { num: 12, title: 'LP Gas System', desc: 'Manometer pressure decay test (zero leaks), regulator verified, tanks in date.' },
+      { num: 13, title: 'Fresh Water System', desc: 'PEX lines pressurized to 40 PSI, pump cycles off under pressure, water heater flushed.' },
+      { zone: 'Zone C — Interior Systems & Life Safety', num: 14, title: 'Outlets & GFCI', desc: 'All kitchen, bath, exterior GFCI outlets tested and tripping within spec.' },
+      { num: 15, title: 'HVAC / Climate Control', desc: 'Roof A/C or mini-split pulls rated amps, coils clean, delta-T >= 15°F.' },
+      { num: 16, title: 'Life Safety Detectors', desc: 'Fresh 9V batteries installed in smoke alarm, CO detector, and LP sensor.' },
+      { num: 17, title: 'Fire Extinguisher', desc: '2.5 lb ABC extinguisher mounted, pressure needle in green zone, inspected.' },
+      { num: 18, title: 'Emergency Egress', desc: 'Emergency window latches open freely and screen releases easily.' }
+    ];
+
+    const OPS_FILES = [
+      {
+        id: 'pkt_rv_order',
+        category: 'Packet',
+        status: 'PACKET',
+        title: 'RV Owner Intake & Order Execution Packet (5-Form Bundle)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/',
+        desc: 'Complete bundle executed when an RV owner donates (Track A) or loans (Track B) a unit.',
+        includedIds: ['form_rv_sop', 'draft_track_b', 'form_18pt_qa', 'form_6tote', 'draft_occupancy', 'draft_driver']
+      },
+      {
+        id: 'pkt_day1_launch',
+        category: 'Packet',
+        status: 'PACKET',
+        title: 'Day-1 & Monday Go-Live Launch Packet',
+        path: 'operations/00_COMMAND_CENTER/',
+        desc: 'Founder Action Queue, Day-1 outreach sequence, 17-Day Tracker, and Monday Go-Live Switch.',
+        includedIds: ['form_founder_queue', 'form_day1_plan', 'form_monday_switch', 'form_policies']
+      },
+      {
+        id: 'form_18pt_qa',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: '18-Point Physical RV QA Inspection Form (Squad 10)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/03_15_POINT_QA_INSPECTION_FORM.md',
+        desc: 'Assigned Camper #, Asset #, Track A/B, May 24 2027, Dual/Multi-Door, Awning Manual/Powered, U-Haul Damage Log & Deep Clean check.',
+        content: '# 18-Point Physical RV Safety, Slide-Out, Awning & HVAC QA Inspection Form (Squad 10)\nAssigned Camper #: DR-RV-________ | Asset #: ____________\nUnit Disposition: [ ] Donated (Track A)  [ ] Loaned (Track B - Max Return: May 24, 2027)\nLoan Term: Start:__/__/__  End:__/__/__  ____Days\n\nSpecs: Year / Make / Model / Plate / State / Exp / VIN / Unit Serial No. / LxHxW / 30A-50A / Door (Curb, Rear, Dual/Multi-Door) / Slide-Out\n\nZone A (Exterior): 1. Hitch & Coupler | 2. Tires | 3. Running Gear | 4. Leveling & Stabilization | 5. Waste Tanks | 6. Door Locks & Keys | 7. Slide-Out & Seals | 8. Awning (Manual / Powered / N/A) | 9. Roof & Sealing\nZone B (Utilities): 10. Battery | 11. Shore Power | 12. LP Gas | 13. Fresh Water\nZone C (Interior): 14. Outlets & GFCI | 15. HVAC | 16. Detectors | 17. Fire Extinguisher | 18. Emergency Egress\n\nSection 4: Pre-Existing Damage & Baseline Photos (4 Sides, Roof, Interior) + Owner Signature\nSection 5: [ ] Interior Deep-Cleaned & Sanitized | QA Sign-Off: YES / NO'
+      },
+      {
+        id: 'form_rv_sop',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'RV Owner Intake & Order Execution SOP',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/01_RV_OWNER_INTAKE_AND_ORDER_SOP.md',
+        desc: 'Step-by-step workflow from owner call to ESF-15 matching, deep clean, 6-tote load, and key handover.',
+        content: '# RV Owner Intake & Order Execution SOP\nStep 1: Triage & Track Selection (Track A Donation vs Track B Bailment)\nStep 2: Legal, Insurance Rider & ESF-15 / EmergencyRV Referral Match\nStep 3: Tow Driver Dispatch & IRS Accountable Plan Packet\nStep 4: 18-Point QA Inspection, Interior Deep Clean & Exterior Wash, 6-Tote ($1,250) Load\nStep 5: Key Handover & Survivor Occupancy License Execution'
+      },
+      {
+        id: 'form_6tote',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: '6-Tote $1,250 Move-In Kit Packing Manifest (Squad 01)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/04_SIX_TOTE_1250_PACKING_MANIFEST.md',
+        desc: 'Itemized $1,250 tote breakdown (Priority 1 Cleanup $240, Water $180, Food $260, Bedding $220, Hygiene $160, Power $190).',
+        content: '# 6-Tote $1,250 Move-In Kit Packing Manifest\n- Priority 1 Cleanup & Tools ($240): 5-gal bucket, unscented bleach (upright, NEVER sealed inside bucket), 10 N95s, goggles, gloves, scrub brush, 3-mil bags, chocks, 30A/50A dogbones.\n- Tote 1 Water & Hookup ($180)\n- Tote 2 Food & Kitchen ($260)\n- Tote 3 Bedding & Linens ($220)\n- Tote 4 Hygiene & First Aid ($160) — rapid-dissolve RV TP!\n- Tote 6 Power & Lighting ($190)'
+      },
+      {
+        id: 'form_policies',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Core Operational & Compliance Policies',
+        path: 'operations/02_POLICIES_AND_LEGAL/CORE_OPERATIONAL_POLICIES.md',
+        desc: 'Zero Uncoordinated Deployment, IRS Pub 3833 13-county mandate, Privacy Shield, DBPR boundary, Two-Way Clean/Wash.',
+        content: '# Core Operational & Compliance Policies\n1. Zero Uncoordinated Deployment (ESF-15 / EmergencyRV match required)\n2. IRS Pub 3833 Indefinite Charitable Class (Brevard initial staging hub; Central, East Central & South FL)\n3. Privacy Shield (Zero PII in public reports/GIS)\n4. Phase 1 DBPR Licensing Boundary (portable stabilization only)\n5. Strict Do-Not-Donate List\n6. IRS Accountable Plan ($166/night Brevard GSA cap; $0.14/mi vs receipt-backed)\n7. Inclusive Camper Intake, Baseline Photos & Two-Way Clean/Wash Policy'
+      },
+      {
+        id: 'form_founder_queue',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Founder Action Queue (Blocking Approvals)',
+        path: 'operations/00_COMMAND_CENTER/FOUNDER_ACTION_QUEUE.md',
+        desc: 'Fiscal Sponsorship / Sunbiz / FDACS, ESF-15 & EmergencyRV, FL Counsel Review, and Staging Hub checks.',
+        content: '# Founder Action Queue\n[ ] Fiscal Sponsorship (The Relief Foundation / Givinga / Fiscal Sponsorship Allies) + FL Sunbiz ($70)\n[ ] United Way Space Coast (ESF 15) & EmergencyRV referral handshake\n[ ] Florida Counsel Review of Track B Bailment & Occupancy License\n[ ] Staging Hub Clearance (Tony Rosa, Veterans Memorial, Cocoa Relief Depot)'
+      },
+      {
+        id: 'form_day1_plan',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Day-1 Step-by-Step Launch Plan (Outreach Templates)',
+        path: 'operations/00_COMMAND_CENTER/DAY_1_STEP_BY_STEP_ACTION_PLAN.md',
+        desc: 'Ready-to-send outreach emails for Fiscal Sponsor, ESF-15/EmergencyRV, Staging Hubs, and FL Counsel.',
+        content: '# Day-1 Step-by-Step Launch Plan\n1. Fiscal Sponsorship Inquiry (3-7 day fast-start)\n2. ESF-15 & EmergencyRV Referral Handshake\n3. Staging Hub Site Request (Palm Bay, West Melbourne, Cocoa)\n4. Florida Counsel Review Packet'
+      },
+      {
+        id: 'form_monday_switch',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Monday Go-Live Launch Switch',
+        path: 'operations/00_COMMAND_CENTER/MONDAY_GO_LIVE_LAUNCH_SWITCH.md',
+        desc: 'Flip-the-switch sequence once Sponsorship + Insurance Rider confirm on Monday.',
+        content: '# Monday Go-Live Launch Switch\nGate: Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-off\n1. Un-hold Squad 04 Winter Storage Hack posts\n2. Activate Squad 02 Cooper & Hunter Doral pitch\n3. Activate Squad 03 48-hr donor stewardship\n4. Unlock Squad 01/10 staging & ESF-15 dispatch'
+      },
+      {
+        id: 'draft_track_b',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Track B: 60–180 Day / Winter-Season RV Bailment Agreement',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/02_TRACK_B_BAILMENT_AGREEMENT_DRAFT.md',
+        desc: 'Owner loan agreement with May 24, 2027 max return, disaster insurance rider, return wash & equal/better guarantee.',
+        content: '# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Track B RV Bailment Agreement\nTerm: 60 / 90 / 180 Days or Winter-Season (Max Return: May 24, 2027 — Pre-Memorial Day Prep)\n- Disaster Insurance Rider & Return Guarantee (equal or better condition)\n- Foundation washes exterior & cleans/sanitizes interior prior to return\n- Pre/Post 18-Point Inspection & Baseline Photos\n- Optional Mutual Extension or Track A Donation Conversion'
+      },
+      {
+        id: 'draft_occupancy',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Temporary Survivor Emergency Occupancy License & Care Agreement',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/05_SURVIVOR_OCCUPANCY_LICENSE_DRAFT.md',
+        desc: 'Revocable emergency license (NOT Ch. 83 lease), property owner consent, rapid-dissolve TP rule, key release.',
+        content: '# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Temporary Survivor Emergency Occupancy License\n- Revocable humanitarian license (NOT a FL Ch. 83 residential lease), $0.00 rent\n- Host Property Owner Consent (30A/50A, potable water, sewer/pump-out; no unlicensed breaker drops/sewer taps)\n- Rapid-dissolve RV toilet paper ONLY, black-tank valve discipline, zero modifications\n- Pre-occupancy inspection & Key Release'
+      },
+      {
+        id: 'draft_cleanout_waiver',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Homeowner Cleanout & Volunteer Right-of-Entry Waiver',
+        path: 'operations/02_POLICIES_AND_LEGAL/HOMEOWNER_CLEANOUT_AND_VOLUNTEER_WAIVER_DRAFT.md',
+        desc: 'Authorizes flood muck-out & portable LGR/spot cooler setup with DBPR boundary & mandatory PPE.',
+        content: '# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Homeowner Cleanout & Volunteer Waiver\n- Scope: Muck-out, debris removal, portable LGR dehumidifiers / spot coolers / generators\n- Strict DBPR Exclusion: No unlicensed breaker panels, central HVAC, or plumbing/sewer taps\n- Mandatory PPE: N95s, goggles, waterproof & leather gloves'
+      },
+      {
+        id: 'draft_driver',
+        category: 'Draft',
+        status: 'DRAFT — HOLD UNTIL GO-LIVE',
+        title: 'Volunteer Tow Driver Onboarding & IRS Accountable Plan Dispatch',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/06_VOLUNTEER_TOW_DRIVER_ONBOARDING_AND_DISPATCH_DRAFT.md',
+        desc: 'GVWR/brake controller checks, $166/night Brevard GSA cap, itemized fuel/toll/odometer logs.',
+        content: '# [DRAFT — HOLD UNTIL MONDAY GO-LIVE] Volunteer Tow Driver Onboarding & Dispatch\n- Tow-vehicle GVWR, hitch class & in-cab brake controller verification\n- IRS Accountable Plan (Pub 463 & 3833): itemized fuel, tolls, odometer logs, $166/night Brevard GSA cap'
+      },
+      {
+        id: 'draft_winter_hack',
+        category: 'Draft',
+        status: 'DRAFT — HOLD UNTIL GO-LIVE',
+        title: 'Squad 04: "Ultimate Winter Storage Hack" Campaign',
+        path: 'operations/99_DRAFTS_SAMPLES_MOCKUPS/DRAFT_SQUAD_04_WINTER_STORAGE_HACK_CAMPAIGN.md',
+        desc: '30s Reel/TikTok, Facebook/Nextdoor, and YouTube scripts ($600-$1,200 savings, May 24 return).',
+        content: '# [DRAFT — HOLD UNTIL MONDAY GO-LIVE] Squad 04 Winter Storage Hack\nHook: Save $600–$1,200 on winter storage + May 24th Pre-Memorial Day return.\nFormats: 30s Reel/TikTok/Short, Facebook/Nextdoor Northern RV post, YouTube B-Roll Voiceover.'
+      }
+    ];
+
+    const state = {
+      activeView: 'overviewTab',
+      submissions: [],
+      selectedSubId: null,
+      inspections: [],
+      packs: [],
+      selectedPack: null,
+      packOriginalContent: '',
+      suggestions: [],
+      activeFilesCat: 'All',
+      selectedOpsFileId: 'pkt_rv_order',
+      cmdSelectedIdx: 0,
+      cmdFiltered: []
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleString();
+      } catch {
+        return iso;
+      }
+    }
+
+    // Sidebar & View Switching
+    function switchView(viewId) {
+      state.activeView = viewId;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === viewId);
+      });
+      const meta = VIEW_META[viewId] || VIEW_META.overviewTab;
+      document.getElementById('topbarTitle').textContent = meta.title;
+      document.getElementById('topbarSub').textContent = meta.sub;
+      document.getElementById('appShell').classList.remove('mobile-open');
+    }
+
+    window.switchView = switchView;
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('collapseSidebarBtn').addEventListener('click', () => {
+      document.getElementById('appShell').classList.toggle('sidebar-collapsed');
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('appShell').classList.toggle('mobile-open');
+    });
+
+    document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+      document.getElementById('appShell').classList.remove('mobile-open');
+    });
+
+    // Command Palette (Cmd/Ctrl+K)
+    function buildCmdItems() {
+      const items = [
+        { type: 'View', label: 'Command Overview (Bento Home)', action: () => switchView('overviewTab') },
+        { type: 'View', label: 'Video Review Queue', action: () => switchView('queueTab') },
+        { type: 'View', label: 'Public Survivor Intake', action: () => switchView('intakeTab') },
+        { type: 'View', label: '18-Point RV QA Form', action: () => switchView('qaTab') },
+        { type: 'View', label: 'Regional Footprint & GIS', action: () => switchView('regionalTab') },
+        { type: 'View', label: 'Files, Forms & Packets', action: () => switchView('filesTab') },
+        { type: 'View', label: 'Asset & Prompt Editor', action: () => switchView('editorTab') },
+        { type: 'View', label: 'Squad Tasks & Notes', action: () => switchView('suggestionsTab') }
+      ];
+      OPS_FILES.forEach(f => {
+        items.push({
+          type: f.category,
+          label: f.title,
+          action: () => {
+            switchView('filesTab');
+            selectOpsFile(f.id);
+          }
+        });
+      });
+      return items;
+    }
+
+    function openCmdPalette() {
+      const backdrop = document.getElementById('cmdBackdrop');
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      const input = document.getElementById('cmdInput');
+      input.value = '';
+      state.cmdSelectedIdx = 0;
+      renderCmdResults('');
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeCmdPalette() {
+      const backdrop = document.getElementById('cmdBackdrop');
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderCmdResults(query) {
+      const q = query.trim().toLowerCase();
+      const all = buildCmdItems();
+      state.cmdFiltered = q ? all.filter(i => i.label.toLowerCase().includes(q) || i.type.toLowerCase().includes(q)) : all.slice(0, 10);
+      if (state.cmdSelectedIdx >= state.cmdFiltered.length) state.cmdSelectedIdx = 0;
+      const container = document.getElementById('cmdResults');
+      if (!state.cmdFiltered.length) {
+        container.innerHTML = '<div class="empty-state">No matching views or packets.</div>';
+        return;
+      }
+      container.innerHTML = state.cmdFiltered.map((item, idx) => `
+        <button type="button" class="cmd-item ${idx === state.cmdSelectedIdx ? 'selected' : ''}" onclick="executeCmdItem(${idx})">
+          <span>${escapeHtml(item.label)}</span>
+          <span class="tag-pill">${escapeHtml(item.type)}</span>
+        </button>
+      `).join('');
+    }
+
+    window.executeCmdItem = function(idx) {
+      const item = state.cmdFiltered[idx];
+      if (item) {
+        closeCmdPalette();
+        item.action();
+      }
+    };
+
+    document.getElementById('cmdTriggerBtn').addEventListener('click', openCmdPalette);
+    document.getElementById('cmdCloseBtn').addEventListener('click', closeCmdPalette);
+    document.getElementById('cmdBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'cmdBackdrop') closeCmdPalette();
+    });
+    document.getElementById('cmdInput').addEventListener('input', (e) => {
+      state.cmdSelectedIdx = 0;
+      renderCmdResults(e.target.value);
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (document.getElementById('cmdBackdrop').classList.contains('open')) {
+        if (e.key === 'Escape') closeCmdPalette();
+        else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.cmdSelectedIdx = (state.cmdSelectedIdx + 1) % Math.max(1, state.cmdFiltered.length);
+          renderCmdResults(document.getElementById('cmdInput').value);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.cmdSelectedIdx = (state.cmdSelectedIdx - 1 + Math.max(1, state.cmdFiltered.length)) % Math.max(1, state.cmdFiltered.length);
+          renderCmdResults(document.getElementById('cmdInput').value);
+        } else if (e.key === 'Enter' && state.cmdFiltered[state.cmdSelectedIdx]) {
+          e.preventDefault();
+          window.executeCmdItem(state.cmdSelectedIdx);
+        }
+      }
+    });
+
+    // Health / Stats
+    async function loadStats() {
+      const res = await fetch('/api/health');
+      const data = await res.json();
+      document.getElementById('statSubs').textContent = data.stats.total_submissions;
+      document.getElementById('statCrit').textContent = data.stats.critical_active;
+      document.getElementById('statSugs').textContent = data.stats.open_suggestions;
+      document.getElementById('statMedia').textContent = `${data.stats.stored_media_mb} MB`;
+      document.getElementById('navQueueBadge').textContent = data.stats.total_submissions;
+
+      document.getElementById('bentoTotalSubs').textContent = data.stats.total_submissions;
+      document.getElementById('bentoCritSubs').textContent = data.stats.critical_active;
+      document.getElementById('bentoOpenTasks').textContent = data.stats.open_suggestions;
+      document.getElementById('bentoMediaMb').textContent = `${data.stats.stored_media_mb} MB`;
+    }
+
+    // Bento Overview Renderers
+    function renderBentoUrgent() {
+      const container = document.getElementById('bentoUrgentList');
+      const urgent = state.submissions.filter(s => s.urgency_score >= 4 && s.status !== 'Resolved').slice(0, 4);
+      if (!urgent.length) {
+        container.innerHTML = '<div class="empty-state">No active Urgency 4–5 submissions in queue. Submit one in Public Survivor Intake.</div>';
+        return;
+      }
+      container.innerHTML = urgent.map(s => `
+        <div class="spotlight-row">
+          <div>
+            <div style="font-weight:700; font-size:13px; color:var(--navy);">${escapeHtml(s.tracking_code)} — ${escapeHtml(s.name)}</div>
+            <div style="font-size:12px; color:var(--muted);">${escapeHtml(s.county)} · ${escapeHtml(s.address)}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="badge urg-${s.urgency_score}">Urgency ${s.urgency_score}/5</span>
+            <button class="btn btn-outline btn-sm" onclick="jumpToSubmission(${s.id})">Inspect</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.jumpToSubmission = function(id) {
+      switchView('queueTab');
+      selectSubmission(id);
+    };
+
+    window.openPacketFromOverview = function(pktId) {
+      switchView('filesTab');
+      selectOpsFile(pktId);
+    };
+
+    function renderBentoTasks() {
+      const container = document.getElementById('bentoTasksList');
+      const openTasks = state.suggestions.filter(s => s.status !== 'Implemented' && (s.priority === 'Critical' || s.priority === 'High' || s.status === 'Open')).slice(0, 4);
+      if (!openTasks.length) {
+        container.innerHTML = '<div class="empty-state">No open squad directives.</div>';
+        return;
+      }
+      container.innerHTML = openTasks.map(t => `
+        <div class="spotlight-row">
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:13px; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(t.title)}</div>
+            <div style="font-size:11.5px; color:var(--muted);"><span class="tag-pill">${escapeHtml(t.squad_tag)}</span> · ${escapeHtml(t.status)}</div>
+          </div>
+          <span class="badge ${t.priority === 'Critical' ? 'urg-5' : t.priority === 'High' ? 'urg-4' : 'urg-2'}">${escapeHtml(t.priority)}</span>
+        </div>
+      `).join('');
+    }
+
+    // Submissions Queue
+    async function loadSubmissions() {
+      const status = document.getElementById('queueFilterStatus').value;
+      const res = await fetch(`/api/submissions?status=${encodeURIComponent(status)}`);
+      const data = await res.json();
+      state.submissions = data.submissions;
+      renderQueue();
+      renderBentoUrgent();
+      if (state.selectedSubId) {
+        const stillExists = state.submissions.find(s => s.id === state.selectedSubId);
+        if (stillExists) renderSubmissionDetail(stillExists);
+        else clearSubmissionDetail();
+      } else if (state.submissions.length > 0) {
+        selectSubmission(state.submissions[0].id);
+      }
+    }
+
+    function renderQueue() {
+      const list = document.getElementById('queueList');
+      if (state.submissions.length === 0) {
+        list.innerHTML = '<div class="empty-state">No submissions match this filter.</div>';
+        return;
+      }
+      list.innerHTML = state.submissions.map(s => `
+        <button class="queue-item ${s.id === state.selectedSubId ? 'selected' : ''}" onclick="selectSubmission(${s.id})">
+          <div class="queue-item-top">
+            <span class="queue-name">${escapeHtml(s.name)}</span>
+            <span class="badge urg-${s.urgency_score}">Urgency ${s.urgency_score}/5</span>
+          </div>
+          <div style="font-size:12px; color:var(--slate);">${escapeHtml(s.address)}</div>
+          <div class="queue-meta">
+            <span>${escapeHtml(s.tracking_code)}</span>
+            <span>· ${escapeHtml(s.county)}</span>
+            <span>· ${s.video_url ? '🎥 Video' : 'No Video'}${s.photo_urls.length ? ` + ${s.photo_urls.length} Photo(s)` : ''}</span>
+            <span class="badge status-badge status-${escapeHtml(s.status.split(' ')[0])}">${escapeHtml(s.status)}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    window.selectSubmission = function(id) {
+      state.selectedSubId = id;
+      renderQueue();
+      const sub = state.submissions.find(s => s.id === id);
+      if (sub) renderSubmissionDetail(sub);
+    };
+
+    function clearSubmissionDetail() {
+      state.selectedSubId = null;
+      document.getElementById('detailTitle').textContent = 'Select a submission to inspect footage';
+      document.getElementById('deleteSubBtn').style.display = 'none';
+      document.getElementById('detailBody').innerHTML = '<div class="empty-state">Select a submission on the left to inspect its video &amp; details.</div>';
+    }
+
+    function renderSubmissionDetail(s) {
+      document.getElementById('detailTitle').textContent = `${s.tracking_code} — ${s.name}`;
+      const delBtn = document.getElementById('deleteSubBtn');
+      delBtn.style.display = 'inline-flex';
+      delBtn.onclick = () => deleteSubmission(s.id);
+
+      const videoHtml = s.video_url
+        ? `<div class="video-stage">
+             <video controls preload="metadata" key="${s.video_url}">
+               <source src="${s.video_url}" />
+               Your browser does not support HTML5 video playback.
+             </video>
+           </div>`
+        : `<div class="video-stage"><div class="no-video-box">No video file was attached to this intake submission.</div></div>`;
+
+      const photosHtml = s.photo_urls.length
+        ? `<div class="photo-strip">${s.photo_urls.map(url => `<a href="${url}" target="_blank"><img src="${url}" alt="Damage photo" /></a>`).join('')}</div>`
+        : '';
+
+      document.getElementById('detailBody').innerHTML = `
+        ${videoHtml}
+        ${photosHtml}
+        <div class="detail-grid">
+          <div><div class="detail-label">Phone</div><div>${escapeHtml(s.phone)}</div></div>
+          <div><div class="detail-label">County / Category</div><div>${escapeHtml(s.county)} · ${escapeHtml(s.submitter_category)}</div></div>
+          <div style="grid-column:1/-1;"><div class="detail-label">Address</div><div>${escapeHtml(s.address)}</div></div>
+          <div style="grid-column:1/-1;"><div class="detail-label">Damage &amp; Hookup Details</div><div>${escapeHtml(s.damage_details)}</div></div>
+          <div><div class="detail-label">Original File</div><div>${escapeHtml(s.video_original_name || 'N/A')}</div></div>
+          <div><div class="detail-label">Submitted At</div><div>${fmtDate(s.created_at)}</div></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="triageStatus">Triage Status</label>
+            <select id="triageStatus">
+              ${['Pending Review', 'Verified - Dispatched', 'LGR / Tote 5 Queued', 'Resolved']
+                .map(st => `<option value="${st}" ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="triageUrgency">Urgency Score</label>
+            <select id="triageUrgency">
+              ${[5, 4, 3, 2, 1].map(u => `<option value="${u}" ${s.urgency_score === u ? 'selected' : ''}>Score ${u}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="triageNotes">Coordinator Dispatch Notes</label>
+            <textarea id="triageNotes" rows="2" placeholder="Assign tow driver, LGR unit count, or QA follow-up...">${escapeHtml(s.coordinator_notes || '')}</textarea>
+          </div>
+          <div class="form-group full" style="align-items:flex-end;">
+            <button class="btn btn-slate" onclick="saveSubmissionTriage(${s.id})">Update Triage &amp; Notes</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveSubmissionTriage = async function(id) {
+      const status = document.getElementById('triageStatus').value;
+      const urgency_score = parseInt(document.getElementById('triageUrgency').value, 10);
+      const coordinator_notes = document.getElementById('triageNotes').value;
+      const res = await fetch(`/api/submissions/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, urgency_score, coordinator_notes }),
+      });
+      if (res.ok) {
+        showToast('Submission triage updated');
+        await loadSubmissions();
+        await loadStats();
+      } else {
+        showToast('Error updating submission');
+      }
+    };
+
+    async function deleteSubmission(id) {
+      if (!confirm('Delete this submission and its uploaded media files?')) return;
+      const res = await fetch(`/api/submissions/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Submission deleted');
+        state.selectedSubId = null;
+        await loadSubmissions();
+        await loadStats();
+      }
+    }
+
+    document.getElementById('queueFilterStatus').addEventListener('change', loadSubmissions);
+    document.getElementById('refreshQueueBtn').addEventListener('click', loadSubmissions);
+
+    // Public Intake Form
+    document.getElementById('intakeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('intakeSubmitBtn');
+      const statusText = document.getElementById('uploadStatusText');
+      btn.disabled = true;
+      statusText.textContent = 'Uploading media & saving to SQLite...';
+
+      const formData = new FormData(e.target);
+      try {
+        const res = await fetch('/api/intake', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) {
+          statusText.textContent = data.detail || 'Upload failed';
+          showToast(data.detail || 'Upload failed');
+        } else {
+          e.target.reset();
+          statusText.textContent = `Saved! Tracking Code: ${data.submission.tracking_code}`;
+          showToast(`Intake ${data.submission.tracking_code} uploaded!`);
+          state.selectedSubId = data.submission.id;
+          await loadSubmissions();
+          await loadStats();
+          switchView('queueTab');
+        }
+      } catch (err) {
+        statusText.textContent = 'Network error during upload.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // 18-Point RV QA
+    function renderQaChecklist() {
+      const container = document.getElementById('qaChecklistContainer');
+      container.innerHTML = QA_ITEMS.map(item => `
+        ${item.zone ? `<div class="qa-zone-header">${escapeHtml(item.zone)}</div>` : ''}
+        <div class="qa-item-row">
+          <div class="qa-pf-group">
+            <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="qa_pf_${item.num}" value="PASS" checked /> PASS</label>
+            <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer; color:var(--red);"><input type="radio" name="qa_pf_${item.num}" value="FAIL" /> FAIL</label>
+          </div>
+          <div style="font-weight:700; color:var(--navy);">${item.num}. ${escapeHtml(item.title)}</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${item.hasAwningType ? `<div style="display:flex; flex-wrap:wrap; gap:12px; font-weight:600; font-size:12px;">
+              <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="qa_awning_manual" /> Manual</label>
+              <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="qa_awning_powered" /> Powered</label>
+              <label style="display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" id="qa_awning_na" /> N/A</label>
+            </div>` : ''}
+            <div style="color:var(--muted); font-size:12px;">${escapeHtml(item.desc)}</div>
+            <input type="text" id="qa_note_${item.num}" placeholder="Findings / measured values / problem notes..." />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadInspections() {
+      const res = await fetch('/api/inspections');
+      const data = await res.json();
+      state.inspections = data.inspections || [];
+      document.getElementById('bentoQaCount').textContent = state.inspections.length;
+      renderQaHistory();
+    }
+
+    function renderQaHistory() {
+      const list = document.getElementById('qaHistoryList');
+      if (!state.inspections.length) {
+        list.innerHTML = '<div class="empty-state">No saved RV inspections yet.</div>';
+        return;
+      }
+      list.innerHTML = state.inspections.map(q => {
+        const fails = (q.checklist || []).filter(c => c.result === 'FAIL').length;
+        return `
+          <div style="padding:13px 16px; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+              <strong style="font-family:'JetBrains Mono', monospace;">${escapeHtml(q.camper_number)} ${q.asset_number ? '· ' + escapeHtml(q.asset_number) : ''}</strong>
+              <span class="badge ${q.qa_signoff === 'Cleared for Dispatch' ? 'badge-teal' : 'badge-red'}">${escapeHtml(q.qa_signoff)}</span>
+            </div>
+            <div style="color:var(--navy);">${escapeHtml(q.rv_year)} ${escapeHtml(q.rv_make)} ${escapeHtml(q.rv_model)} · Owner: ${escapeHtml(q.owner_name)}</div>
+            <div style="color:var(--muted); font-size:11.5px; display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span>Inspector: ${escapeHtml(q.inspector_name || 'N/A')} · Fails: ${fails}</span>
+              <button class="btn btn-danger btn-sm" onclick="deleteInspection(${q.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deleteInspection = async function(id) {
+      const res = await fetch(`/api/inspections/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('RV inspection deleted');
+        await loadInspections();
+      }
+    };
+
+    document.getElementById('qaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const checklist = QA_ITEMS.map(item => {
+        const pf = document.querySelector(`input[name="qa_pf_${item.num}"]:checked`)?.value || 'PASS';
+        const note = document.getElementById(`qa_note_${item.num}`).value;
+        const entry = { num: item.num, title: item.title, result: pf, notes: note };
+        if (item.hasAwningType) {
+          entry.awning_types = [
+            document.getElementById('qa_awning_manual')?.checked ? 'Manual' : null,
+            document.getElementById('qa_awning_powered')?.checked ? 'Powered' : null,
+            document.getElementById('qa_awning_na')?.checked ? 'N/A' : null
+          ].filter(Boolean);
+        }
+        return entry;
+      });
+      const payload = {
+        camper_number: document.getElementById('qaCamperNum').value,
+        asset_number: document.getElementById('qaAssetNum').value,
+        disposition: document.getElementById('qaDisposition').value,
+        loan_start: document.getElementById('qaLoanStart').value,
+        loan_end: document.getElementById('qaLoanEnd').value,
+        loan_days: document.getElementById('qaLoanDays').value,
+        owner_name: document.getElementById('qaOwnerName').value,
+        owner_phone: document.getElementById('qaOwnerPhone').value,
+        owner_email: document.getElementById('qaOwnerEmail').value,
+        owner_address: document.getElementById('qaOwnerAddress').value,
+        rv_year: document.getElementById('qaYear').value,
+        rv_make: document.getElementById('qaMake').value,
+        rv_model: document.getElementById('qaModel').value,
+        plate: document.getElementById('qaPlate').value,
+        plate_state: document.getElementById('qaPlateState').value,
+        tag_exp: document.getElementById('qaTagExp').value,
+        vin: document.getElementById('qaVin').value,
+        serial_no: document.getElementById('qaSerial').value,
+        dimensions: document.getElementById('qaDimensions').value,
+        electrical_service: document.getElementById('qaElec').value,
+        door_location: document.getElementById('qaDoor').value,
+        slideout_location: document.getElementById('qaSlide').value,
+        inspector_name: document.getElementById('qaInspector').value,
+        staging_hub: document.getElementById('qaHub').value,
+        checklist,
+        qa_signoff: document.getElementById('qaSignoff').value,
+        defect_summary: document.getElementById('qaDefectSummary').value
+      };
+      const res = await fetch('/api/inspections', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        showToast(`Saved 18-Point QA for ${payload.camper_number}`);
+        await loadInspections();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.detail || 'Error saving inspection');
+      }
+    });
+
+    // Files, Forms & Packets
+    function renderFilesList() {
+      const items = OPS_FILES.filter(f => state.activeFilesCat === 'All' || f.category === state.activeFilesCat);
+      document.getElementById('filesCountBadge').textContent = `${items.length} item(s)`;
+      document.querySelectorAll('.files-cat-btn').forEach(b => {
+        b.classList.toggle('btn-slate', b.dataset.cat === state.activeFilesCat);
+        b.classList.toggle('btn-outline', b.dataset.cat !== state.activeFilesCat);
+      });
+      document.getElementById('filesList').innerHTML = items.map(f => `
+        <button type="button" class="file-item ${state.selectedOpsFileId === f.id ? 'active' : ''}" onclick="selectOpsFile('${f.id}')">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:4px;">
+            <span style="font-weight:700; font-size:13px; color:var(--navy);">${escapeHtml(f.title)}</span>
+            <span class="badge ${f.category === 'Draft' ? 'badge-amber' : f.category === 'Packet' ? 'urg-4' : 'badge-teal'}">${escapeHtml(f.category)}</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(f.desc)}</div>
+        </button>
+      `).join('');
+    }
+
+    window.selectOpsFile = function(id) {
+      state.selectedOpsFileId = id;
+      renderFilesList();
+      const f = OPS_FILES.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('fileDetailTitle').textContent = f.title;
+      document.getElementById('fileDetailPath').textContent = `${f.path} · Status: ${f.status}`;
+      const body = document.getElementById('fileDetailBody');
+      if (f.includedIds) {
+        const children = f.includedIds.map(cid => OPS_FILES.find(x => x.id === cid)).filter(Boolean);
+        body.innerHTML = `
+          <div style="margin-bottom:14px; font-size:13px; color:var(--slate);">${escapeHtml(f.desc)}</div>
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Included Forms &amp; Drafts (${children.length})</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${children.map(c => `
+              <div class="spotlight-row">
+                <div>
+                  <div style="font-weight:700; font-size:13px; color:var(--navy);">${escapeHtml(c.title)}</div>
+                  <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(c.path)}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="selectOpsFile('${c.id}')">Open →</button>
+              </div>
+            `).join('')}
+          </div>
+          ${f.id === 'pkt_rv_order' ? `<div style="margin-top:14px; display:flex; justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="switchView('qaTab')">Fill Out Interactive 18-Point RV QA Form →</button></div>` : ''}
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="margin-bottom:12px; font-size:13px; color:var(--slate);">${escapeHtml(f.desc)}</div>
+          <div class="doc-preview">${escapeHtml(f.content || '')}</div>
+          ${f.id === 'form_18pt_qa' ? `<div style="margin-top:12px; display:flex; justify-content:flex-end;"><button type="button" class="btn btn-primary btn-sm" onclick="switchView('qaTab')">Open Interactive 18-Point RV QA Tab →</button></div>` : ''}
+        `;
+      }
+    };
+
+    document.querySelectorAll('.files-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeFilesCat = btn.dataset.cat;
+        renderFilesList();
+      });
+    });
+
+    document.getElementById('printFileBtn').addEventListener('click', () => window.print());
+    document.getElementById('downloadFileBtn').addEventListener('click', () => {
+      const f = OPS_FILES.find(x => x.id === state.selectedOpsFileId);
+      if (!f) return;
+      const text = f.content || `# ${f.title}\n${f.desc}\nPath: ${f.path}`;
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${f.id}.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Asset & Prompt Editor
+    async function loadPacks() {
+      const res = await fetch('/api/packs');
+      const data = await res.json();
+      state.packs = data.packs;
+      renderPackList();
+      if (!state.selectedPack && state.packs.length > 0) {
+        selectPack(state.packs[0].filename);
+      }
+    }
+
+    function renderPackList() {
+      const container = document.getElementById('packList');
+      container.innerHTML = state.packs.map(p => `
+        <button class="pack-item ${state.selectedPack === p.filename ? 'active' : ''}" onclick="selectPack('${p.filename}')">
+          <div class="pack-filename">${escapeHtml(p.filename)}</div>
+          <div class="pack-desc">${escapeHtml(p.description)}</div>
+        </button>
+      `).join('');
+    }
+
+    window.selectPack = async function(filename) {
+      state.selectedPack = filename;
+      renderPackList();
+      const res = await fetch(`/api/packs/${encodeURIComponent(filename)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      state.packOriginalContent = data.content;
+      document.getElementById('editorFileTitle').textContent = data.filename;
+      document.getElementById('packEditorArea').value = data.content;
+      document.getElementById('editorDirtyBadge').style.display = 'none';
+      document.getElementById('editorMeta').textContent = `Last saved: ${fmtDate(data.modified_at)}`;
+    };
+
+    document.getElementById('packEditorArea').addEventListener('input', (e) => {
+      const dirty = e.target.value !== state.packOriginalContent;
+      document.getElementById('editorDirtyBadge').style.display = dirty ? 'inline-flex' : 'none';
+    });
+
+    document.getElementById('reloadPackBtn').addEventListener('click', () => {
+      if (state.selectedPack) selectPack(state.selectedPack);
+    });
+
+    document.getElementById('savePackBtn').addEventListener('click', async () => {
+      if (!state.selectedPack) return;
+      const content = document.getElementById('packEditorArea').value;
+      const res = await fetch(`/api/packs/${encodeURIComponent(state.selectedPack)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        state.packOriginalContent = content;
+        document.getElementById('editorDirtyBadge').style.display = 'none';
+        document.getElementById('editorMeta').textContent = `Last saved: ${fmtDate(data.modified_at)}`;
+        showToast(`Saved ${state.selectedPack} to disk!`);
+      } else {
+        showToast('Failed to save file');
+      }
+    });
+
+    // Squad Tasks & Notes Hub
+    async function loadSuggestions() {
+      const squad = document.getElementById('sugFilterSquad').value;
+      const status = document.getElementById('sugFilterStatus').value;
+      const res = await fetch(`/api/suggestions?squad_tag=${encodeURIComponent(squad)}&status=${encodeURIComponent(status)}`);
+      const data = await res.json();
+      state.suggestions = data.suggestions;
+      renderSuggestions();
+      renderBentoTasks();
+    }
+
+    function renderSuggestions() {
+      const list = document.getElementById('suggestionsList');
+      if (state.suggestions.length === 0) {
+        list.innerHTML = '<div class="empty-state">No operational suggestions match this filter.</div>';
+        return;
+      }
+      list.innerHTML = state.suggestions.map(s => `
+        <div class="suggestion-card">
+          <div class="suggestion-head">
+            <div class="suggestion-title">${escapeHtml(s.title)}</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="badge ${s.priority === 'Critical' ? 'urg-5' : s.priority === 'High' ? 'urg-4' : 'urg-2'}">${escapeHtml(s.priority)}</span>
+              <select onchange="updateSuggestionStatus(${s.id}, this.value)" style="width:auto; padding:3px 8px; font-size:11.5px;">
+                ${['Open', 'In Progress', 'Implemented', 'Archived'].map(st => `<option value="${st}" ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <button class="btn btn-danger btn-sm" onclick="deleteSuggestion(${s.id})">×</button>
+            </div>
+          </div>
+          <div class="suggestion-body">${escapeHtml(s.content)}</div>
+          <div class="suggestion-foot">
+            <span class="tag-pill">${escapeHtml(s.squad_tag)}</span>
+            <span>By ${escapeHtml(s.author)} · ${fmtDate(s.created_at)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('suggestionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('sugTitle').value,
+        squad_tag: document.getElementById('sugSquad').value,
+        priority: document.getElementById('sugPriority').value,
+        author: document.getElementById('sugAuthor').value,
+        content: document.getElementById('sugContent').value,
+      };
+      const res = await fetch('/api/suggestions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        document.getElementById('sugTitle').value = '';
+        document.getElementById('sugContent').value = '';
+        showToast('Saved to Squad Task Hub');
+        await loadSuggestions();
+        await loadStats();
+      } else {
+        showToast('Error saving suggestion');
+      }
+    });
+
+    window.updateSuggestionStatus = async function(id, status) {
+      const res = await fetch(`/api/suggestions/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        showToast(`Status updated to ${status}`);
+        await loadStats();
+        await loadSuggestions();
+      }
+    };
+
+    window.deleteSuggestion = async function(id) {
+      const res = await fetch(`/api/suggestions/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Note removed');
+        await loadSuggestions();
+        await loadStats();
+      }
+    };
+
+    document.getElementById('sugFilterSquad').addEventListener('change', loadSuggestions);
+    document.getElementById('sugFilterStatus').addEventListener('change', loadSuggestions);
+
+    // Init
+    renderQaChecklist();
+    renderFilesList();
+    selectOpsFile('pkt_rv_order');
+    loadStats();
+    loadSubmissions();
+    loadInspections();
+    loadPacks();
+    loadSuggestions();
+  </script>
+</body>
+</html>

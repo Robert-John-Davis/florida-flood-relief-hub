@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Florida Flood Relief Initiative | Public Relief Hub &amp; 5-Portal Prototype [DRAFT]</title>
+  <meta name="description" content="Pre-launch draft prototype for the Disaster Relief and Energy Equity Foundation — Florida Flood Relief Initiative. Rapid RV stabilization, 12-county privacy-masked GIS map, and restricted relief portals.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pre-Launch Gate Banner -->
+  <div class="draft-gate-banner" role="region" aria-label="Pre-Launch Status Notice">
+    <div class="draft-gate-inner">
+      <div>
+        <span class="draft-badge">DRAFT — HOLD FOR MONDAY GO-LIVE</span>
+        <span>Pre-launch prototype pending Fiscal Sponsorship, Track B Insurance Rider &amp; Florida Counsel Sign-Off. No live payments, SMS solicitation, or uncoordinated dispatch.</span>
+      </div>
+      <span class="draft-gate-meta">MANIFEST v2.4.0 | GATE: HOLD_FOR_MONDAY_GO_LIVE</span>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Florida Flood Relief Initiative Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="8" fill="#0B192C"/>
+          <path d="M8 22L20 11L32 22" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 20V30H28V20" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 30V24H23V30" stroke="#FDBA74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Disaster Relief &amp; Energy Equity Foundation</span>
+          <span class="brand-subtitle">Florida Flood Relief Initiative — Brevard County Epicenter</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Relief Hub</a>
+        <a href="#portals-section" class="nav-link">5-Portal Intake</a>
+        <a href="#gis-map-section" class="nav-link">GIS Asset Map</a>
+        <a href="#compliance-section" class="nav-link">Legal &amp; Guardrails</a>
+        <a href="donate.html" class="nav-link nav-cta">Donate &amp; Match</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">Brevard County Staging &bull; 12+1 Florida Counties &bull; IRS Pub 3833</p>
+          <h1>Rapid Flood Stabilization &amp; Temporary RV Housing for Florida Families</h1>
+          <p class="hero-lead">
+            Coordinated with <strong>United Way Space Coast (ESF 15)</strong>, <strong>EmergencyRV</strong>, <strong>211 Brevard</strong>, and <strong>Florida VOAD</strong>. We deploy inspected temporary RV housing, commercial LGR dehumidifiers, and $1,250 6-tote move-in kits while building permanent energy equity.
+          </p>
+          <div class="hero-actions">
+            <a href="#portals-section" class="btn btn-primary" id="hero-open-portals-btn">Open 5-Portal Switcher</a>
+            <a href="donate.html" class="btn btn-outline-light" id="hero-donate-link">Donate &amp; Employer Match &rarr;</a>
+            <a href="#gis-map-section" class="btn btn-outline-light" id="hero-gis-link">View Privacy-Masked GIS Map</a>
+          </div>
+        </div>
+
+        <aside class="hero-status-card" aria-label="Pre-Launch Operational Status">
+          <p class="hero-status-title">Pre-Launch Operational Baseline</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-value accent" id="hub-live-raised">$0</span>
+              <span class="stat-label">Verified Live Raised (Pre-Launch)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">3 Hubs</span>
+              <span class="stat-label">Palm Bay, W. Melbourne, Cocoa</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">12 + 1</span>
+              <span class="stat-label">Counties (+Osceola Pending Mon.)</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">15-Point</span>
+              <span class="stat-label">RV Safety &amp; HVAC QA Gate</span>
+            </div>
+          </div>
+          <p class="hero-status-note">
+            <strong>Status:</strong> <code>HOLD_FOR_MONDAY_GO_LIVE</code> &mdash; All forms run in <code>DRAFT / PREVIEW</code> mode and output validated <code>squad_05</code> JSON payloads locally.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5-Portal Switcher Section -->
+    <section class="section" id="portals-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 05 &bull; Web &amp; Intake Operations</p>
+          <h2>5-Portal Relief Switcher</h2>
+          <p>Switch between operational portals. All intake submissions run in <strong>DRAFT / PREVIEW</strong> mode, validate required fields, and generate structured <code>squad_05</code> JSON payloads without transmitting live PII.</p>
+        </div>
+
+        <!-- Tablist -->
+        <div class="portal-tablist" role="tablist" aria-label="5-Portal Relief Switcher">
+          <button type="button" class="portal-tab" role="tab" id="portal-tab-home" aria-selected="true" aria-controls="portal-panel-home" data-portal="home">1. Home / Mission Hub</button>
+          <button type="button" class="portal-tab" role="tab" id="portal-tab-donate" aria-selected="false" aria-controls="portal-panel-donate" data-portal="donate">2. Donate &amp; Matching Engine</button>
+          <button type="button" class="portal-tab" role="tab" id="portal-tab-rv-owner" aria-selected="false" aria-controls="portal-panel-rv-owner" data-portal="rv-owner">3. RV Owner Intake</button>
+          <button type="button" class="portal-tab" role="tab" id="portal-tab-survivor" aria-selected="false" aria-controls="portal-panel-survivor" data-portal="survivor">4. Survivor Housing Intake</button>
+          <button type="button" class="portal-tab" role="tab" id="portal-tab-driver" aria-selected="false" aria-controls="portal-panel-driver" data-portal="driver">5. Volunteer Driver Sign-Up</button>
+        </div>
+
+        <!-- Panel 1: Home / Mission Hub -->
+        <div class="portal-panel active" role="tabpanel" id="portal-panel-home" aria-labelledby="portal-tab-home">
+          <div class="grid-2">
+            <article class="card">
+              <span class="badge badge-navy">Dual-Branch Charter</span>
+              <h3 style="margin-top: 12px;">Branch 1 &amp; Branch 2 Mission</h3>
+              <p><strong>Branch 1 — Immediate Disaster Response:</strong> Rapid deployment of RV loaner units (Track A donation / Track B 60–180 day bailment), commercial LGR dehumidifiers, spot coolers, generators, and technician teams for flood stabilization.</p>
+              <p style="margin-bottom: 0;"><strong>Branch 2 — Permanent National Energy Equity:</strong> Year-round HVAC remediation, mini-split and heat pump installations for low-income and vulnerable households aligned with <strong>HHS LIHEAP</strong> and <strong>DOE WAP</strong>.</p>
+            </article>
+
+            <article class="card">
+              <span class="badge badge-orange">Restricted Fund Meter Summary</span>
+              <h3 style="margin-top: 12px;">Live Raised: <span id="home-meter-raised">$0</span> <small style="font-weight: 500; color: var(--text-muted);">(Pre-Launch Draft)</small></h3>
+              <p>Every dollar is segregated into three auditable buckets (Squad 06):</p>
+              <ul style="margin: 0 0 16px; padding-left: 20px; color: var(--text-muted);">
+                <li><strong>Volunteer Driver Relocation Fund (Restricted)</strong> &mdash; Fuel, tolls, GSA-capped $166/night Brevard lodging</li>
+                <li><strong>Hardware Procurement Fund (Restricted)</strong> &mdash; Commercial LGR dehumidifiers, spot coolers, generators</li>
+                <li><strong>Move-In Kits ($1,250 6-Tote Unit Budget)</strong> &mdash; Complete household stabilization totes</li>
+              </ul>
+              <a href="donate.html" class="btn btn-primary btn-sm">Open Interactive Meter &amp; Simulator on donate.html &rarr;</a>
+            </article>
+          </div>
+
+          <article class="card" style="margin-top: 20px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
+              <div>
+                <span class="badge badge-steel">Squad 01 &bull; Standard Unit Outfitting</span>
+                <h3 style="margin: 8px 0 0;">$1,250 6-Tote Move-In Unit Budget Breakdown</h3>
+              </div>
+              <span class="badge badge-success">Exact Total: $1,250.00</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="tote-table">
+                <thead>
+                  <tr>
+                    <th>Tote / Priority Module</th>
+                    <th>Budget</th>
+                    <th>Verified Manifest Contents</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Priority 1: Cleanup &amp; Tools</strong></td>
+                    <td><strong>$240</strong></td>
+                    <td>5-gal bucket, concentrated unscented bleach (upright, NEVER sealed inside bucket), 10 NIOSH N95 respirators, non-vented goggles, waterproof &amp; leather gloves, scrub brush, 3-mil contractor bags, tire chocks, 30A/15A &amp; 50A/30A dogbones.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tote 1: Water &amp; Hookup</strong></td>
+                    <td><strong>$180</strong></td>
+                    <td>Drinking water (1 gal/person/day for 3+ days), 25–50ft drinking hose, inline exterior carbon filter, brass water pressure regulator, sewer kit.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tote 2: Food &amp; Kitchen</strong></td>
+                    <td><strong>$260</strong></td>
+                    <td>Canned proteins, dry pasta, peanut butter, manual can opener, basic cookware, plates, cutlery, dish soap.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tote 3: Bedding &amp; Linens</strong></td>
+                    <td><strong>$220</strong></td>
+                    <td>2 complete sheet sets (Queen/Twin bunks), washable fleece blankets, pillows, bath towels, laundry hamper.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tote 4: Hygiene &amp; First Aid</strong></td>
+                    <td><strong>$160</strong></td>
+                    <td>100-piece first aid kit, prescription/insulin cooler pouch, rapid-dissolve RV toilet paper, holding tank treatment pods, toiletries.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tote 6: Power &amp; Lighting</strong></td>
+                    <td><strong>$190</strong></td>
+                    <td>NOAA solar/hand-crank weather radio, 2 LED lanterns, 20,000mAh power bank, AA/AAA batteries, 2.5 lb ABC fire extinguisher, battery smoke/CO alarm.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin: 12px 0 0; font-size: 0.86rem; color: var(--text-muted);">
+              <strong>Vulnerable Add-On Kits:</strong> Senior Care Kit (pull-ups, 7-day pill organizer, non-slip mats) &amp; Infant/Child Kit (diapers, formula, sealed bottles/nipples).
+            </p>
+          </article>
+        </div>
+
+        <!-- Panel 2: Donate & Matching Engine -->
+        <div class="portal-panel" role="tabpanel" id="portal-panel-donate" aria-labelledby="portal-tab-donate">
+          <div class="card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <span class="badge badge-orange">Squad 03 &amp; Squad 06 &bull; Restricted Crowdfunding</span>
+                <h3 style="margin: 8px 0 4px;">Donate &amp; Double the Donation Corporate Match</h3>
+                <p style="margin: 0; color: var(--text-muted);">Launch the dedicated donation portal to test the Fund-Segregated Meter Simulator, Double the Donation employer search preview, and 48-hour PII-scrubbed donor stewardship loop.</p>
+              </div>
+              <a href="donate.html" class="btn btn-primary" id="portal-goto-donate-btn">Open Full Donate &amp; Match Page &rarr;</a>
+            </div>
+
+            <div class="grid-3">
+              <article class="card-subtle tier-card" id="tier-card-250">
+                <div>
+                  <span class="badge badge-navy">Tier 1</span>
+                  <div class="tier-amount" style="margin-top: 8px;">$250</div>
+                  <h4 style="margin: 4px 0 8px;">Driver Fuel &amp; Tolls</h4>
+                  <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">48-Hr Stewardship: Matches donor to verified GPS tow route and fuel manifest of a volunteer driver (PII-scrubbed).</p>
+                </div>
+                <a href="donate.html#tier-card-250" class="btn btn-secondary btn-sm">Preview Tier &rarr;</a>
+              </article>
+
+              <article class="card-subtle tier-card" id="tier-card-1500">
+                <div>
+                  <span class="badge badge-steel">Tier 2</span>
+                  <div class="tier-amount" style="margin-top: 8px;">$1,500</div>
+                  <h4 style="margin: 4px 0 8px;">Commercial LGR Dehumidifier</h4>
+                  <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">48-Hr Stewardship: Matches donor to photo and active county/zip deployment coordinates of a specific commercial LGR dehumidifier.</p>
+                </div>
+                <a href="donate.html#tier-card-1500" class="btn btn-secondary btn-sm">Preview Tier &rarr;</a>
+              </article>
+
+              <article class="card-subtle tier-card" id="tier-card-3500">
+                <div>
+                  <span class="badge badge-orange">Tier 3</span>
+                  <div class="tier-amount" style="margin-top: 8px;">$3,500</div>
+                  <h4 style="margin: 4px 0 8px;">Mobile Cold-Chain Triage Kit</h4>
+                  <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">48-Hr Stewardship: Matches donor to mobile cold-chain triage kit operating at a Brevard field staging hub.</p>
+                </div>
+                <a href="donate.html#tier-card-3500" class="btn btn-secondary btn-sm">Preview Tier &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: RV Owner Intake -->
+        <div class="portal-panel" role="tabpanel" id="portal-panel-rv-owner" aria-labelledby="portal-tab-rv-owner">
+          <div class="card">
+            <span class="badge badge-navy">Squad 01 &amp; Squad 07 &bull; Two-Track Fleet Intake</span>
+            <h3 style="margin: 10px 0 6px;">RV Owner Intake (Track A Donation vs. Track B 60–180 Day Bailment)</h3>
+            <p style="margin: 0 0 18px; color: var(--text-muted);">Usable campers with cosmetic dings are welcome as long as life-safety, towing, electrical, LP, water, and weather-tightness checks pass our <strong>15-point RV QA inspection</strong>.</p>
+
+            <form id="rv-owner-form" novalidate>
+              <div class="track-toggle" role="radiogroup" aria-label="RV Intake Track">
+                <label class="track-option selected" id="rv-track-a-label">
+                  <input type="radio" name="rvTrack" value="TRACK_A_DONATION" checked>
+                  <span class="track-option-title">Track A: Outright 501(c)(3) Donation</span>
+                  <span class="track-option-desc">Via EmergencyRV for permanent fleet housing or total-loss survivor placements (6–18 months).</span>
+                </label>
+                <label class="track-option" id="rv-track-b-label">
+                  <input type="radio" name="rvTrack" value="TRACK_B_LOAN">
+                  <span class="track-option-title">Track B: 60–180 Day Owner Loan (Bailment)</span>
+                  <span class="track-option-desc">Written bailment agreement + disaster insurance rider + Foundation return wash &amp; equal-or-better guarantee.</span>
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="rv-owner-name">Owner Full Name *</label>
+                  <input type="text" id="rv-owner-name" name="ownerName" placeholder="e.g., Jordan Taylor" required>
+                </div>
+                <div class="form-field">
+                  <label for="rv-owner-contact">Phone or Email *</label>
+                  <input type="text" id="rv-owner-contact" name="ownerContact" placeholder="e.g., (321) 000-0000 (Draft)" required>
+                </div>
+                <div class="form-field">
+                  <label for="rv-year-make">Year / Make / Model *</label>
+                  <input type="text" id="rv-year-make" name="yearMakeModel" placeholder="e.g., 2019 Jayco Jay Flight 26BH" required>
+                </div>
+                <div class="form-field">
+                  <label for="rv-gvwr">GVWR (lbs) *</label>
+                  <input type="number" id="rv-gvwr" name="gvwrLbs" min="1500" max="25000" placeholder="e.g., 7500" required>
+                </div>
+                <div class="form-field">
+                  <label for="rv-hitch-weight">Hitch / Tongue Weight (lbs) *</label>
+                  <input type="number" id="rv-hitch-weight" name="hitchWeightLbs" min="150" max="4000" placeholder="e.g., 820" required>
+                </div>
+                <div class="form-field">
+                  <label for="rv-staging-hub">Target Brevard Staging Hub *</label>
+                  <select id="rv-staging-hub" name="stagingHub" required>
+                    <option value="">Select staging hub...</option>
+                    <option value="Tony Rosa Community Center (Palm Bay, FL)">Tony Rosa Community Center (Palm Bay, FL)</option>
+                    <option value="Veterans Memorial Complex (West Melbourne, FL)">Veterans Memorial Complex (West Melbourne, FL)</option>
+                    <option value="Cocoa Relief Staging Depot (Cocoa, FL)">Cocoa Relief Staging Depot (Cocoa, FL)</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <div class="checkbox-group">
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="rv-qa-ack" required>
+                      <span>I acknowledge the <strong>15-point RV QA inspection</strong>, baseline 4-side + roof/interior photos, and Two-Way Clean/Wash policy.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="rv-submit-btn">Validate &amp; Preview Squad 05 Payload</button>
+                <span class="badge badge-warning">DRAFT / PREVIEW — NO LIVE SUBMISSION</span>
+              </div>
+            </form>
+            <div id="rv-form-output" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Survivor Housing Intake -->
+        <div class="portal-panel" role="tabpanel" id="portal-panel-survivor" aria-labelledby="portal-tab-survivor">
+          <div class="card">
+            <span class="badge badge-orange">Squad 05 &amp; Squad 11 &bull; Survivor Intake &amp; Hookup Audit</span>
+            <h3 style="margin: 10px 0 6px;">Survivor Housing &amp; Damage Stabilization Intake</h3>
+            <p style="margin: 0 0 18px; color: var(--text-muted);">Placements require verified referral matching via <strong>United Way Space Coast (ESF 15)</strong> or <strong>EmergencyRV</strong>, on-site hookup verification, and property owner consent.</p>
+
+            <form id="survivor-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="surv-name">Applicant Name *</label>
+                  <input type="text" id="surv-name" name="applicantName" placeholder="e.g., Maria Santos" required>
+                </div>
+                <div class="form-field">
+                  <label for="surv-county">Florida County *</label>
+                  <select id="surv-county" name="county" required>
+                    <option value="">Select county...</option>
+                    <option value="Brevard">Brevard (Primary Staging)</option>
+                    <option value="Indian River">Indian River (Primary)</option>
+                    <option value="St. Johns">St. Johns (Primary)</option>
+                    <option value="Volusia">Volusia (Primary)</option>
+                    <option value="Palm Beach">Palm Beach (Primary)</option>
+                    <option value="Flagler">Flagler (Declared)</option>
+                    <option value="Orange">Orange (Declared)</option>
+                    <option value="Putnam">Putnam (Declared)</option>
+                    <option value="Seminole">Seminole (Declared)</option>
+                    <option value="Martin">Martin (Declared)</option>
+                    <option value="Okeechobee">Okeechobee (Declared)</option>
+                    <option value="Miami-Dade">Miami-Dade (Declared)</option>
+                    <option value="Osceola">Osceola (Pending Monday Pub 3833 / Squad 02 Alignment)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="surv-zip">5-Digit ZIP Code (Privacy-Masked GIS) *</label>
+                  <input type="text" id="surv-zip" name="zipCode" pattern="\d{5}" maxlength="5" placeholder="e.g., 32907" required>
+                </div>
+                <div class="form-field">
+                  <label for="surv-category">Submitter Category *</label>
+                  <select id="surv-category" name="submitterCategory" required>
+                    <option value="HOMEOWNER">Displaced Homeowner</option>
+                    <option value="COMMERCIAL_KITCHEN_BAR">Restaurant / Bar / Food Hub</option>
+                    <option value="COMMUNITY_OBSERVER">Community Observer</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="surv-waterline">Estimated Interior Waterline (inches) *</label>
+                  <input type="number" id="surv-waterline" name="waterlineInches" min="0" max="120" placeholder="e.g., 14" required>
+                </div>
+                <div class="form-field">
+                  <label for="surv-damage-notes">Damage &amp; Stabilization Notes</label>
+                  <input type="text" id="surv-damage-notes" name="damageNotes" placeholder="Drywall saturation, mold risk, pad clearance...">
+                </div>
+
+                <div class="form-field full">
+                  <label>On-Site Utility Verification (Squad 10 Hookup Audit) *</label>
+                  <div class="checkbox-group">
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="surv-util-power" required>
+                      <span>Dedicated 30A or 50A shore power circuit available</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="surv-util-water" required>
+                      <span>Potable fresh water bib accessible</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="surv-util-sewer" required>
+                      <span>Legal sewer / septic dump point verified</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label>Property Owner Consent &amp; Occupancy License *</label>
+                  <div class="checkbox-group">
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="surv-owner-consent" required>
+                      <span>Property owner consents to temporary RV placement under a revocable emergency occupancy license (not a residential lease), rapid-dissolve RV toilet paper rule, and pre/post 15-point inspection.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="surv-submit-btn">Validate &amp; Preview Squad 05 Payload</button>
+                <span class="badge badge-warning">DRAFT / PREVIEW — NO LIVE SUBMISSION</span>
+              </div>
+            </form>
+            <div id="surv-form-output" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Panel 5: Volunteer Driver Sign-Up -->
+        <div class="portal-panel" role="tabpanel" id="portal-panel-driver" aria-labelledby="portal-tab-driver">
+          <div class="card">
+            <span class="badge badge-steel">Squad 01 &amp; Squad 06 &bull; Tow Credentialing</span>
+            <h3 style="margin: 10px 0 6px;">Volunteer Driver Sign-Up &amp; Tow Credentialing</h3>
+            <p style="margin: 0 0 18px; color: var(--text-muted);">Drivers operate under verified hub dispatch and IRS Accountable Plan rules (itemized fuel/tolls + GSA FY 2026 Brevard lodging cap of <strong>$166/night</strong>, vs. <strong>$0.14/mile</strong> charitable deduction).</p>
+
+            <form id="driver-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="drv-name">Driver Full Name *</label>
+                  <input type="text" id="drv-name" name="driverName" placeholder="e.g., Alex Morgan" required>
+                </div>
+                <div class="form-field">
+                  <label for="drv-phone">Mobile Phone *</label>
+                  <input type="text" id="drv-phone" name="driverPhone" placeholder="e.g., (321) 000-0000 (Draft)" required>
+                </div>
+                <div class="form-field">
+                  <label for="drv-vehicle">Tow Vehicle Year / Make / Model *</label>
+                  <input type="text" id="drv-vehicle" name="towVehicle" placeholder="e.g., 2022 Ford F-250 Super Duty" required>
+                </div>
+                <div class="form-field">
+                  <label for="drv-gvwr">Max Tow Rating / GVWR (lbs) *</label>
+                  <input type="number" id="drv-gvwr" name="maxTowLbs" min="3500" max="35000" placeholder="e.g., 14000" required>
+                </div>
+                <div class="form-field">
+                  <label for="drv-hitch">Hitch Class *</label>
+                  <select id="drv-hitch" name="hitchClass" required>
+                    <option value="">Select hitch class...</option>
+                    <option value="Class III (up to 8,000 lbs)">Class III (up to 8,000 lbs)</option>
+                    <option value="Class IV (up to 12,000 lbs)">Class IV (up to 12,000 lbs)</option>
+                    <option value="Class V / 5th Wheel / Gooseneck (12,000+ lbs)">Class V / 5th Wheel / Gooseneck (12,000+ lbs)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="drv-brake">Electronic Brake Controller *</label>
+                  <select id="drv-brake" name="brakeController" required>
+                    <option value="">Select brake controller...</option>
+                    <option value="Yes - Integrated / Proportional">Yes — Integrated / Proportional</option>
+                    <option value="Yes - Time-Delayed">Yes — Time-Delayed</option>
+                    <option value="No - Not Equipped">No — Not Equipped (Blocks RV Tow Dispatch)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="drv-hub">Preferred Staging Hub *</label>
+                  <select id="drv-hub" name="preferredHub" required>
+                    <option value="Tony Rosa Community Center (Palm Bay, FL)">Tony Rosa Community Center (Palm Bay, FL)</option>
+                    <option value="Veterans Memorial Complex (West Melbourne, FL)">Veterans Memorial Complex (West Melbourne, FL)</option>
+                    <option value="Cocoa Relief Staging Depot (Cocoa, FL)">Cocoa Relief Staging Depot (Cocoa, FL)</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <div class="checkbox-group">
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="drv-accountable-ack" required>
+                      <span>I acknowledge IRS Accountable Plan rules (verified haul dispatch, itemized fuel receipts, electronic toll records, odometer logs, and $166/night Brevard lodging cap) and Zero Uncoordinated Deployment.</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="drv-submit-btn">Validate &amp; Preview Squad 05 Payload</button>
+                <span class="badge badge-warning">DRAFT / PREVIEW — NO LIVE SUBMISSION</span>
+              </div>
+            </form>
+            <div id="drv-form-output" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 12/13-County Privacy-Masked Florida GIS Map -->
+    <section class="section section-alt" id="gis-map-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 05 &bull; Privacy-Masked Field Telemetry</p>
+          <h2>Interactive 12/13-County Florida Flood &amp; Asset GIS Map</h2>
+          <p>Covers all 12 manifest-enumerated counties plus <strong>Osceola</strong> (explicitly badged as <em>Pending Monday Pub 3833 / Squad 02 Alignment</em>) and the 3 Brevard County Staging Hubs. Click any county or hub to inspect readiness.</p>
+        </div>
+
+        <div class="gis-toolbar">
+          <div class="gis-filters" role="group" aria-label="GIS Map Layer Filters">
+            <button type="button" class="gis-filter-btn active" id="gis-filter-all" data-layer="all">All Assets</button>
+            <button type="button" class="gis-filter-btn" id="gis-filter-hubs" data-layer="hubs">Staging Hubs (3)</button>
+            <button type="button" class="gis-filter-btn" id="gis-filter-rvs" data-layer="rvs">Inspected/Deployed RVs</button>
+            <button type="button" class="gis-filter-btn" id="gis-filter-dehumidifiers" data-layer="dehumidifiers">Commercial LGR Dehumidifiers</button>
+          </div>
+          <span class="badge badge-success">Privacy Shield Active: County / ZIP Generalization Only</span>
+        </div>
+
+        <div class="gis-layout">
+          <div class="gis-svg-wrap">
+            <!-- Custom Offline Inline SVG of Florida East/Central/South Corridor -->
+            <svg class="gis-svg" viewBox="0 0 640 560" role="img" aria-label="Interactive 13-County Florida Corridor GIS Map">
+              <rect x="0" y="0" width="640" height="560" rx="10" fill="#DCE8F8"/>
+              <!-- Atlantic Ocean / Coastline Context -->
+              <path d="M 355 20 C 390 85, 420 150, 445 215 C 470 280, 485 350, 480 430 C 476 485, 462 525, 445 548 L 620 548 L 620 20 Z" fill="#C6DAF4"/>
+              <text x="530" y="90" fill="#1E3E62" font-size="12" font-weight="700" font-family="system-ui, sans-serif">ATLANTIC</text>
+              <text x="536" y="106" fill="#1E3E62" font-size="12" font-weight="700" font-family="system-ui, sans-serif">OCEAN</text>
+
+              <!-- County Nodes (Clickable) -->
+              <g id="gis-county-layer">
+                <!-- St. Johns -->
+                <g class="county-node" data-county="St. Johns" tabindex="0" role="button" aria-label="St. Johns County">
+                  <rect x="275" y="30" width="95" height="44" rx="6" fill="#1E3E62" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="322" y="50" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">St. Johns</text>
+                  <text x="322" y="65" text-anchor="middle" fill="#CBD5E1" font-size="9">Primary</text>
+                </g>
+                <!-- Putnam -->
+                <g class="county-node" data-county="Putnam" tabindex="0" role="button" aria-label="Putnam County">
+                  <rect x="180" y="62" width="88" height="44" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="224" y="82" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Putnam</text>
+                  <text x="224" y="97" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Flagler -->
+                <g class="county-node" data-county="Flagler" tabindex="0" role="button" aria-label="Flagler County">
+                  <rect x="285" y="82" width="95" height="42" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="332" y="101" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Flagler</text>
+                  <text x="332" y="115" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Volusia -->
+                <g class="county-node" data-county="Volusia" tabindex="0" role="button" aria-label="Volusia County">
+                  <rect x="295" y="132" width="110" height="48" rx="6" fill="#1E3E62" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="350" y="154" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Volusia</text>
+                  <text x="350" y="169" text-anchor="middle" fill="#CBD5E1" font-size="9">Primary</text>
+                </g>
+                <!-- Seminole -->
+                <g class="county-node" data-county="Seminole" tabindex="0" role="button" aria-label="Seminole County">
+                  <rect x="200" y="148" width="88" height="42" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="244" y="167" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Seminole</text>
+                  <text x="244" y="181" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Orange -->
+                <g class="county-node" data-county="Orange" tabindex="0" role="button" aria-label="Orange County">
+                  <rect x="180" y="198" width="108" height="46" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="234" y="219" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Orange</text>
+                  <text x="234" y="234" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Osceola (Pending Monday Alignment) -->
+                <g class="county-node" data-county="Osceola" tabindex="0" role="button" aria-label="Osceola County Pending Monday Alignment">
+                  <rect x="195" y="254" width="116" height="50" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>
+                  <text x="253" y="275" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Osceola</text>
+                  <text x="253" y="291" text-anchor="middle" fill="#B45309" font-size="8.5" font-weight="700">Pending Mon. Alignment</text>
+                </g>
+                <!-- Brevard (Epicenter) -->
+                <g class="county-node selected" data-county="Brevard" tabindex="0" role="button" aria-label="Brevard County Primary Epicenter">
+                  <rect x="330" y="192" width="118" height="106" rx="8" fill="#0B192C" stroke="#FF6B00" stroke-width="2.5"/>
+                  <text x="389" y="214" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="800">BREVARD</text>
+                  <text x="389" y="229" text-anchor="middle" fill="#FFFFFF" font-size="9">Primary Epicenter</text>
+                </g>
+                <!-- Indian River -->
+                <g class="county-node" data-county="Indian River" tabindex="0" role="button" aria-label="Indian River County">
+                  <rect x="342" y="308" width="112" height="44" rx="6" fill="#1E3E62" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="398" y="328" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Indian River</text>
+                  <text x="398" y="342" text-anchor="middle" fill="#CBD5E1" font-size="9">Primary</text>
+                </g>
+                <!-- Okeechobee -->
+                <g class="county-node" data-county="Okeechobee" tabindex="0" role="button" aria-label="Okeechobee County">
+                  <rect x="232" y="330" width="102" height="46" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="283" y="351" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Okeechobee</text>
+                  <text x="283" y="366" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Martin -->
+                <g class="county-node" data-county="Martin" tabindex="0" role="button" aria-label="Martin County">
+                  <rect x="352" y="362" width="108" height="42" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="406" y="382" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Martin</text>
+                  <text x="406" y="396" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared</text>
+                </g>
+                <!-- Palm Beach -->
+                <g class="county-node" data-county="Palm Beach" tabindex="0" role="button" aria-label="Palm Beach County">
+                  <rect x="348" y="414" width="118" height="50" rx="6" fill="#1E3E62" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="407" y="437" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Palm Beach</text>
+                  <text x="407" y="452" text-anchor="middle" fill="#CBD5E1" font-size="9">Primary</text>
+                </g>
+                <!-- Miami-Dade -->
+                <g class="county-node" data-county="Miami-Dade" tabindex="0" role="button" aria-label="Miami-Dade County">
+                  <rect x="336" y="476" width="116" height="52" rx="6" fill="#3B5B82" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <text x="394" y="499" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Miami-Dade</text>
+                  <text x="394" y="514" text-anchor="middle" fill="#E2E8F0" font-size="9">Declared (+Doral HQ)</text>
+                </g>
+              </g>
+
+              <!-- 3 Brevard Staging Hubs Layer -->
+              <g id="gis-hubs-layer">
+                <g class="hub-marker" data-hub="cocoa" tabindex="0" role="button" aria-label="Cocoa Relief Staging Depot">
+                  <circle cx="378" cy="246" r="7" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="456" y="244" fill="#0B192C" font-size="9.5" font-weight="700">Cocoa Staging Depot</text>
+                </g>
+                <g class="hub-marker" data-hub="west-melbourne" tabindex="0" role="button" aria-label="Veterans Memorial Complex West Melbourne">
+                  <circle cx="384" cy="266" r="7" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="456" y="268" fill="#0B192C" font-size="9.5" font-weight="700">Veterans Memorial (W. Melb)</text>
+                </g>
+                <g class="hub-marker" data-hub="palm-bay" tabindex="0" role="button" aria-label="Tony Rosa Community Center Palm Bay">
+                  <circle cx="390" cy="285" r="7" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="456" y="290" fill="#0B192C" font-size="9.5" font-weight="700">Tony Rosa Ctr (Palm Bay)</text>
+                </g>
+              </g>
+
+              <!-- Pre-Launch Asset Indicators (RVs / LGR Dehumidifiers) -->
+              <g id="gis-rvs-layer">
+                <rect x="342" y="244" width="12" height="12" rx="2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+                <title>Pre-Launch RV Staging Slot (0 Live Deployed)</title>
+              </g>
+              <g id="gis-dehumidifiers-layer">
+                <polygon points="362,272 369,284 355,284" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                <title>Pre-Launch LGR Dehumidifier Pool (0 Live Deployed)</title>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="card" id="gis-inspector" aria-live="polite">
+            <span class="badge badge-navy" id="gis-inspector-badge">Primary Epicenter</span>
+            <h3 id="gis-inspector-title" style="margin: 10px 0 6px;">Brevard County</h3>
+            <p id="gis-inspector-desc" style="margin: 0 0 12px; color: var(--text-muted); font-size: 0.92rem;">
+              Primary staging &amp; launch epicenter (Palm Bay, West Melbourne, Cocoa, Melbourne). All 3 Brevard Staging Hubs are staged here.
+            </p>
+            <ul class="gis-inspector-list" id="gis-inspector-metrics">
+              <li><span>Active Layer Filter</span><strong id="gis-active-layer-label">All Assets</strong></li>
+              <li><span>Inspected / Deployed RVs (Live)</span><strong>0 (Pre-Launch Draft)</strong></li>
+              <li><span>Commercial LGR Dehumidifiers (Live)</span><strong>0 (Pre-Launch Draft)</strong></li>
+              <li><span>Staging Hubs in County</span><strong>3 Verified Hubs</strong></li>
+              <li><span>Coordinate Granularity</span><strong>County / ZIP-Code Level</strong></li>
+            </ul>
+            <div class="card-subtle" style="margin-top: 14px; font-size: 0.84rem; color: var(--text-muted);">
+              <strong>Privacy Shield Notice:</strong> Public GIS coordinates are strictly generalized to county and ZIP-code level. Zero street addresses, license plates, or survivor PII are ever plotted or exposed.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMS Shortcode CTA Section -->
+    <section class="section" id="sms-section">
+      <div class="container">
+        <div class="sms-box">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <p class="hero-kicker" style="margin-bottom: 8px;">Squad 13 &bull; Mobile Micro-Engagement</p>
+              <h2 style="color: #FFFFFF; margin: 0 0 12px;">Two-Way SMS Rapid Response</h2>
+              <p style="color: #E2E8F0; margin: 0 0 16px;">
+                Once Monday Go-Live clears, residents, volunteer drivers, and donors can trigger instant mobile workflows:
+              </p>
+              <div class="sms-shortcode">Text SEND HELP to 727727</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;">
+                <button type="button" class="btn btn-primary btn-sm" id="sms-flow-1">Flow 1: Need Shelter / Video Intake</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="sms-flow-2">Flow 2: Volunteer Driver / 6-Tote</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="sms-flow-3">Flow 3: 1-Click Donate + Match</button>
+              </div>
+            </div>
+
+            <div class="sms-preview-screen" id="sms-preview-output" aria-live="polite">
+              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #FDBA74; margin-bottom: 6px;">
+                [PRE-LAUNCH PREVIEW — SHORTCODE ACTIVATES AFTER MONDAY GO-LIVE]
+              </div>
+              <p style="margin: 0 0 8px;"><strong>Flow 1 — Need Shelter / Video Damage Intake:</strong></p>
+              <p style="margin: 0; color: #E2E8F0;">Reply <code>1</code> to receive an immediate link to the Survivor Housing &amp; Video Damage Intake form (Squad 11 urgency scoring 1–5 + Squad 10 hookup audit).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Privacy, Legal & Compliance Disclaimers -->
+    <section class="section section-alt" id="compliance-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Squad 07 &amp; Core Operational Policies</p>
+          <h2>Privacy, Legal &amp; Compliance Guardrails</h2>
+          <p>All operations are governed by <code>antigravity-master-manifest.json</code> (v2.4.0) and strict Florida &amp; federal nonprofit compliance.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Operational &amp; Licensing Boundaries</h3>
+            <ul style="margin: 0; padding-left: 20px; color: var(--text-muted); display: grid; gap: 8px;">
+              <li><strong>Pre-Launch Gate (<code>HOLD_FOR_MONDAY_GO_LIVE</code>):</strong> No external publishing, live payment/SMS solicitation, or RV dispatch until Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-Off confirm.</li>
+              <li><strong>Zero Uncoordinated Deployment:</strong> Never dispatch equipment, volunteers, or trailers without verified referral matching from <strong>United Way Space Coast (ESF 15)</strong> or <strong>EmergencyRV</strong>.</li>
+              <li><strong>IRS Pub 3833 Indefinite Charitable Class:</strong> Brevard County staging supporting Central, East Central &amp; South Florida (12 declared counties + Osceola pending Monday alignment).</li>
+              <li><strong>Phase 1 DBPR Licensing Boundary:</strong> Unlicensed staff/volunteers are restricted strictly to portable stabilization gear (LGR dehumidifiers, spot coolers, generators, plug-and-play RV hookups). Permanent central HVAC, breaker drops, or sewer taps are <strong>strictly prohibited</strong> without FL DBPR Certified Class A/B licensing.</li>
+              <li><strong>15-Point RV QA &amp; FDACS-10100:</strong> Every RV must pass the <strong>15-point RV QA inspection</strong> before occupancy. Solicitation complies with <strong>FDACS-10100</strong> (Ch. 496 F.S.) &amp; Charleston Principles.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Strict Do-Not-Donate List (8 Prohibited Items)</h3>
+            <p style="margin: 0 0 10px; color: var(--text-muted); font-size: 0.92rem;">To protect flood-displaced families and staging hub safety, the following 8 items are strictly prohibited:</p>
+            <div class="do-not-donate-grid">
+              <div class="dnd-item">1. NO used clothing</div>
+              <div class="dnd-item">2. NO loose bedding</div>
+              <div class="dnd-item">3. NO used furniture</div>
+              <div class="dnd-item">4. NO standard household TP</div>
+              <div class="dnd-item">5. NO powder detergents</div>
+              <div class="dnd-item">6. NO glass containers</div>
+              <div class="dnd-item">7. NO opened / expired goods</div>
+              <div class="dnd-item">8. NO bleach inside sealed buckets</div>
+            </div>
+            <p style="margin: 14px 0 0; font-size: 0.86rem; color: var(--text-muted);">
+              <strong>Privacy Shield:</strong> Zero PII disclosure (names, street addresses, phone numbers, license plates, minor faces) in public reports, press, or GIS maps.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Disaster Relief &amp; Energy Equity Foundation</h3>
+        <p style="margin: 0;">Florida Flood Relief Initiative (v2.4.0) &bull; Founder &amp; Lead Ops: Robert Davis. Dual-branch charter: Immediate Disaster Response &amp; Permanent National Energy Equity.</p>
+      </div>
+      <div>
+        <h3>Brevard Staging Hubs</h3>
+        <p style="margin: 0;">Tony Rosa Community Center (Palm Bay, FL)<br>Veterans Memorial Complex (West Melbourne, FL)<br>Cocoa Relief Staging Depot (Cocoa, FL)</p>
+      </div>
+      <div>
+        <h3>Prototype Navigation</h3>
+        <p style="margin: 0;">
+          <a href="index.html">Public Relief Hub</a> &bull; <a href="donate.html">Donate &amp; Corporate Match</a><br>
+          Status: <code>HOLD_FOR_MONDAY_GO_LIVE</code> (Offline Draft)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

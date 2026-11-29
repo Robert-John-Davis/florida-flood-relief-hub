@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Reactors — Central Coordinator Hub</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Header -->
+  <header class="bg-[var(--card)] border-b border-[var(--border)] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm grid place-items-center shrink-0">DR</div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold leading-tight truncate">Disaster Reactors — Central Coordinator</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Florida Flood Relief Initiative v2.4.0 · Brevard Initial Staging Hub · Central, East Central &amp; South FL (IRS Pub 3833)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Submissions: <strong id="statSubs">0</strong></span>
+        <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--warning)]">Urgency 4–5: <strong id="statCrit">0</strong></span>
+        <span class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">Open Tasks: <strong id="statSugs">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto whitespace-nowrap border-t border-[var(--border)]">
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-[var(--primary)] text-[var(--foreground)]" data-tab="queueTab" id="navQueue">Video Review Queue</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="intakeTab" id="navIntake">Public Survivor Intake</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="regionalTab" id="navRegional">Regional Footprint &amp; GIS</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="qaTab" id="navQa">18-Point RV QA</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="filesTab" id="navFiles">Files &amp; Forms</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="editorTab" id="navEditor">Asset &amp; Prompt Editor</button>
+      <button class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]" data-tab="suggestionsTab" id="navSuggestions">Suggestions &amp; Notes</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+    <!-- TAB 1: VIDEO REVIEW QUEUE -->
+    <section id="queueTab" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Squad 11 Telemetry Queue</h2>
+          <select id="queueFilterStatus" class="text-xs px-2.5 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="All">All Statuses</option>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Verified - Dispatched">Verified - Dispatched</option>
+            <option value="LGR / Tote 5 Queued">LGR / Tote 5 Queued</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div id="queueList" class="divide-y divide-[var(--border)] max-h-[640px] overflow-y-auto"></div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold truncate" id="detailTitle">Select a submission to inspect footage</h2>
+          <button id="deleteSubBtn" class="hidden text-xs px-2.5 py-1 rounded-md border border-[var(--error)] text-[var(--error)] hover:opacity-80">Delete</button>
+        </div>
+        <div id="detailBody" class="p-4 text-sm text-[var(--muted-foreground)]">
+          Select an entry from the queue or upload a video in <strong>Public Survivor Intake</strong> to play it here.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUBLIC SURVIVOR INTAKE -->
+    <section id="intakeTab" class="tab-panel hidden">
+      <div class="max-w-3xl mx-auto bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Survivor Housing &amp; Video Damage Intake</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Attach real .mp4, .mov, or .webm video files and photos to test instant HTML5 triage playback.</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">SMS: SEND HELP → 727727</span>
+        </div>
+        <form id="intakeForm" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeName">Full Name *</label>
+            <input id="intakeName" type="text" required placeholder="e.g. Maria Gonzalez" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakePhone">Phone Number *</label>
+            <input id="intakePhone" type="tel" required placeholder="e.g. (321) 555-0194" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeAddress">Street Address &amp; City *</label>
+            <input id="intakeAddress" type="text" required placeholder="e.g. 1420 Malabar Rd, Palm Bay, FL" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeCounty">Declared County</label>
+            <select id="intakeCounty" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <optgroup label="Primary Hardest-Hit &amp; Staging (5)">
+                <option value="Brevard">Brevard County (Initial Staging Hub)</option>
+                <option value="Volusia">Volusia County</option>
+                <option value="Indian River">Indian River County</option>
+                <option value="St. Johns">St. Johns County</option>
+                <option value="Palm Beach">Palm Beach County</option>
+              </optgroup>
+              <optgroup label="Declared Regional Recovery (8)">
+                <option value="Flagler">Flagler County</option>
+                <option value="Orange">Orange County</option>
+                <option value="Seminole">Seminole County</option>
+                <option value="Putnam">Putnam County</option>
+                <option value="Osceola">Osceola County</option>
+                <option value="Martin">Martin County</option>
+                <option value="Okeechobee">Okeechobee County</option>
+                <option value="Miami-Dade">Miami-Dade County</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeCategory">Submitter Category</label>
+            <select id="intakeCategory" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="Displaced Homeowner">Displaced Homeowner (RV / LGR Assessment)</option>
+              <option value="Restaurant / Food Hub">Restaurant, Bar or Food Hub (Cold-Chain)</option>
+              <option value="Community Observer">Onlooker / Community Observer</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeUrgency">Urgency Score (1–5)</label>
+            <select id="intakeUrgency" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="5">5 — Critical Displacement (Uninhabitable)</option>
+              <option value="4">4 — Active Flood / Mold Risk (LGR &amp; Tote 5)</option>
+              <option value="3" selected>3 — Commercial Kitchen / Cold-Chain Down</option>
+              <option value="2">2 — Moderate Damage / Telemetry</option>
+              <option value="1">1 — General Observation</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 space-y-1.5">
+            <label class="font-semibold block" for="intakeDetails">Damage Details &amp; Hookup Availability *</label>
+            <textarea id="intakeDetails" rows="3" required placeholder="Waterlines, drywall saturation, driveway clearance, 30A/50A hookups..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakeVideo">Damage Video (.mp4, .mov, .webm)</label>
+            <input id="intakeVideo" type="file" accept=".mp4,.mov,.webm,video/*" class="w-full text-xs p-2.5 rounded-lg border border-dashed border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold block" for="intakePhotos">Damage Photos (.jpg, .png, .webp)</label>
+            <input id="intakePhotos" type="file" accept=".jpg,.jpeg,.png,.webp,image/*" multiple class="w-full text-xs p-2.5 rounded-lg border border-dashed border-[var(--border)] bg-[var(--content)]" />
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-end gap-3 pt-2">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Submit Intake &amp; Load in Queue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- REGIONAL FOOTPRINT & GIS MATRIX -->
+    <section id="regionalTab" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-sm font-bold">Regional Footprint &amp; IRS Publication 3833 Compliance</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Brevard County is the prospective initial staging &amp; launch hub; charitable mandate covers Central, East Central, and South Florida.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Indefinite Charitable Class</span>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+          <strong>IRS Pub 3833 "Indefinite Charitable Class" Rule:</strong> Charitable disaster relief funds cannot be restricted to a single narrow group or neighborhood; they must benefit a broad, indefinite class of storm victims across Central, East Central, and South Florida.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-bold text-sm mb-2">Primary Hardest-Hit &amp; Staging (5)</div>
+            <div><strong>1. Brevard County</strong> <span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] ml-1">Initial Staging Hub</span></div>
+            <div>2. Volusia County</div>
+            <div>3. Indian River County</div>
+            <div>4. St. Johns County</div>
+            <div>5. Palm Beach County</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold text-sm mb-2">Declared Regional Recovery (8)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div>6. Flagler</div><div>7. Orange</div>
+              <div>8. Seminole</div><div>9. Putnam</div>
+              <div>10. Osceola</div><div>11. Martin</div>
+              <div>12. Okeechobee</div><div>13. Miami-Dade</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold text-sm mb-2">Priority Municipalities (6)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Palm Bay</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Cocoa</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Melbourne</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Sebastian</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Hollywood</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] font-mono">Fort Lauderdale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18-POINT RV QA INSPECTION TAB -->
+    <section id="qaTab" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">18-Point Physical RV Safety, Slide-Out, Awning &amp; HVAC QA Form</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Optimized walk-around order (Squad 10) · Tablet entry or Print Paper Backup</p>
+          </div>
+          <button type="button" onclick="window.print()" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] hover:bg-[var(--content)] font-semibold">Print Paper Form</button>
+        </div>
+
+        <form id="qaForm" class="p-5 space-y-5 text-xs">
+          <!-- Unit Status & Owner Contact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="space-y-1">
+              <label class="font-semibold block">Assigned Camper # *</label>
+              <input id="qaCamperNum" type="text" required placeholder="DR-RV-001" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Asset Number</label>
+              <input id="qaAssetNum" type="text" placeholder="AST-1042" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Unit Disposition</label>
+              <select id="qaDisposition" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <option value="Loaned (Track B) - Max Return May 24, 2027">Loaned (Track B) · Max May 24, 2027</option>
+                <option value="Donated (Track A)">Donated (Track A)</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Loan Term (Start / End / Days)</label>
+              <div class="flex gap-1">
+                <input id="qaStart" type="text" placeholder="Start" class="w-1/3 px-1.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+                <input id="qaEnd" type="text" placeholder="End" class="w-1/3 px-1.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+                <input id="qaDays" type="text" placeholder="Days" class="w-1/3 px-1.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Owner Full Name *</label>
+              <input id="qaOwnerName" type="text" required placeholder="Owner name" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Owner Phone</label>
+              <input id="qaOwnerPhone" type="tel" placeholder="(555) 555-0100" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Owner Email</label>
+              <input id="qaOwnerEmail" type="email" placeholder="owner@email.com" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Mailing Address</label>
+              <input id="qaOwnerAddr" type="text" placeholder="Street, City, State, Zip" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+          </div>
+
+          <!-- Full Camper Specs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="space-y-1">
+              <label class="font-semibold block">Year</label>
+              <input id="qaYear" type="text" placeholder="1992" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Make</label>
+              <input id="qaMake" type="text" placeholder="Fleetwood" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Model</label>
+              <input id="qaModel" type="text" placeholder="Avion 34 5G" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Plate / State / Exp</label>
+              <input id="qaPlate" type="text" placeholder="ABC123 · FL · 05/27" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label class="font-semibold block">VIN</label>
+              <input id="qaVin" type="text" placeholder="17-character VIN" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            </div>
+            <div class="col-span-2 space-y-1">
+              <label class="font-semibold block">Unit Serial No.</label>
+              <input id="qaSerial" type="text" placeholder="e.g. 1EE5G3423N9308959" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">L × H × W</label>
+              <input id="qaDims" type="text" placeholder="34ft × 11ft 6in × 8ft" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Electrical Service</label>
+              <select id="qaElec" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <option value="30A">30A</option><option value="50A">50A</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Entry Door</label>
+              <select id="qaDoor" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <option value="Curb Side">Curb (Passenger) Side</option><option value="Rear">Rear</option><option value="Dual / Multi-Door">Dual / Multi-Door</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Slide-Out Location</label>
+              <select id="qaSlide" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <option value="None">None</option><option value="Driver Side">Driver Side</option><option value="Curb Side">Curb Side</option><option value="Dual/Multi">Dual / Multi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 17-Point Checklist Container -->
+          <div id="qaChecklistContainer" class="space-y-2"></div>
+
+          <!-- Sign-off -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="space-y-1">
+              <label class="font-semibold block">Inspector Name</label>
+              <input id="qaInspector" type="text" placeholder="Inspector" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">Staging Hub</label>
+              <select id="qaHub" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <option>Tony Rosa Community Center (Palm Bay)</option>
+                <option>Veterans Memorial Complex (West Melbourne)</option>
+                <option>Cocoa Relief Staging Depot (Cocoa)</option>
+                <option>Direct Host Site</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="font-semibold block">QA Sign-Off</label>
+              <select id="qaSignoff" class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold">
+                <option value="Cleared for Dispatch">YES — Cleared for Dispatch</option>
+                <option value="Hold for Repair">NO — Hold for Repair</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 space-y-1">
+              <label class="font-semibold block">Summary of Open Defects / Required Repairs</label>
+              <textarea id="qaDefectSummary" rows="2" placeholder="List any failed items or repair actions..." class="w-full px-2.5 py-1.5 rounded bg-[var(--card)] border border-[var(--border)]"></textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Save 17-Point Inspection</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Saved Inspections List -->
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-bold">Saved Unit Inspections</h2>
+        </div>
+        <div id="qaHistoryList" class="divide-y divide-[var(--border)] max-h-[760px] overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- FILES, FORMS & PACKETS HUB -->
+    <section id="filesTab" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Files, Forms &amp; Packets</h2>
+            <span class="text-xs text-[var(--muted-foreground)]" id="filesCountBadge">13 items</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" class="files-cat-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" data-cat="All">All</button>
+            <button type="button" class="files-cat-btn px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold" data-cat="Packet">Packets</button>
+            <button type="button" class="files-cat-btn px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold" data-cat="Form">Individual Forms</button>
+            <button type="button" class="files-cat-btn px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold" data-cat="Draft">Drafts</button>
+          </div>
+        </div>
+        <div id="filesList" class="divide-y divide-[var(--border)] max-h-[680px] overflow-y-auto"></div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm font-bold truncate" id="fileViewerTitle">Select a file, form, or packet</h2>
+              <span id="fileViewerBadge" class="hidden text-[11px] px-2 py-0.5 rounded font-semibold"></span>
+            </div>
+            <p class="text-xs font-mono text-[var(--muted-foreground)] truncate" id="fileViewerPath"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="filePrintBtn" onclick="window.print()" class="hidden text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] hover:bg-[var(--content)] font-semibold">Print</button>
+            <button type="button" id="fileDownloadBtn" class="hidden text-xs px-2.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Download .md</button>
+          </div>
+        </div>
+        <div id="fileViewerBody" class="p-4 text-xs">
+          <div class="p-8 text-center text-[var(--muted-foreground)]">Choose a Packet, Individual Form, or Draft from the left to inspect, fill out, print, or download.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ASSET & PROMPT EDITOR -->
+    <section id="editorTab" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-bold">Squad Markdown Packs</h2>
+        </div>
+        <div id="packList" class="divide-y divide-[var(--border)]"></div>
+      </div>
+
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold font-mono" id="editorFileTitle">squad_02_b2b_outreach_pack.md</h2>
+            <span id="editorDirtyBadge" class="hidden text-xs px-2 py-0.5 rounded bg-[var(--warning)] text-black font-semibold">Unsaved</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="downloadPackBtn" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] hover:bg-[var(--content)]">Download .md</button>
+            <button id="savePackBtn" class="text-xs px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Save Changes</button>
+          </div>
+        </div>
+        <div class="p-4">
+          <textarea id="packEditorArea" rows="20" spellcheck="false" class="w-full font-mono text-xs leading-relaxed p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUGGESTIONS & NOTES -->
+    <section id="suggestionsTab" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-bold">New Operational Idea / Priority</h2>
+        </div>
+        <form id="suggestionForm" class="p-4 space-y-3 text-xs">
+          <div class="space-y-1">
+            <label class="font-semibold block" for="sugTitle">Title *</label>
+            <input id="sugTitle" type="text" required placeholder="e.g. Add bilingual Spanish intake" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold block" for="sugSquad">Squad Tag</label>
+            <select id="sugSquad" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="squad_00_central_coordinator">squad_00_central_coordinator</option>
+              <option value="squad_01_logistics_supply_chain">squad_01_logistics_supply_chain</option>
+              <option value="squad_02_b2b_partnerships">squad_02_b2b_partnerships</option>
+              <option value="squad_04_social_media_content">squad_04_social_media_content</option>
+              <option value="squad_11_citizen_telemetry_video_intake">squad_11_citizen_telemetry_video_intake</option>
+              <option value="squad_12_innovation_cross_squad_lab" selected>squad_12_innovation_cross_squad_lab</option>
+              <option value="squad_13_merch_mobile_engagement">squad_13_merch_mobile_engagement</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold block" for="sugPriority">Priority</label>
+            <select id="sugPriority" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Normal" selected>Normal</option>
+              <option value="Idea">Idea / R&amp;D</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-semibold block" for="sugContent">Details / Change Request *</label>
+            <textarea id="sugContent" rows="4" required placeholder="Describe the operational change or squad directive..." class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">Save to Squad Hub</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Active Suggestions &amp; Squad Directives</h2>
+          <select id="sugFilterStatus" class="text-xs px-2.5 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="All">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Implemented">Implemented</option>
+          </select>
+        </div>
+        <div id="suggestionsList" class="divide-y divide-[var(--border)]"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2.5 rounded-lg bg-[var(--card)] border-l-4 border-[var(--primary)] shadow-lg text-xs font-semibold hidden z-50"></div>
+
+  <script>
+    const DEFAULT_PACKS = {
+      'squad_02_b2b_outreach_pack.md': `# Squad 02 — B2B Partnerships & Corporate Hardware Outreach Pack\n\n**IRS Pub 3833 Compliance ("Indefinite Charitable Class" Rule):**\nBrevard County is the prospective initial staging & launch hub; charitable mandate covers Central, East Central & South Florida:\n- Primary Hardest-Hit & Staging (5): Brevard, Volusia, Indian River, St. Johns, Palm Beach\n- Declared Regional Recovery (8): Flagler, Orange, Seminole, Putnam, Osceola, Martin, Okeechobee, Miami-Dade\n- Priority Municipalities (6): Palm Bay, Cocoa, Melbourne, Sebastian, Hollywood, Fort Lauderdale\n\n**Anchor Partner:** Cooper & Hunter / Comfortside LLC (3550 NW 113th Ct, Doral, FL 33178)\n- **Model:** Zero-freight, dock-to-truck Inventory Clearinghouse (mini-splits, PTACs, portable ACs, commercial LGR dehumidifiers).\n- **Tax Framework:** IRC § 170(e)(3) & IRS Pub 526 enhanced deduction.`,
+      'squad_04_social_media_launch_pack.md': `# Squad 04 — Social Media & Content Launch Pack\n\n**Brand Palette:** Navy #0B192C · Steel #1E3E62 · Orange #FF6B00 · Cool Grey #F4F7FE\n\n## 30s / 60s Short-Form Video Pipeline\n- **0:00–0:03 Hook:** Thousands of flooded homes across Central, East Central & South Florida.\n- **0:03–0:15 Challenge:** Displacement vs on-site RV temporary housing bridge (Track A/B).\n- **0:15–0:45 Action:** Volunteer haulers staging in Brevard and deploying across Volusia, Indian River, St. Johns, Palm Beach & Miami-Dade.\n- **0:45–0:60 CTA:** Donation portal, Double the Donation match, Text SEND HELP to 727727.`,
+      'squad_13_merch_fleet_branding_pack.md': `# Squad 13 — Merch, Physical Fleet Branding & Mobile Engagement Pack\n\n**Coverage:** Central, East Central & South Florida (Initial Staging Hub: Brevard; 13-County Recovery Footprint)\n\n- **Rear RV Banner:** "Sponsor My Fuel to Florida | 100% Tax-Deductible | Scan to Fund This Haul" (QR to $250 Tier)\n- **Co-Branded Decals:** "Cooling & Equipment Provided by Cooper & Hunter"\n- **SMS Shortcode:** Text SEND HELP to 727727`
+    };
+
+    const DEFAULT_SUGGESTIONS = [
+      { id: 1, title: 'IRS Pub 3833 Indefinite Charitable Class — Fiscal Sponsorship & LOI Update', content: 'Clarify Brevard is prospective initial staging hub while charitable mandate covers all 13 counties & 6 priority municipalities across Central, East Central, and South Florida.', squad_tag: 'squad_07_legal_compliance_data_security', priority: 'Critical', status: 'In Progress', created_at: new Date().toISOString() },
+      { id: 2, title: 'Build 13-County Regional Matrix & Visual Deployment Map', content: 'Include regional county matrix and corridor map in GIS dashboard & project docs.', squad_tag: 'squad_05_web_gis_map_dev', priority: 'High', status: 'Implemented', created_at: new Date().toISOString() },
+      { id: 3, title: 'Update Grant & LOI Narratives with Full 13-County Footprint', content: 'Explicitly name all 5 primary + 8 declared recovery counties + 6 priority municipalities in CDBG-DR, FEMA PA, and corporate LOI packets.', squad_tag: 'squad_08_grant_writing_funding', priority: 'High', status: 'Open', created_at: new Date().toISOString() },
+      { id: 4, title: 'Verify Palm Bay & West Melbourne Staging Hub RV Hookups', content: 'Confirm 30A/50A power pedestals at Tony Rosa Community Center before dispatching Track B bailment units.', squad_tag: 'squad_01_logistics_supply_chain', priority: 'Critical', status: 'In Progress', created_at: new Date().toISOString() },
+      { id: 5, title: 'Schedule Doral Dock-to-Truck Pickup for LGR Dehumidifiers', content: 'Coordinate Cooper & Hunter clearinghouse pickup at 3550 NW 113th Ct, Doral, FL 33178 for Score 4 mold-risk homes.', squad_tag: 'squad_02_b2b_partnerships', priority: 'High', status: 'Open', created_at: new Date().toISOString() }
+    ];
+
+    const safeStorage = {
+      get(key) {
+        try { return window.localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, val) {
+        try { window.localStorage.setItem(key, val); } catch {}
+      }
+    };
+
+    const state = {
+      submissions: JSON.parse(safeStorage.get('dr_submissions') || '[]'),
+      selectedSubId: null,
+      packs: JSON.parse(safeStorage.get('dr_packs') || JSON.stringify(DEFAULT_PACKS)),
+      selectedPack: 'squad_02_b2b_outreach_pack.md',
+      suggestions: JSON.parse(safeStorage.get('dr_suggestions') || JSON.stringify(DEFAULT_SUGGESTIONS)),
+      mediaUrls: {} // session objectURLs for uploaded video/photo files
+    };
+
+    function saveState() {
+      safeStorage.set('dr_submissions', JSON.stringify(state.submissions.map(s => ({ ...s, videoUrl: null, photoUrls: [] }))));
+      safeStorage.set('dr_packs', JSON.stringify(state.packs));
+      safeStorage.set('dr_suggestions', JSON.stringify(state.suggestions));
+      updateStats();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function updateStats() {
+      document.getElementById('statSubs').textContent = state.submissions.length;
+      document.getElementById('statCrit').textContent = state.submissions.filter(s => s.urgency_score >= 4 && s.status !== 'Resolved').length;
+      document.getElementById('statSugs').textContent = state.suggestions.filter(s => s.status !== 'Implemented').length;
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('border-[var(--primary)]', 'text-[var(--foreground)]');
+          b.classList.add('border-transparent', 'text-[var(--muted-foreground)]');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('border-[var(--primary)]', 'text-[var(--foreground)]');
+        btn.classList.remove('border-transparent', 'text-[var(--muted-foreground)]');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Queue
+    function renderQueue() {
+      const filter = document.getElementById('queueFilterStatus').value;
+      const items = state.submissions.filter(s => filter === 'All' || s.status === filter);
+      const list = document.getElementById('queueList');
+      if (!items.length) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">No submissions yet. Use <strong>Public Survivor Intake</strong> to upload a video &amp; test triage.</div>';
+        return;
+      }
+      list.innerHTML = items.map(s => `
+        <button onclick="selectSub(${s.id})" class="w-full text-left px-4 py-3 hover:bg-[var(--content)] transition ${s.id === state.selectedSubId ? 'bg-[var(--content)] border-l-4 border-[var(--primary)]' : ''}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-xs">${esc(s.name)}</span>
+            <span class="text-xs px-2 py-0.5 rounded font-semibold ${s.urgency_score >= 4 ? 'bg-[var(--error)] text-white' : 'bg-[var(--content)] border border-[var(--border)]'}">Urgency ${s.urgency_score}/5</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(s.address)}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1 flex flex-wrap gap-2">
+            <span>${esc(s.tracking_code)}</span>
+            <span>· ${esc(s.county)}</span>
+            <span>· ${s.videoName ? '🎥 ' + esc(s.videoName) : 'No video'}</span>
+            <span>· ${esc(s.status)}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    window.selectSub = function(id) {
+      state.selectedSubId = id;
+      renderQueue();
+      const s = state.submissions.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('detailTitle').textContent = `${s.tracking_code} — ${s.name}`;
+      const delBtn = document.getElementById('deleteSubBtn');
+      delBtn.classList.remove('hidden');
+      delBtn.onclick = () => {
+        state.submissions = state.submissions.filter(x => x.id !== id);
+        state.selectedSubId = null;
+        saveState();
+        renderQueue();
+        document.getElementById('detailTitle').textContent = 'Select a submission to inspect footage';
+        delBtn.classList.add('hidden');
+        document.getElementById('detailBody').innerHTML = 'Submission deleted.';
+      };
+
+      const vUrl = state.mediaUrls[s.id]?.video;
+      const pUrls = state.mediaUrls[s.id]?.photos || [];
+      const videoHtml = vUrl
+        ? `<video controls class="w-full max-h-80 rounded-lg bg-black mb-4" src="${vUrl}"></video>`
+        : `<div class="p-6 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center text-xs text-[var(--muted-foreground)] mb-4">${s.videoName ? 'Video file (' + esc(s.videoName) + ') was uploaded in a prior session — re-attach in Intake to stream.' : 'No video attached.'}</div>`;
+
+      const photosHtml = pUrls.length
+        ? `<div class="flex flex-wrap gap-2 mb-4">${pUrls.map(u => `<img src="${u}" class="w-28 h-20 object-cover rounded border border-[var(--border)]" />`).join('')}</div>`
+        : '';
+
+      document.getElementById('detailBody').innerHTML = `
+        ${videoHtml}
+        ${photosHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs mb-4">
+          <div><span class="text-[var(--muted-foreground)] block">Phone</span>${esc(s.phone)}</div>
+          <div><span class="text-[var(--muted-foreground)] block">County / Category</span>${esc(s.county)} · ${esc(s.category)}</div>
+          <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)] block">Address</span>${esc(s.address)}</div>
+          <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)] block">Damage Details</span>${esc(s.damage_details)}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="font-semibold block mb-1">Triage Status</label>
+            <select id="triageStatus" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)]">
+              ${['Pending Review', 'Verified - Dispatched', 'LGR / Tote 5 Queued', 'Resolved'].map(st => `<option ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Urgency</label>
+            <select id="triageUrgency" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--content)] border border-[var(--border)]">
+              ${[5,4,3,2,1].map(u => `<option value="${u}" ${s.urgency_score === u ? 'selected' : ''}>Score ${u}</option>`).join('')}
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button onclick="saveTriage(${s.id})" class="px-3.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Update Triage</button>
+          </div>
+        </div>
+      `;
+    };
+
+    window.saveTriage = function(id) {
+      const s = state.submissions.find(x => x.id === id);
+      if (!s) return;
+      s.status = document.getElementById('triageStatus').value;
+      s.urgency_score = parseInt(document.getElementById('triageUrgency').value, 10);
+      saveState();
+      renderQueue();
+      showToast('Triage updated');
+    };
+
+    document.getElementById('queueFilterStatus').addEventListener('change', renderQueue);
+
+    // Intake
+    document.getElementById('intakeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = Date.now();
+      const videoFile = document.getElementById('intakeVideo').files[0];
+      const photoFiles = Array.from(document.getElementById('intakePhotos').files || []);
+
+      state.mediaUrls[id] = {
+        video: videoFile ? URL.createObjectURL(videoFile) : null,
+        photos: photoFiles.map(f => URL.createObjectURL(f))
+      };
+
+      const sub = {
+        id,
+        tracking_code: 'DR-' + id.toString(36).slice(-5).toUpperCase(),
+        name: document.getElementById('intakeName').value,
+        phone: document.getElementById('intakePhone').value,
+        address: document.getElementById('intakeAddress').value,
+        county: document.getElementById('intakeCounty').value,
+        category: document.getElementById('intakeCategory').value,
+        urgency_score: parseInt(document.getElementById('intakeUrgency').value, 10),
+        damage_details: document.getElementById('intakeDetails').value,
+        videoName: videoFile ? videoFile.name : null,
+        status: 'Pending Review'
+      };
+      state.submissions.unshift(sub);
+      state.selectedSubId = id;
+      saveState();
+      e.target.reset();
+      renderQueue();
+      selectSub(id);
+      document.getElementById('navQueue').click();
+      showToast(`Intake ${sub.tracking_code} added to queue`);
+    });
+
+    // Editor
+    function renderPacks() {
+      const list = document.getElementById('packList');
+      list.innerHTML = Object.keys(state.packs).map(fname => `
+        <button onclick="selectPack('${fname}')" class="w-full text-left px-4 py-3 text-xs font-mono hover:bg-[var(--content)] ${state.selectedPack === fname ? 'bg-[var(--content)] border-l-4 border-[var(--primary)] font-semibold' : ''}">${fname}</button>
+      `).join('');
+    }
+
+    window.selectPack = function(fname) {
+      state.selectedPack = fname;
+      renderPacks();
+      document.getElementById('editorFileTitle').textContent = fname;
+      document.getElementById('packEditorArea').value = state.packs[fname];
+      document.getElementById('editorDirtyBadge').classList.add('hidden');
+    };
+
+    document.getElementById('packEditorArea').addEventListener('input', (e) => {
+      const dirty = e.target.value !== state.packs[state.selectedPack];
+      document.getElementById('editorDirtyBadge').classList.toggle('hidden', !dirty);
+    });
+
+    document.getElementById('savePackBtn').addEventListener('click', () => {
+      state.packs[state.selectedPack] = document.getElementById('packEditorArea').value;
+      saveState();
+      document.getElementById('editorDirtyBadge').classList.add('hidden');
+      showToast(`Saved ${state.selectedPack}`);
+    });
+
+    document.getElementById('downloadPackBtn').addEventListener('click', () => {
+      const blob = new Blob([document.getElementById('packEditorArea').value], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = state.selectedPack;
+      a.click();
+    });
+
+    // Suggestions
+    function renderSuggestions() {
+      const filter = document.getElementById('sugFilterStatus').value;
+      const items = state.suggestions.filter(s => filter === 'All' || s.status === filter);
+      const list = document.getElementById('suggestionsList');
+      list.innerHTML = items.map(s => `
+        <div class="p-4 space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="font-semibold text-xs">${esc(s.title)}</div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">${esc(s.priority)}</span>
+              <select onchange="updateSugStatus(${s.id}, this.value)" class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">
+                ${['Open', 'In Progress', 'Implemented'].map(st => `<option ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+              <button onclick="deleteSug(${s.id})" class="text-xs text-[var(--error)] px-1.5">×</button>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] whitespace-pre-wrap">${esc(s.content)}</p>
+          <div class="text-xs font-mono text-[var(--muted-foreground)]">${esc(s.squad_tag)}</div>
+        </div>
+      `).join('') || '<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">No tasks match this filter.</div>';
+    }
+
+    document.getElementById('suggestionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.suggestions.unshift({
+        id: Date.now(),
+        title: document.getElementById('sugTitle').value,
+        squad_tag: document.getElementById('sugSquad').value,
+        priority: document.getElementById('sugPriority').value,
+        content: document.getElementById('sugContent').value,
+        status: 'Open',
+        created_at: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      renderSuggestions();
+      showToast('Added to Squad Hub');
+    });
+
+    window.updateSugStatus = function(id, status) {
+      const s = state.suggestions.find(x => x.id === id);
+      if (s) { s.status = status; saveState(); showToast('Status updated'); }
+    };
+
+    window.deleteSug = function(id) {
+      state.suggestions = state.suggestions.filter(x => x.id !== id);
+      saveState();
+      renderSuggestions();
+    };
+
+    document.getElementById('sugFilterStatus').addEventListener('change', renderSuggestions);
+
+    // 18-Point RV QA
+    const QA_ITEMS = [
+      { zone: 'Zone A — Exterior Walk-Around, Chassis & Envelope', num: 1, title: 'Hitch & Coupler', desc: 'Latch mechanism, safety chains, breakaway cable, 7-pin electrical plug verified.' },
+      { num: 2, title: 'Tires', desc: 'DOT date codes under 5 years, no sidewall dry-rot, cold PSI verified.' },
+      { num: 3, title: 'Running Gear', desc: 'Wheel bearings greased, electric drum brakes tested with in-cab controller.' },
+      { num: 4, title: 'Leveling & Stabilization', desc: 'Stabilizer jacks operational, wheel chocks & leveling blocks loaded.' },
+      { num: 5, title: 'Waste Holding Tanks', desc: 'Black and gray gate valves operate smoothly without weeping, sewer collar intact.' },
+      { num: 6, title: 'Door Locks & Keys', desc: 'Entry door, compartment locks, and deadbolt latch securely; physical key(s) verified & tagged.' },
+      { num: 7, title: 'Slide-Out Verification & Seals', desc: 'Slide-out(s) extend/retract smoothly without binding; top/side/bottom wiper & bulb seals intact.' },
+      { num: 8, title: 'Awning Condition & Operation', hasAwningType: true, desc: 'Check fabric for tears/rot, arms & latches secure, smooth extend & retract.' },
+      { num: 9, title: 'Roof & Sealing', desc: 'Lap sealant checked, roof seams intact, zero active water ingress.' },
+      { zone: 'Zone B — Utilities Hookup & Systems Power-Up', num: 10, title: 'Battery Health', desc: '12V deep-cycle auxiliary battery load tested (holds >= 12.4V resting).' },
+      { num: 11, title: 'Shore Power Electrical', desc: '30A/50A main breaker tested, polarity checked, converter 13.6–14.4V DC output.' },
+      { num: 12, title: 'LP Gas System', desc: 'Manometer pressure decay test (zero leaks), regulator verified, tanks in date.' },
+      { num: 13, title: 'Fresh Water System', desc: 'PEX lines pressurized to 40 PSI, pump cycles off under pressure, water heater flushed.' },
+      { zone: 'Zone C — Interior Systems & Life Safety', num: 14, title: 'Outlets & GFCI', desc: 'All kitchen, bath, exterior GFCI outlets tested and tripping within spec.' },
+      { num: 15, title: 'HVAC / Climate Control', desc: 'Roof A/C or mini-split pulls rated amps, coils clean, delta-T >= 15°F.' },
+      { num: 16, title: 'Life Safety Detectors', desc: 'Fresh 9V batteries installed in smoke alarm, CO detector, and LP sensor.' },
+      { num: 17, title: 'Fire Extinguisher', desc: '2.5 lb ABC extinguisher mounted, pressure needle in green zone, inspected.' },
+      { num: 18, title: 'Emergency Egress', desc: 'Emergency window latches open freely and screen releases easily.' }
+    ];
+
+    const qaInspections = JSON.parse(safeStorage.get('dr_qa_inspections') || '[]');
+
+    function renderQaChecklist() {
+      const container = document.getElementById('qaChecklistContainer');
+      container.innerHTML = QA_ITEMS.map(item => `
+        ${item.zone ? `<div class="pt-2 font-bold text-xs text-[var(--primary)]">${item.zone}</div>` : ''}
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
+          <div class="sm:col-span-2 flex sm:flex-col gap-3 sm:gap-1 pt-0.5">
+            <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="qa_pf_${item.num}" value="PASS" checked /> PASS</label>
+            <label class="inline-flex items-center gap-1 cursor-pointer text-[var(--error)]"><input type="radio" name="qa_pf_${item.num}" value="FAIL" /> FAIL</label>
+          </div>
+          <div class="sm:col-span-3 font-semibold">${item.num}. ${item.title}</div>
+          <div class="sm:col-span-7 space-y-1.5">
+            ${item.hasAwningType ? `<div class="flex flex-wrap gap-3 font-semibold text-xs">
+              <label class="inline-flex items-center gap-1"><input type="checkbox" id="qa_awning_manual" /> Manual</label>
+              <label class="inline-flex items-center gap-1"><input type="checkbox" id="qa_awning_powered" /> Powered</label>
+              <label class="inline-flex items-center gap-1"><input type="checkbox" id="qa_awning_na" /> N/A</label>
+            </div>` : ''}
+            <div class="text-[var(--muted-foreground)]">${item.desc}</div>
+            <input type="text" id="qa_note_${item.num}" placeholder="Findings / measured values / problem notes..." class="w-full px-2.5 py-1 rounded bg-[var(--card)] border border-[var(--border)]" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQaHistory() {
+      const list = document.getElementById('qaHistoryList');
+      if (!qaInspections.length) {
+        list.innerHTML = '<div class="p-6 text-center text-xs text-[var(--muted-foreground)]">No saved RV inspections yet.</div>';
+        return;
+      }
+      list.innerHTML = qaInspections.map(q => `
+        <div class="p-3.5 text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold font-mono">${esc(q.camper_number)} ${q.asset_number ? '· ' + esc(q.asset_number) : ''}</span>
+            <span class="px-2 py-0.5 rounded font-semibold ${q.qa_signoff === 'Cleared for Dispatch' ? 'bg-[var(--success)] text-white' : 'bg-[var(--error)] text-white'}">${esc(q.qa_signoff)}</span>
+          </div>
+          <div>${esc(q.rv_year)} ${esc(q.rv_make)} ${esc(q.rv_model)} · Owner: ${esc(q.owner_name)}</div>
+          <div class="text-[var(--muted-foreground)]">Inspector: ${esc(q.inspector_name || 'N/A')} · Fails: ${q.fail_count}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('qaForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const checklist = QA_ITEMS.map(item => {
+        const pf = document.querySelector(`input[name="qa_pf_${item.num}"]:checked`)?.value || 'PASS';
+        const note = document.getElementById(`qa_note_${item.num}`).value;
+        return { num: item.num, title: item.title, result: pf, notes: note };
+      });
+      const rec = {
+        id: Date.now(),
+        camper_number: document.getElementById('qaCamperNum').value,
+        asset_number: document.getElementById('qaAssetNum').value,
+        owner_name: document.getElementById('qaOwnerName').value,
+        rv_year: document.getElementById('qaYear').value,
+        rv_make: document.getElementById('qaMake').value,
+        rv_model: document.getElementById('qaModel').value,
+        inspector_name: document.getElementById('qaInspector').value,
+        qa_signoff: document.getElementById('qaSignoff').value,
+        fail_count: checklist.filter(c => c.result === 'FAIL').length,
+        checklist
+      };
+      qaInspections.unshift(rec);
+      safeStorage.set('dr_qa_inspections', JSON.stringify(qaInspections));
+      renderQaHistory();
+      showToast(`Saved inspection for ${rec.camper_number}`);
+    });
+
+    // Files, Forms & Packets Hub
+    const OPS_FILES = [
+      {
+        id: 'pkt_rv_order',
+        category: 'Packet',
+        status: 'PACKET',
+        title: 'RV Owner Intake & Order Execution Packet (5-Form Bundle)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/',
+        desc: 'Complete bundle executed when an RV owner donates (Track A) or loans (Track B) a unit.',
+        includedIds: ['form_rv_sop', 'draft_track_b', 'form_18pt_qa', 'form_6tote', 'draft_occupancy', 'draft_driver']
+      },
+      {
+        id: 'pkt_day1_launch',
+        category: 'Packet',
+        status: 'PACKET',
+        title: 'Day-1 & Monday Go-Live Launch Packet',
+        path: 'operations/00_COMMAND_CENTER/',
+        desc: 'Founder Action Queue, Day-1 outreach sequence, 17-Day Tracker, and Monday Go-Live Switch.',
+        includedIds: ['form_founder_queue', 'form_day1_plan', 'form_monday_switch', 'form_policies']
+      },
+      {
+        id: 'form_18pt_qa',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: '18-Point Physical RV QA Inspection Form (Squad 10)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/03_15_POINT_QA_INSPECTION_FORM.md',
+        desc: 'Assigned Camper #, Asset #, Track A/B, May 24 2027, Dual/Multi-Door, Awning Manual/Powered, U-Haul Damage Log & Deep Clean check.',
+        content: `# 18-Point Physical RV Safety, Slide-Out, Awning & HVAC QA Inspection Form (Squad 10)\nAssigned Camper #: DR-RV-________ | Asset #: ____________\nUnit Disposition: [ ] Donated (Track A)  [ ] Loaned (Track B - Max Return: May 24, 2027)\nLoan Term: Start:__/__/__  End:__/__/__  ____Days\n\nSpecs: Year / Make / Model / Plate / State / Exp / VIN / Unit Serial No. / LxHxW / 30A-50A / Door (Curb, Rear, Dual/Multi-Door) / Slide-Out\n\nZone A (Exterior): 1. Hitch & Coupler | 2. Tires | 3. Running Gear | 4. Leveling & Stabilization | 5. Waste Tanks | 6. Door Locks & Keys | 7. Slide-Out & Seals | 8. Awning (Manual / Powered / N/A) | 9. Roof & Sealing\nZone B (Utilities): 10. Battery | 11. Shore Power | 12. LP Gas | 13. Fresh Water\nZone C (Interior): 14. Outlets & GFCI | 15. HVAC | 16. Detectors | 17. Fire Extinguisher | 18. Emergency Egress\n\nSection 4: Pre-Existing Damage & Baseline Photos (4 Sides, Roof, Interior) + Owner Signature\nSection 5: [ ] Interior Deep-Cleaned & Sanitized | QA Sign-Off: YES / NO`
+      },
+      {
+        id: 'form_rv_sop',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'RV Owner Intake & Order Execution SOP',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/01_RV_OWNER_INTAKE_AND_ORDER_SOP.md',
+        desc: 'Step-by-step workflow from owner call to ESF-15 matching, deep clean, 6-tote load, and key handover.',
+        content: `# RV Owner Intake & Order Execution SOP\nStep 1: Triage & Track Selection (Track A Donation vs Track B Bailment)\nStep 2: Legal, Insurance Rider & ESF-15 / EmergencyRV Referral Match\nStep 3: Tow Driver Dispatch & IRS Accountable Plan Packet\nStep 4: 18-Point QA Inspection, Interior Deep Clean & Exterior Wash, 6-Tote ($1,250) Load\nStep 5: Key Handover & Survivor Occupancy License Execution`
+      },
+      {
+        id: 'form_6tote',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: '6-Tote $1,250 Move-In Kit Packing Manifest (Squad 01)',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/04_SIX_TOTE_1250_PACKING_MANIFEST.md',
+        desc: 'Itemized $1,250 tote breakdown (Priority 1 Cleanup $240, Water $180, Food $260, Bedding $220, Hygiene $160, Power $190).',
+        content: `# 6-Tote $1,250 Move-In Kit Packing Manifest\n- Priority 1 Cleanup & Tools ($240): 5-gal bucket, unscented bleach (upright, NEVER sealed inside bucket), 10 N95s, goggles, gloves, scrub brush, 3-mil bags, chocks, 30A/50A dogbones.\n- Tote 1 Water & Hookup ($180)\n- Tote 2 Food & Kitchen ($260)\n- Tote 3 Bedding & Linens ($220)\n- Tote 4 Hygiene & First Aid ($160) — rapid-dissolve RV TP!\n- Tote 6 Power & Lighting ($190)`
+      },
+      {
+        id: 'form_policies',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Core Operational & Compliance Policies',
+        path: 'operations/02_POLICIES_AND_LEGAL/CORE_OPERATIONAL_POLICIES.md',
+        desc: 'Zero Uncoordinated Deployment, IRS Pub 3833 13-county mandate, Privacy Shield, DBPR boundary, Two-Way Clean/Wash.',
+        content: `# Core Operational & Compliance Policies\n1. Zero Uncoordinated Deployment (ESF-15 / EmergencyRV match required)\n2. IRS Pub 3833 Indefinite Charitable Class (Brevard initial staging hub; Central, East Central & South FL)\n3. Privacy Shield (Zero PII in public reports/GIS)\n4. Phase 1 DBPR Licensing Boundary (portable stabilization only)\n5. Strict Do-Not-Donate List\n6. IRS Accountable Plan ($166/night Brevard GSA cap; $0.14/mi vs receipt-backed)\n7. Inclusive Camper Intake, Baseline Photos & Two-Way Clean/Wash Policy`
+      },
+      {
+        id: 'form_founder_queue',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Founder Action Queue (Blocking Approvals)',
+        path: 'operations/00_COMMAND_CENTER/FOUNDER_ACTION_QUEUE.md',
+        desc: 'Fiscal Sponsorship / Sunbiz / FDACS, ESF-15 & EmergencyRV, FL Counsel Review, and Staging Hub checks.',
+        content: `# Founder Action Queue\n[ ] Fiscal Sponsorship (The Relief Foundation / Givinga / Fiscal Sponsorship Allies) + FL Sunbiz ($70)\n[ ] United Way Space Coast (ESF 15) & EmergencyRV referral handshake\n[ ] Florida Counsel Review of Track B Bailment & Occupancy License\n[ ] Staging Hub Clearance (Tony Rosa, Veterans Memorial, Cocoa Relief Depot)`
+      },
+      {
+        id: 'form_day1_plan',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Day-1 Step-by-Step Launch Plan (Outreach Templates)',
+        path: 'operations/00_COMMAND_CENTER/DAY_1_STEP_BY_STEP_ACTION_PLAN.md',
+        desc: 'Ready-to-send outreach emails for Fiscal Sponsor, ESF-15/EmergencyRV, Staging Hubs, and FL Counsel.',
+        content: `# Day-1 Step-by-Step Launch Plan\n1. Fiscal Sponsorship Inquiry (3-7 day fast-start)\n2. ESF-15 & EmergencyRV Referral Handshake\n3. Staging Hub Site Request (Palm Bay, West Melbourne, Cocoa)\n4. Florida Counsel Review Packet`
+      },
+      {
+        id: 'form_monday_switch',
+        category: 'Form',
+        status: 'ACTIVE',
+        title: 'Monday Go-Live Launch Switch',
+        path: 'operations/00_COMMAND_CENTER/MONDAY_GO_LIVE_LAUNCH_SWITCH.md',
+        desc: 'Flip-the-switch sequence once Sponsorship + Insurance Rider confirm on Monday.',
+        content: `# Monday Go-Live Launch Switch\nGate: Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-off\n1. Un-hold Squad 04 Winter Storage Hack posts\n2. Activate Squad 02 Cooper & Hunter Doral pitch\n3. Activate Squad 03 48-hr donor stewardship\n4. Unlock Squad 01/10 staging & ESF-15 dispatch`
+      },
+      {
+        id: 'draft_track_b',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Track B: 60–180 Day / Winter-Season RV Bailment Agreement',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/02_TRACK_B_BAILMENT_AGREEMENT_DRAFT.md',
+        desc: 'Owner loan agreement with May 24, 2027 max return, disaster insurance rider, return wash & equal/better guarantee.',
+        content: `# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Track B RV Bailment Agreement\nTerm: 60 / 90 / 180 Days or Winter-Season (Max Return: May 24, 2027 — Pre-Memorial Day Prep)\n- Disaster Insurance Rider & Return Guarantee (equal or better condition)\n- Foundation washes exterior & cleans/sanitizes interior prior to return\n- Pre/Post 18-Point Inspection & Baseline Photos\n- Optional Mutual Extension or Track A Donation Conversion`
+      },
+      {
+        id: 'draft_occupancy',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Temporary Survivor Emergency Occupancy License & Care Agreement',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/05_SURVIVOR_OCCUPANCY_LICENSE_DRAFT.md',
+        desc: 'Revocable emergency license (NOT Ch. 83 lease), property owner consent, rapid-dissolve TP rule, key release.',
+        content: `# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Temporary Survivor Emergency Occupancy License\n- Revocable humanitarian license (NOT a FL Ch. 83 residential lease), $0.00 rent\n- Host Property Owner Consent (30A/50A, potable water, sewer/pump-out; no unlicensed breaker drops/sewer taps)\n- Rapid-dissolve RV toilet paper ONLY, black-tank valve discipline, zero modifications\n- Pre-occupancy inspection & Key Release`
+      },
+      {
+        id: 'draft_cleanout_waiver',
+        category: 'Draft',
+        status: 'DRAFT — NEEDS COUNSEL REVIEW',
+        title: 'Homeowner Cleanout & Volunteer Right-of-Entry Waiver',
+        path: 'operations/02_POLICIES_AND_LEGAL/HOMEOWNER_CLEANOUT_AND_VOLUNTEER_WAIVER_DRAFT.md',
+        desc: 'Authorizes flood muck-out & portable LGR/spot cooler setup with DBPR boundary & mandatory PPE.',
+        content: `# [DRAFT — NEEDS FLORIDA COUNSEL REVIEW] Homeowner Cleanout & Volunteer Waiver\n- Scope: Muck-out, debris removal, portable LGR dehumidifiers / spot coolers / generators\n- Strict DBPR Exclusion: No unlicensed breaker panels, central HVAC, or plumbing/sewer taps\n- Mandatory PPE: N95s, goggles, waterproof & leather gloves`
+      },
+      {
+        id: 'draft_driver',
+        category: 'Draft',
+        status: 'DRAFT — HOLD UNTIL GO-LIVE',
+        title: 'Volunteer Tow Driver Onboarding & IRS Accountable Plan Dispatch',
+        path: 'operations/01_RV_INTAKE_ORDER_PACKET/06_VOLUNTEER_TOW_DRIVER_ONBOARDING_AND_DISPATCH_DRAFT.md',
+        desc: 'GVWR/brake controller checks, $166/night Brevard GSA cap, itemized fuel/toll/odometer logs.',
+        content: `# [DRAFT — HOLD UNTIL MONDAY GO-LIVE] Volunteer Tow Driver Onboarding & Dispatch\n- Tow-vehicle GVWR, hitch class & in-cab brake controller verification\n- IRS Accountable Plan (Pub 463 & 3833): itemized fuel, tolls, odometer logs, $166/night Brevard GSA cap`
+      },
+      {
+        id: 'draft_winter_hack',
+        category: 'Draft',
+        status: 'DRAFT — HOLD UNTIL GO-LIVE',
+        title: 'Squad 04: "Ultimate Winter Storage Hack" Campaign',
+        path: 'operations/99_DRAFTS_SAMPLES_MOCKUPS/DRAFT_SQUAD_04_WINTER_STORAGE_HACK_CAMPAIGN.md',
+        desc: '30s Reel/TikTok, Facebook/Nextdoor, and YouTube scripts ($600-$1,200 savings, May 24 return).',
+        content: `# [DRAFT — HOLD UNTIL MONDAY GO-LIVE] Squad 04 Winter Storage Hack\nHook: Save $600–$1,200 on winter storage + May 24th Pre-Memorial Day return.\nFormats: 30s Reel/TikTok/Short, Facebook/Nextdoor Northern RV post, YouTube B-Roll Voiceover.`
+      }
+    ];
+
+    let activeFilesCat = 'All';
+    let selectedOpsFileId = 'pkt_rv_order';
+
+    function renderFilesList() {
+      const items = OPS_FILES.filter(f => activeFilesCat === 'All' || f.category === activeFilesCat);
+      document.getElementById('filesCountBadge').textContent = `${items.length} item(s)`;
+      const list = document.getElementById('filesList');
+      list.innerHTML = items.map(f => `
+        <button type="button" onclick="selectOpsFile('${f.id}')" class="w-full text-left px-4 py-3 hover:bg-[var(--content)] transition ${f.id === selectedOpsFileId ? 'bg-[var(--content)] border-l-4 border-[var(--primary)]' : ''}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-xs">${esc(f.title)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded font-semibold shrink-0 ${f.status === 'ACTIVE' ? 'bg-[var(--success)] text-white' : f.status === 'PACKET' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--warning)] text-black'}">${esc(f.category)}</span>
+          </div>
+          <div class="text-[11px] font-mono text-[var(--muted-foreground)] truncate mt-0.5">${esc(f.path)}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${esc(f.desc)}</div>
+        </button>
+      `).join('');
+    }
+
+    window.selectOpsFile = function(id) {
+      selectedOpsFileId = id;
+      renderFilesList();
+      const f = OPS_FILES.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('fileViewerTitle').textContent = f.title;
+      document.getElementById('fileViewerPath').textContent = f.path;
+      const badge = document.getElementById('fileViewerBadge');
+      badge.textContent = f.status;
+      badge.className = `text-[11px] px-2 py-0.5 rounded font-semibold ${f.status === 'ACTIVE' ? 'bg-[var(--success)] text-white' : f.status === 'PACKET' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--warning)] text-black'}`;
+      badge.classList.remove('hidden');
+
+      const printBtn = document.getElementById('filePrintBtn');
+      const dlBtn = document.getElementById('fileDownloadBtn');
+      const body = document.getElementById('fileViewerBody');
+
+      if (f.category === 'Packet') {
+        printBtn.classList.remove('hidden');
+        dlBtn.classList.add('hidden');
+        const children = f.includedIds.map(cid => OPS_FILES.find(x => x.id === cid)).filter(Boolean);
+        body.innerHTML = `
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] mb-4">
+            <div class="font-semibold mb-1">Included Forms &amp; Steps in This Packet (${children.length})</div>
+            <div class="text-[var(--muted-foreground)]">${esc(f.desc)}</div>
+          </div>
+          <div class="space-y-2">
+            ${children.map((c, idx) => `
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-semibold">${idx + 1}. ${esc(c.title)}</div>
+                  <div class="text-[11px] font-mono text-[var(--muted-foreground)] truncate">${esc(c.path)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] px-2 py-0.5 rounded font-semibold ${c.status === 'ACTIVE' ? 'bg-[var(--success)] text-white' : 'bg-[var(--warning)] text-black'}">${esc(c.status)}</span>
+                  <button type="button" onclick="selectOpsFile('${c.id}')" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Form</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${f.id === 'pkt_rv_order' ? `<div class="mt-4 flex justify-end"><button type="button" onclick="document.getElementById('navQa').click()" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Fill Out Interactive 18-Point RV QA Form →</button></div>` : ''}
+        `;
+      } else {
+        printBtn.classList.remove('hidden');
+        dlBtn.classList.remove('hidden');
+        dlBtn.onclick = () => {
+          const txt = document.getElementById('fileViewerTextarea').value;
+          const blob = new Blob([txt], { type: 'text/markdown' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = f.path.split('/').pop() || 'document.md';
+          a.click();
+        };
+        body.innerHTML = `
+          <textarea id="fileViewerTextarea" rows="18" class="w-full font-mono text-xs leading-relaxed p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${esc(f.content)}</textarea>
+          ${f.id === 'form_18pt_qa' ? `<div class="mt-3 flex justify-end"><button type="button" onclick="document.getElementById('navQa').click()" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Open Interactive 18-Point RV QA Tab →</button></div>` : ''}
+        `;
+      }
+    };
+
+    document.querySelectorAll('.files-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilesCat = btn.dataset.cat;
+        document.querySelectorAll('.files-cat-btn').forEach(b => {
+          b.className = 'files-cat-btn px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] font-semibold';
+        });
+        btn.className = 'files-cat-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
+        renderFilesList();
+      });
+    });
+
+    // Init
+    updateStats();
+    renderQueue();
+    renderPacks();
+    selectPack('squad_02_b2b_outreach_pack.md');
+    renderSuggestions();
+    renderQaChecklist();
+    renderQaHistory();
+    renderFilesList();
+    selectOpsFile('pkt_rv_order');
+  </script>
+</body>
+</html>

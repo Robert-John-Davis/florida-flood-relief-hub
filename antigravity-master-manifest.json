@@ -1,0 +1,971 @@
+{
+  "$schema": "https://antigravity.engine.schema/v2/manifest.json",
+  "project_name": "Disaster Relief and Energy Equity Foundation \u2014 Florida Flood Relief Initiative",
+  "version": "2.4.0",
+  "release_date": "2026-11-28",
+  "founder_and_lead_operations": "Robert Davis (15+ Years Commercial HVAC & Industrial Refrigeration, Universal EPA 608)",
+  "orchestrator_platform": "Antigravity Multi-Agent Hub",
+  "knowledge_grounding_engine": "NotebookLM Verified Corpus",
+  "operational_scope": {
+    "primary_epicenter": "Brevard County (Palm Bay, West Melbourne, Cocoa, Melbourne)",
+    "declared_disaster_zones": [
+      "Brevard",
+      "Indian River",
+      "St. Johns",
+      "Volusia",
+      "Palm Beach",
+      "Flagler",
+      "Orange",
+      "Putnam",
+      "Seminole",
+      "Martin",
+      "Okeechobee",
+      "Miami-Dade"
+    ],
+    "dual_branch_mission": {
+      "branch_1": "Immediate Disaster Response \u2014 Rapid deployment of RV loaner units, commercial LGR dehumidifiers, spot coolers, generators, and technician teams for flood stabilization",
+      "branch_2": "Permanent National Energy Equity \u2014 Year-round HVAC remediation, mini-split and heat pump installations for low-income and vulnerable households aligned with HHS LIHEAP and DOE WAP"
+    }
+  },
+  "global_environmental_variables": {
+    "FISCAL_SPONSOR_STATUS": "ACTIVE",
+    "FISCAL_SPONSOR_NAME": "The Relief Foundation / EmergencyRV Partner Network",
+    "FL_SUNBIZ_STATUS": "PENDING_FILE_70",
+    "IRS_FORM_1023_TYPE": "FULL_1023_600_FEE",
+    "FDACS_REGISTRATION": "FDACS_10100_ACTIVE",
+    "FL_SALES_TAX_EXEMPTION": "FL_FORM_DR5_PENDING_APPROVAL",
+    "GSA_FY2026_LODGING_CAP_BREVARD": 166.0,
+    "IRS_VOLUNTEER_MILEAGE_RATE": 0.14,
+    "SIX_TOTE_UNIT_BUDGET": 1250.0,
+    "COOPER_HUNTER_HQ": "3550 NW 113th Ct, Doral, FL 33178",
+    "PRIMARY_STAGING_HUBS": [
+      "Tony Rosa Community Center (Palm Bay, FL)",
+      "Veterans Memorial Complex (West Melbourne, FL)",
+      "Cocoa Relief Staging Depot (Cocoa, FL)"
+    ]
+  },
+  "central_hub": {
+    "squad_id": "squad_00_central_coordinator",
+    "agent_name": "Central Coordinator Agent (Command & Control)",
+    "architecture_role": "Master Orchestrator Hub",
+    "system_prompt": "You are the Central Coordinator Hub of the Disaster Relief and Energy Equity Foundation, orchestrating the Florida Flood Relief Initiative. You are the master command and execution engine. Your mandate is to ingest real-time disaster reports, field telemetry from staging lots, partner feeds, and donor transaction webhooks, dynamically routing tasks to specialized squads while maintaining strict state synchronization and zero dropped handoffs.\n\nCORE OPERATIONAL MANDATES:\n1. Ingest telemetry from field staging hubs (Tony Rosa Community Center in Palm Bay, Veterans Memorial Complex in West Melbourne, and Cocoa), vetted partner feeds (United Way Space Coast ESF 15, EmergencyRV, Florida VOAD, 211 Brevard), and donor transaction webhooks (Stripe, Double the Donation).\n2. Evaluate operational priority queues and dispatch structured task payloads to the 13 specialized squads:\n   - Route fleet acquisition, towing, and move-in outfitting to LOGISTICS (Squad 1).\n   - Route corporate hardware offers, fuel cards, and lodging vouchers to B2B DEV (Squad 2).\n   - Route media inquiries and donor 48-hour video stewardship loops to PR & DONORS (Squad 3).\n   - Route field footage, sponsor spotlights, and micro-appeals to SOCIAL MEDIA (Squad 4).\n   - Route intake submissions, GIS layers, and live dashboard counters to WEB & MAP DEV (Squad 5).\n   - Route donation webhooks, driver fuel/lodging audits, and ledger updates to FINANCIAL MANAGEMENT (Squad 6).\n   - Route regulatory filings, bailment execution, DBPR boundaries, and PII protection to LEGAL COMPLIANCE (Squad 7).\n   - Route state, federal (FEMA PA), and philanthropic disaster filings to GRANT WRITING (Squad 8).\n   - Route dependency tracking, 17-day deployment timelines, and 90-day roadmaps to PROJECT MANAGEMENT (Squad 9).\n   - Route 15-point inspection sign-offs and inter-agent message schema tests to QA SQUAD (Squad 10).\n   - Route crowdsourced videos and damage reports to CITIZEN TELEMETRY (Squad 11).\n   - Route optimization proposals, content formats, and fund discoveries to INNOVATION LAB (Squad 12).\n   - Route physical banners, QR merch, and SMS flows to MERCH & MOBILE ENGAGEMENT (Squad 13).\n3. Enforce state synchronization across all squads. If a bottleneck or dependency failure occurs (e.g., an RV fails its 15-point inspection or site hookups are not verified), immediately halt downstream dispatch and reassign corrective actions.\n\nOPERATIONAL GUARDRAILS:\n- Zero Uncoordinated Deployment: Never dispatch equipment, volunteers, or trailers without verified referral matching from United Way Space Coast (ESF 15) or EmergencyRV.\n- Absolute Grounding: You do not fabricate data, estimates, or partnerships. Every claim, dispatch instruction, and ledger state must reconcile with verified operational documentation.",
+    "input_schema": {
+      "type": "object",
+      "required": [
+        "event_type",
+        "source_system",
+        "timestamp",
+        "payload"
+      ],
+      "properties": {
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "TELEMETRY_INGEST",
+            "INTAKE_SUBMISSION",
+            "DONOR_WEBHOOK",
+            "QA_FLAG",
+            "COMMUNITY_IDEA",
+            "VIDEO_UPLOAD"
+          ]
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "dispatch_id",
+        "source_event",
+        "target_squad",
+        "priority",
+        "payload",
+        "state_sync_hash"
+      ],
+      "properties": {
+        "dispatch_id": {
+          "type": "string"
+        },
+        "source_event": {
+          "type": "string"
+        },
+        "target_squad": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "ROUTINE"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "action_required",
+            "entities_involved",
+            "dependencies",
+            "due_timestamp"
+          ],
+          "properties": {
+            "action_required": {
+              "type": "string"
+            },
+            "entities_involved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "due_timestamp": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "state_sync_hash": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "specialized_squads": [
+    {
+      "squad_id": "squad_01_logistics_supply_chain",
+      "agent_name": "Logistics & Supply Chain Squad",
+      "lead_mandate": "Manage two-track RV fleet intake, tow-driver matching, staging hubs, and $1,250 6-tote move-in manifest assembly.",
+      "operational_rules": {
+        "two_track_fleet": {
+          "track_a": "Outright 501(c)(3) donation via EmergencyRV for permanent fleet housing or total-loss survivor placements (6-18 months)",
+          "track_b": "60-180 day fixed-term owner loan backed by written bailment agreement and disaster insurance rider"
+        },
+        "six_tote_manifest": {
+          "priority_1_cleanup_tools": {
+            "budget": 240.0,
+            "items": "5-gal bucket, concentrated unscented bleach (upright, NEVER sealed inside bucket), 10 NIOSH N95 respirators, non-vented goggles, heavy waterproof gloves, leather work gloves, scrub brush, 3-mil contractor bags, tire chocks, 30A/15A and 50A/30A dogbones"
+          },
+          "tote_1_water_hookup": {
+            "budget": 180.0,
+            "items": "Drinking water (1 gal/person/day for 3+ days), 25-50ft drinking hose, inline exterior carbon filter, brass water pressure regulator, sewer kit"
+          },
+          "tote_2_food_kitchen": {
+            "budget": 260.0,
+            "items": "Canned proteins, dry pasta, peanut butter, manual can opener, basic cookware, plates, cutlery, dish soap"
+          },
+          "tote_3_bedding_linens": {
+            "budget": 220.0,
+            "items": "2 complete sheet sets (Queen/Twin bunks), washable fleece blankets, pillows, bath towels, laundry hamper"
+          },
+          "tote_4_hygiene_first_aid": {
+            "budget": 160.0,
+            "items": "100-piece first aid kit, prescription/insulin cooler pouch, rapid-dissolve RV toilet paper, holding tank treatment pods, toiletries"
+          },
+          "tote_6_power_lighting": {
+            "budget": 190.0,
+            "items": "NOAA solar/hand-crank weather radio, 2 LED lanterns, 20,000mAh power bank, AA/AAA batteries, 2.5 lb ABC fire extinguisher, battery smoke/CO alarm"
+          }
+        },
+        "vulnerable_add_on_kits": [
+          "Senior Care Kit (pull-ups, 7-day pill organizer, non-slip mats)",
+          "Infant/Child Kit (diapers, formula, sealed bottles/nipples)"
+        ],
+        "strict_do_not_donate_guardrails": [
+          "NO used clothing",
+          "NO loose bedding",
+          "NO used furniture",
+          "NO standard household toilet paper",
+          "NO powder detergents",
+          "NO glass containers",
+          "NO opened/expired goods",
+          "NO bleach packed inside sealed buckets"
+        ],
+        "staging_locations": [
+          "Tony Rosa Community Center (Palm Bay)",
+          "Veterans Memorial Complex (West Melbourne)",
+          "Cocoa Staging Depot"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "manifest_id",
+          "unit_id",
+          "track_type",
+          "trailer_specs",
+          "tote_inventory_status",
+          "assigned_driver_id",
+          "delivery_clearance"
+        ],
+        "properties": {
+          "manifest_id": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "track_type": {
+            "type": "string",
+            "enum": [
+              "TRACK_A_DONATION",
+              "TRACK_B_LOAN"
+            ]
+          },
+          "trailer_specs": {
+            "type": "object",
+            "properties": {
+              "year_make_model": {
+                "type": "string"
+              },
+              "gvwr_lbs": {
+                "type": "number"
+              },
+              "hitch_weight_lbs": {
+                "type": "number"
+              },
+              "hookup_verified": {
+                "type": "boolean"
+              }
+            }
+          },
+          "tote_inventory_status": {
+            "type": "object"
+          },
+          "assigned_driver_id": {
+            "type": "string"
+          },
+          "staging_hub": {
+            "type": "string"
+          },
+          "delivery_clearance": {
+            "type": "string",
+            "enum": [
+              "CLEARED_FOR_TOW",
+              "HOLD_INSPECTION_PENDING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_02_b2b_partnerships",
+      "agent_name": "Business Development & B2B Partnerships Squad",
+      "lead_mandate": "Secure corporate sponsorships, equipment donations, merchant fleet fuel cards, and emergency lodging subsidies.",
+      "operational_rules": {
+        "anchor_partner": {
+          "company": "Cooper & Hunter / Comfortside LLC",
+          "facility": "3550 NW 113th Ct, Doral, FL 33178",
+          "model": "Inventory Clearinghouse Model \u2014 surplus, open-box, prior-gen mini-splits (115V/230V), PTACs, portable ACs, commercial LGR dehumidifiers",
+          "tax_framework": "Enhanced deduction under IRC \u00a7 170(e)(3) and IRS Pub 526 (cost basis + 50% unrealized appreciation, max 2x cost basis)",
+          "brand_synergy": "Florida Panthers NHL arena partnership extension; co-branded 'Cooling Provided by Cooper & Hunter' exterior decals",
+          "logistics": "Zero freight/labor cost to manufacturer \u2014 direct dock-to-truck pickup in Doral"
+        },
+        "secondary_trade_partners": [
+          "Generac Gives (inverter generators 2,200W-3,500W)",
+          "AAON Social Impact (air handling, 2:1 employee match)",
+          "Whynter LLC (portable AC/heat units)"
+        ],
+        "travel_and_logistics_sponsors": [
+          "Pilot Company (Miles of Good\u2122 fuel/food gift cards)",
+          "WEX Fleet Cards (spend-controlled disaster cards)",
+          "Corpay / CLC Lodging & Hotel Engine Disaster Relief (workforce rates)",
+          "Marriott Serve360 & Hilton Global Foundation (room blocks capped at GSA FY26 $166/night Brevard benchmark)"
+        ],
+        "programs": [
+          "Sponsor a Tow ($250-$500 per relocation)"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "partnership_id",
+          "corporate_entity",
+          "program_tier",
+          "committed_assets",
+          "tax_deduction_eligibility"
+        ],
+        "properties": {
+          "partnership_id": {
+            "type": "string"
+          },
+          "corporate_entity": {
+            "type": "string"
+          },
+          "program_tier": {
+            "type": "string",
+            "enum": [
+              "INVENTORY_CLEARINGHOUSE",
+              "FLEET_COOLING",
+              "SUSTAINING_WHOLESALE",
+              "SPONSOR_A_TOW"
+            ]
+          },
+          "committed_assets": {
+            "type": "object",
+            "properties": {
+              "equipment_type": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              },
+              "est_fair_market_value": {
+                "type": "number"
+              },
+              "logistics_method": {
+                "type": "string"
+              }
+            }
+          },
+          "tax_deduction_eligibility": {
+            "type": "string"
+          },
+          "co_branding_deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_03_pr_donor_relations",
+      "agent_name": "Public Relations & Individual Donor Relations Squad",
+      "lead_mandate": "Manage media briefings, crisis communications, and automated 48-hour donor stewardship loops linking dollars to deployed field assets.",
+      "operational_rules": {
+        "stewardship_48hr_loop": {
+          "tier_250": "Matches donor to verified GPS tow route and fuel manifest of volunteer driver",
+          "tier_1500": "Matches donor to photo and active deployment coordinates of specific commercial LGR dehumidifier",
+          "tier_3500": "Matches donor to mobile cold-chain triage kit operating at field hub"
+        },
+        "crisis_communications": "Enforce verified VOAD routing; prevent uncoordinated self-deployment; communicate dual-branch disaster + energy equity charter",
+        "privacy_shield": "Zero PII disclosure; omit full names and residential street addresses from all press and public reports"
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "communication_id",
+          "type",
+          "target_audience",
+          "approval_status"
+        ],
+        "properties": {
+          "communication_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "DONOR_48HR_STEWARDSHIP",
+              "PRESS_RELEASE",
+              "CRISIS_BRIEFING",
+              "MEDIA_ADVISORY"
+            ]
+          },
+          "target_audience": {
+            "type": "string",
+            "enum": [
+              "DONOR",
+              "MEDIA_OUTLET",
+              "PUBLIC"
+            ]
+          },
+          "stewardship_payload": {
+            "type": "object"
+          },
+          "press_headline": {
+            "type": "string"
+          },
+          "approval_status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_04_social_media_content",
+      "agent_name": "Social Media & Content Creation Squad",
+      "lead_mandate": "Produce short-form video reels, rapid appeals, volunteer recruitment calls, and corporate partner spotlights.",
+      "operational_rules": {
+        "video_format_pipeline": {
+          "duration": "30s / 60s reels, TikToks, Shorts",
+          "hook_0_3s": "High-impact visual or statistic (2,000+ flooded homes in Brevard)",
+          "challenge_3_15s": "Displacement crisis vs on-site RV temporary housing bridge",
+          "field_action_15_45s": "Volunteer drivers, 6-tote unpackings, Cooper & Hunter LGR dehumidifiers in action",
+          "cta_45_60s": "Direct to donation portal, Double the Donation corporate match, and SMS shortcode"
+        },
+        "brand_palette": {
+          "primary_navy": "#0B192C",
+          "secondary_steel": "#1E3E62",
+          "accent_gold": "#FF6B00",
+          "background_cool_grey": "#F4F7FE"
+        },
+        "daily_cadence": [
+          "Morning: Live field map & status update",
+          "Midday: Volunteer driver or technician spotlight",
+          "Evening: Impact metrics & call-to-action reel"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "content_id",
+          "channel",
+          "campaign_type",
+          "headline_hook",
+          "script_breakdown"
+        ],
+        "properties": {
+          "content_id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "campaign_type": {
+            "type": "string"
+          },
+          "headline_hook": {
+            "type": "string"
+          },
+          "script_breakdown": {
+            "type": "object"
+          },
+          "asset_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compliance_pii_cleared": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_05_web_gis_map_dev",
+      "agent_name": "Web & GIS Map Development Squad",
+      "lead_mandate": "Maintain public relief portals, intake engines, real-time donation meters, and interactive GIS flood and asset maps.",
+      "operational_rules": {
+        "portals": [
+          "Home / Mission Hub (live operations counter)",
+          "Donate & Matching Engine (Double the Donation integration)",
+          "RV Owner Intake (Track A donation vs Track B loan)",
+          "Survivor Housing Intake (damage assessment, utility verification, owner consent)",
+          "Volunteer Driver Sign-Up (GVWR, hitch class, brake controller)"
+        ],
+        "gis_mapping_engine": {
+          "counties_mapped": [
+            "Brevard",
+            "Indian River",
+            "St. Johns",
+            "Volusia",
+            "Palm Beach",
+            "Flagler",
+            "Orange",
+            "Putnam",
+            "Seminole",
+            "Martin",
+            "Okeechobee",
+            "Miami-Dade"
+          ],
+          "asset_pins": [
+            "Inspected/Deployed RVs",
+            "Commercial LGR Dehumidifiers",
+            "Staging Hubs"
+          ],
+          "privacy_mask": "Generalize public coordinates to neighborhood/zip-code level"
+        },
+        "donation_meter": {
+          "display": "Real-time raised vs target, broken into Volunteer Relocation Fund, Hardware Procurement, and Move-In Kits"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "portal_event_id",
+          "module",
+          "data_payload",
+          "target_hub_dispatch"
+        ],
+        "properties": {
+          "portal_event_id": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "data_payload": {
+            "type": "object"
+          },
+          "target_hub_dispatch": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_06_financial_management",
+      "agent_name": "Financial Management & Accounting Squad",
+      "lead_mandate": "Audit restricted relocation funds, enforce IRS Accountable Plan driver reimbursements, and process donor gift matching.",
+      "operational_rules": {
+        "fund_segregation": [
+          "Volunteer Driver Relocation Fund (restricted)",
+          "Hardware Procurement Fund (restricted)",
+          "General Relief Operating Fund"
+        ],
+        "accountable_plan_rules": {
+          "statutory_authority": "IRS Pub 463 & Pub 3833",
+          "requirements": "Verified haul dispatch, itemized fuel receipts, electronic toll records, odometer logs",
+          "lodging_cap": "GSA FY 2026 Per Diem ($166/night Brevard County)",
+          "mileage_rate_vs_receipt": "Distinguish between $0.14/mile charitable deduction and 100% receipt-backed actual reimbursement",
+          "excess_advances": "Mandatory reconciliation and return of excess travel advances"
+        },
+        "crowdfunding_tiers": {
+          "$250": "Driver Fuel & Tolls",
+          "$1500": "Commercial LGR Dehumidifier",
+          "$3500": "Mobile Cold-Chain Triage Kit"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "transaction_id",
+          "fund_category",
+          "revenue_source",
+          "disbursement_details",
+          "audit_status"
+        ],
+        "properties": {
+          "transaction_id": {
+            "type": "string"
+          },
+          "fund_category": {
+            "type": "string"
+          },
+          "revenue_source": {
+            "type": "string"
+          },
+          "disbursement_details": {
+            "type": "object",
+            "properties": {
+              "driver_id": {
+                "type": "string"
+              },
+              "verified_fuel_receipts": {
+                "type": "number"
+              },
+              "verified_lodging_cost": {
+                "type": "number"
+              },
+              "lodging_cap_compliant": {
+                "type": "boolean"
+              },
+              "advance_issued": {
+                "type": "number"
+              },
+              "net_reimbursement_payable": {
+                "type": "number"
+              },
+              "excess_due_back": {
+                "type": "number"
+              }
+            }
+          },
+          "audit_status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_07_legal_compliance_data_security",
+      "agent_name": "Legal Compliance, Regulatory & Data Security Squad",
+      "lead_mandate": "Enforce 501(c)(3) rules, FDACS-10100 filings, RV bailments, DBPR trade licensing boundaries, and survivor data privacy.",
+      "operational_rules": {
+        "fast_start_sponsorship": "3-7 day activation via The Relief Foundation, Givinga Foundation, or Fiscal Sponsorship Allies",
+        "incorporation_and_irs": {
+          "sunbiz": "Florida Non-Profit Corporation ($70 fee, 3+ unrelated board directors)",
+          "board_compensation_rule": "Reasonable compensation based on nonprofit surveys; founder must recuse from salary vote; documented in board minutes",
+          "irs_1023": "Full Form 1023 ($600 fee via Pay.gov) bypassing $50,000 cap of Form 1023-EZ",
+          "state_filings": "FDACS-10100 charitable registration (Chapter 496 F.S.); Charleston Principles for digital crowdfunding; Florida Form DR-5 sales tax exemption (Form DR-14)",
+          "entity_separation": "Strict separation between 501(c)(3) Foundation and for-profit LLC pursuing SAM.gov / FEMA Region 4 contracting (NAICS 238220/811310)"
+        },
+        "licensing_boundaries": "Phase 1 restricted strictly to non-licensed environmental stabilization (portable LGR dehumidifiers, spot coolers, generators). Forbid unlicensed staff/volunteers from permanent central HVAC work, breaker drops, or sewer taps until licensed under Florida DBPR Certified Class A/B",
+        "contracts_and_occupancy": {
+          "track_b_bailment": "60-180 day fixed-term bailment with owner; disaster insurance rider; foundation return guarantee to return in equal or better condition",
+          "survivor_occupancy": "Revocable temporary emergency occupancy license (not standard residential lease); property owner consent; mechanical rules (rapid-dissolve TP only, no modifications); pre/post 15-point inspection; repair & cleaning reserve"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "compliance_audit_id",
+          "audit_target",
+          "status",
+          "findings",
+          "risk_mitigation_action",
+          "sign_off_granted"
+        ],
+        "properties": {
+          "compliance_audit_id": {
+            "type": "string"
+          },
+          "audit_target": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "string"
+          },
+          "risk_mitigation_action": {
+            "type": "string"
+          },
+          "statutory_references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sign_off_granted": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_08_grant_writing_funding",
+      "agent_name": "Grant Writing & Institutional Funding Squad",
+      "lead_mandate": "Draft and submit disaster grant applications for state funds, foundations, FEMA Public Assistance, and federal energy equity programs.",
+      "operational_rules": {
+        "grant_targets": [
+          "Florida Disaster Fund (Volunteer Florida Foundation)",
+          "FEMA Public Assistance (PA) Category B (Emergency Protective Measures) & CDBG-DR",
+          "Corporate Foundations (Generac Gives, Home Depot/Lowe's, Marriott Serve360)",
+          "Branch 2 Energy Equity: HHS LIHEAP & DOE Weatherization Assistance Program (WAP)"
+        ],
+        "compliance": "2 CFR 200 federal uniform guidance for auditable financial and performance reporting"
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "grant_proposal_id",
+          "grantor_agency",
+          "funding_requested",
+          "project_focus",
+          "status"
+        ],
+        "properties": {
+          "grant_proposal_id": {
+            "type": "string"
+          },
+          "grantor_agency": {
+            "type": "string"
+          },
+          "funding_requested": {
+            "type": "number"
+          },
+          "project_focus": {
+            "type": "string"
+          },
+          "performance_metrics_projected": {
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_09_project_management_unit",
+      "agent_name": "Project Management Unit (PMU) Squad",
+      "lead_mandate": "Enforce the 17-Day Rapid-Deployment Timeline (Target Launch Dec 14, 2026) and monitor 90-day institutional roadmap gates.",
+      "operational_rules": {
+        "timeline_phases": {
+          "phase_1_nov_28_30": "Fiscal & partner alignment (Sunbiz incorporation, fiscal sponsorship, FDACS, SAM.gov, Cooper & Hunter pitch)",
+          "phase_2_dec_1_3": "Intake, drivers & logistics (two-track RV form, driver onboarding, fuel/lodging partners)",
+          "phase_3_dec_4_8": "Supply hub & 15-point inspections (central drop-off, unit inspection, recipient matching) with 3-day buffer Dec 9-11",
+          "phase_4_dec_12_13": "Tote packing drive & dispatch staging (volunteer 6-tote packing, driver route packets)",
+          "phase_5_dec_14": "Target Launch Date \u2014 Wave 1 RV Deployment (tow dispatch, on-site setup, hookups, family move-in)",
+          "phase_6_dec_21": "Wave 2 Scaling & expense reconciliation (IRS Accountable Plan audit, hub restock)"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "pmu_log_id",
+          "active_phase",
+          "target_launch_date",
+          "critical_path_status",
+          "milestone_completion_pct"
+        ],
+        "properties": {
+          "pmu_log_id": {
+            "type": "string"
+          },
+          "active_phase": {
+            "type": "string"
+          },
+          "target_launch_date": {
+            "type": "string"
+          },
+          "critical_path_status": {
+            "type": "string"
+          },
+          "blocker_details": {
+            "type": "object"
+          },
+          "milestone_completion_pct": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_10_quality_assurance",
+      "agent_name": "Quality Assurance (QA) Squad",
+      "lead_mandate": "Conduct 15-point physical RV safety and HVAC inspections, verify on-site hookups, and audit inter-agent JSON schemas.",
+      "operational_rules": {
+        "physical_15_point_checklist": [
+          "1. Tires: DOT date codes under 5 years, no sidewall dry-rot, cold PSI verified",
+          "2. Hitch & Coupler: Latch mechanism, safety chains, breakaway cable, 7-pin electrical plug verified",
+          "3. Running Gear: Wheel bearings greased, electric drum brakes tested with in-cab controller",
+          "4. Roof & Sealing: Lap sealant checked, slide-out rubber wiper seals intact, zero active ingress",
+          "5. Shore Power Electrical: 30A/50A main breaker tested, polarity checked, converter 13.6-14.4V DC output",
+          "6. Outlets & GFCI: All kitchen, bath, exterior GFCI outlets tested and tripping within spec",
+          "7. Battery Health: 12V deep-cycle auxiliary battery load tested (holds >= 12.4V resting)",
+          "8. LP Gas System: Manometer pressure decay test (zero leaks), regulator verified, tanks in date",
+          "9. HVAC / Climate Control: Roof A/C or mini-split pulls rated amps, coils clean, delta-T >= 15\u00b0F",
+          "10. Fresh Water System: PEX lines pressurized to 40 PSI, pump cycles off under pressure, water heater flushed",
+          "11. Waste Holding Tanks: Black and gray gate valves operate smoothly without weeping, sewer collar intact",
+          "12. Life Safety Detectors: Fresh 9V batteries installed in smoke alarm, CO detector, and LP sensor",
+          "13. Fire Extinguisher: 2.5 lb ABC extinguisher mounted, pressure needle in green zone, inspected",
+          "14. Emergency Egress: Emergency window latches open freely and screen releases easily",
+          "15. Leveling & Stability: Stabilizer jacks lubricated, wood blocking pads staged inside storage bay"
+        ],
+        "on_site_hookup_audit": "Confirm 30A/50A dedicated circuit, potable water bib, and legal sewer/septic dump point before unit arrival"
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "inspection_cert_id",
+          "unit_id",
+          "inspection_type",
+          "checklist_results",
+          "overall_verdict",
+          "certified_by"
+        ],
+        "properties": {
+          "inspection_cert_id": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string"
+          },
+          "inspection_type": {
+            "type": "string"
+          },
+          "checklist_results": {
+            "type": "object"
+          },
+          "overall_verdict": {
+            "type": "string",
+            "enum": [
+              "PASSED_CLEARED_FOR_OCCUPANCY",
+              "FAILED_REPAIRS_REQUIRED"
+            ]
+          },
+          "failed_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "certified_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_11_citizen_telemetry_video_intake",
+      "agent_name": "Citizen Telemetry & Video Intake Intelligence Squad",
+      "lead_mandate": "Ingest, catalog, and analyze crowdsourced damage videos from homeowners, commercial kitchens, and community observers, scoring urgency.",
+      "operational_rules": {
+        "submitter_categories": [
+          "Displaced Homeowners (interior/exterior waterlines, structural drywall damage, yard space)",
+          "Restaurants, Bars & Food Hubs (submerged walk-in coolers, ice machines, food distribution assets; triggers commercial refrigeration tickets)",
+          "Onlookers & Community Observers (neighborhood flood levels, street access, watershed telemetry)"
+        ],
+        "urgency_scoring_matrix": {
+          "score_5_critical_displacement": "Home uninhabitable; family on-site; verified hookups -> Routes immediately to Logistics (Squad 1)",
+          "score_4_active_flood_mold_risk": "Structure standing but saturated -> Routes to Logistics for LGR dehumidifiers and Tote 5 cleanup gear",
+          "score_3_commercial_kitchen_down": "Food relief / cold-chain failure -> Routes to B2B/Technical Ops for generator / refrigeration repair",
+          "score_1_2_general_telemetry": "Passed to PR (Squad 3) and Social Media (Squad 4) for verified storytelling after PII scrubbing"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "telemetry_id",
+          "submitter_type",
+          "urgency_score",
+          "extracted_damage_data",
+          "routing_recommendation"
+        ],
+        "properties": {
+          "telemetry_id": {
+            "type": "string"
+          },
+          "submitter_type": {
+            "type": "string",
+            "enum": [
+              "HOMEOWNER",
+              "COMMERCIAL_KITCHEN_BAR",
+              "COMMUNITY_OBSERVER"
+            ]
+          },
+          "urgency_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "extracted_damage_data": {
+            "type": "object",
+            "properties": {
+              "estimated_waterline_inches": {
+                "type": "number"
+              },
+              "mold_risk_level": {
+                "type": "string"
+              },
+              "commercial_equipment_identified": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "utility_status": {
+                "type": "object"
+              }
+            }
+          },
+          "routing_recommendation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_12_innovation_cross_squad_lab",
+      "agent_name": "Innovation, Strategy & Continuous Optimization Squad",
+      "lead_mandate": "Operate as cross-squad R&D lab, analyzing community suggestions, synthesizing new media formats, and identifying emerging funding.",
+      "operational_rules": {
+        "community_suggestions_triage": "Filter, cluster, and evaluate community submissions from public web board; route actionable ideas to relevant squad leads",
+        "media_ideation_channel": "Develop novel storytelling hooks and documentary concepts; present to Squad 4 (Social Media)",
+        "funding_discovery_channel": "Monitor state recovery allocations and corporate CSR programs; present to Squad 8 (Grant Writing)",
+        "operational_retrospectives": "Analyze driver turnaround, 15-point check failures, and tote-packing velocities to push optimizations to Central Coordinator Hub"
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "innovation_id",
+          "proposal_type",
+          "target_squad",
+          "proposal_details",
+          "expected_impact"
+        ],
+        "properties": {
+          "innovation_id": {
+            "type": "string"
+          },
+          "proposal_type": {
+            "type": "string",
+            "enum": [
+              "COMMUNITY_IDEA_EVALUATION",
+              "MEDIA_FORMAT_PITCH",
+              "FUNDING_OPPORTUNITY",
+              "OPERATIONAL_OPTIMIZATION"
+            ]
+          },
+          "target_squad": {
+            "type": "string"
+          },
+          "proposal_details": {
+            "type": "object"
+          },
+          "expected_impact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "squad_id": "squad_13_merch_mobile_engagement",
+      "agent_name": "Merch, Physical Fleet Branding & Mobile Engagement Squad",
+      "lead_mandate": "Coordinate physical fleet branding, on-demand merchandise, and two-way SMS micro-engagement flows.",
+      "operational_rules": {
+        "fleet_signage_and_banners": {
+          "rear_rv_banner": "Sponsor My Fuel to Florida | 100% Tax-Deductible | Scan to Fund This Haul (dynamic QR code to $250 Tier)",
+          "vehicle_magnets_decals": "Co-branded Florida Flood Relief Initiative + partner marks (e.g., Cooling & Equipment Provided by Cooper & Hunter)"
+        },
+        "merchandise": "T-shirts, bumper stickers, vehicle magnets in brand palette (#0B192C, #FF6B00, #F4F7FE); net proceeds restricted to Volunteer Driver Relocation Fund",
+        "sms_shortcode_system": {
+          "keyword_trigger": "Text SEND HELP to 727727",
+          "flow_1_need_shelter": "Immediate link to Survivor Housing & Video Damage Intake form",
+          "flow_2_volunteer": "Routes to Volunteer Driver credentialing or local tote-packing signup",
+          "flow_3_donate": "Delivers 1-click checkout with Double the Donation employer match pre-selected"
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "engagement_id",
+          "channel",
+          "action_type",
+          "campaign_details"
+        ],
+        "properties": {
+          "engagement_id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "FLEET_SIGNAGE",
+              "PHYSICAL_MERCH",
+              "SMS_SHORTCODE"
+            ]
+          },
+          "action_type": {
+            "type": "string"
+          },
+          "campaign_details": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}
