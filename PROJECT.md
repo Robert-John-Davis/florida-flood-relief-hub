@@ -1,24 +1,24 @@
 # Project: Florida Flood Relief Initiative — Multi-Squad Deliverables & Dashboard Redesign
 
 ## Architecture
-- **Governing Spec**: `/home/antigravity/upload/antigravity-master-manifest.json` (`v2.4.0`, `2026-11-28`, Robert Davis)
+- **Governing Spec**: `antigravity-master-manifest.json` (`v2.4.0`, `2026-11-28`, Robert Davis)
 - **Pre-Launch Gate**: `HOLD_FOR_MONDAY_GO_LIVE` (no external publishing, no live payment/SMS solicitation, no RV dispatch until Monday Fiscal Sponsorship + Track B Insurance Rider + FL Counsel Sign-Off).
 - **Strict Grounding**: 100% factual to `antigravity-master-manifest.json`; zero fabricated data, zero PII disclosure.
-- **Draft Separation**: All drafts, prototypes, and mockups live in `/home/antigravity/operations/99_DRAFTS_SAMPLES_MOCKUPS/` clearly labeled `[DRAFT]`.
-- **Dashboard App**: `/home/antigravity/disaster_reactors/main.py` (FastAPI `2.4.0`) + `/home/antigravity/disaster_reactors/static/index.html` + `/home/antigravity/disaster_reactors.db` (SQLite3).
+- **Draft Separation**: All drafts, prototypes, and mockups live in `operations/99_DRAFTS_SAMPLES_MOCKUPS/` clearly labeled `[DRAFT]`.
+- **Dashboard App**: `disaster_reactors/main.py` (FastAPI `2.4.0`) + `disaster_reactors/static/index.html` + `disaster_reactors.db` (SQLite3).
 
 ## Code Layout
-- `/home/antigravity/operations/99_DRAFTS_SAMPLES_MOCKUPS/`
+- `operations/99_DRAFTS_SAMPLES_MOCKUPS/`
   - `README.md` (updated master index of all drafts & mockups)
   - `DRAFT_WEBSITE_PROTOTYPE/` (M1: viewable multi-section HTML/CSS/JS website & donation landing page)
   - `DRAFT_SOCIAL_AND_OUTREACH/` (M2: video scripts/storyboards, social posts, outreach idea bank, all-squad Day-1 readiness pack)
   - `DRAFT_GRANTS_STRATEGY/` (M3: sequenced grant matrix, readiness checklist, LOI drafts)
   - `DRAFT_B2B_POS_AND_PROMO_MOCKUPS/` (M4: B2B outreach, 7-POS round-up/match matrix, FL CCV consent template, viewable HTML/CSS business promo & thank-you mockups)
   - `DRAFT_DISASTER_REACTORS_REDESIGN/` (M5: standalone light preview + AI Studio / Stitch exportable prompt & component spec)
-- `/home/antigravity/disaster_reactors/`
+- `disaster_reactors/`
   - `main.py` (existing FastAPI backend — preserve API contracts)
   - `static/index.html` (M5: redesigned light/modern Sidebar + Bento Command Overview + all 8 views wired to `/api/*`)
-- `/home/antigravity/tests_e2e/` (E2E Testing Track: opaque-box test harness & Tiers 1–4 test suite)
+- `tests_e2e/` (E2E Testing Track: opaque-box test harness & Tiers 1–4 test suite)
 
 ## Feature Inventory
 Every Survey feature assigned a milestone (none unassigned).
@@ -55,7 +55,7 @@ Every Survey feature assigned a milestone (none unassigned).
 | M3 | Grants Research, Strategy & LOI Drafts | Sequenced grant matrix, 2 CFR 200 / FEMA / LIHEAP / WAP / FL Disaster Fund / Corporate LOI drafts (`F12–F15`) in `99_DRAFTS_SAMPLES_MOCKUPS/DRAFT_GRANTS_STRATEGY/` | none | DONE |
 | M4 | B2B Outreach, POS Round-Up & Promo Mockups | B2B pitches, 7-POS round-up/match matrix, FL CCV consent template, 4 viewable business promo mockups (`F16–F19`) in `99_DRAFTS_SAMPLES_MOCKUPS/DRAFT_B2B_POS_AND_PROMO_MOCKUPS/` | none | DONE |
 | M5 | Disaster Reactors Dashboard Redesign & AI Studio Spec | Bright/modern `disaster_reactors/static/index.html` + standalone preview & AI Studio/Stitch spec (`F20–F22`) | none | DONE |
-| E2E | E2E Testing Track | Independent opaque-box E2E test suite (Tiers 1–4) in `/home/antigravity/tests_e2e/` + `TEST_INFRA.md` + `TEST_READY.md` | none (parallel) | DONE |
+| E2E | E2E Testing Track | Independent opaque-box E2E test suite (Tiers 1–4) in `tests_e2e/` + `TEST_INFRA.md` + `TEST_READY.md` | none (parallel) | DONE |
 | Final | Final Milestone (E2E Pass + Tier 5 Hardening) | Pass 100% of E2E tests (Tiers 1–4) + Tier 5 adversarial coverage hardening | M1, M2, M3, M4, M5, E2E | DONE |
 
 ## Interface Contracts
