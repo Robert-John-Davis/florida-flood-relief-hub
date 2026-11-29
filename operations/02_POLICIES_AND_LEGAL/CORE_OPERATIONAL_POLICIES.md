@@ -15,6 +15,6 @@
    - Driver reimbursements require verified dispatch, itemized fuel receipts, toll records, odometer logs, and GSA FY 2026 lodging cap (**$166/night** Brevard). Distinguish `$0.14/mile` charitable deduction from 100% receipt-backed reimbursement.
 7. **Inclusive Camper Intake, Baseline Photos & Two-Way Clean/Wash Policy (Squad 01 + Squad 10):**
    - **Life-Safety Over Cosmetics:** Usable campers with cosmetic dings or normal wear are accepted as long as life-safety, towing, electrical, LP, water, and weather-tightness checks pass.
-   - **Pre-Existing Damage & Baseline Photos:** All 4 exterior sides, roof, and interior must be photographed at intake, and pre-existing damage must be logged and signed off by the owner on `03_15_POINT_QA_INSPECTION_FORM.md`.
+   - **Pre-Existing Damage & Baseline Photos:** All 4 exterior sides, roof, and interior must be photographed at intake, and pre-existing damage must be logged and signed off by the owner on `03_18_POINT_QA_INSPECTION_FORM.md`.
    - **Pre-Deployment Deep Clean & Sanitization:** Every camper must be **thoroughly deep-cleaned, sanitized, and aired out** (kitchen, bath, fridge, mattresses/bunks, floors, and surfaces) before any flood-displaced family receives the keys.
    - **Return Wash & Interior Clean:** Foundation washes the exterior and cleans/sanitizes the interior of every loaned unit prior to returning it to the owner.

@@ -16,7 +16,7 @@
    - `DAY_1_STEP_BY_STEP_ACTION_PLAN.md` and `MONDAY_GO_LIVE_LAUNCH_SWITCH.md` (IRS Pub 3833 regional recovery footprint) list **13** counties, adding **Osceola** (5 Primary/Staging: Brevard, Volusia, Indian River, St. Johns, Palm Beach; 8 Regional Recovery: Flagler, Orange, Seminole, Putnam, Osceola, Martin, Okeechobee, Miami-Dade).
    - **Operational Rule:** Use the 12-county manifest list for strict schema/GIS validation, and include **Osceola** in IRS Pub 3833 sponsorship narratives as documented in Step 1 of `DAY_1_STEP_BY_STEP_ACTION_PLAN.md`.
 2. **15-Point vs. 18-Point QA Inspection Form:**
-   - `antigravity-master-manifest.json` (`squad_10_quality_assurance.operational_rules.physical_15_point_checklist`) and `01_RV_INTAKE_ORDER_PACKET/03_15_POINT_QA_INSPECTION_FORM.md` define the canonical **15-point** physical RV safety & HVAC inspection checklist.
+   - `antigravity-master-manifest.json` (`squad_10_quality_assurance.operational_rules.physical_15_point_checklist`) and `01_RV_INTAKE_ORDER_PACKET/03_18_POINT_QA_INSPECTION_FORM.md` define the canonical **15-point** physical RV safety & HVAC inspection checklist.
    - The `disaster_reactors` web dashboard UI labels its extended inspection tracker `18-Point RV QA` (wired to `/api/inspections`), and `DRAFT_SQUAD_04_WINTER_STORAGE_HACK_CAMPAIGN.md` uses the canonical **15-point** RV QA inspection checklist.
    - **Operational Rule:** Field release clearance requires passing all **15 canonical points** in `physical_15_point_checklist`.
 3. **Tote 5 / Tote 6 Numbering (`$1,250` Six-Tote Manifest):**
@@ -176,7 +176,7 @@
 
 ### (b) Day-1 Actions (Aligned to `DAY_1_STEP_BY_STEP_ACTION_PLAN.md` Step 3 & Launch Switch Step 4)
 1. **Step 3 (Staging Hub Hookup Readiness):** Prepare on-site 30A/50A power pedestal and water/sewer verification checklist for **Tony Rosa Community Center**, **Veterans Memorial Complex**, and **Cocoa Relief Staging Depot**.
-2. **Pre-Stage QA Forms & Schema Validation:** Verify `01_RV_INTAKE_ORDER_PACKET/03_15_POINT_QA_INSPECTION_FORM.md` is synced with `squad_10` JSON schema (`PASSED_CLEARED_FOR_OCCUPANCY` | `FAILED_REPAIRS_REQUIRED`) and audit all M1–M5 draft JSON payloads against `antigravity-master-manifest.json`.
+2. **Pre-Stage QA Forms & Schema Validation:** Verify `01_RV_INTAKE_ORDER_PACKET/03_18_POINT_QA_INSPECTION_FORM.md` is synced with `squad_10` JSON schema (`PASSED_CLEARED_FOR_OCCUPANCY` | `FAILED_REPAIRS_REQUIRED`) and audit all M1–M5 draft JSON payloads against `antigravity-master-manifest.json`.
 
 ### (c) `HOLD_FOR_MONDAY_GO_LIVE` Blockers / Gate 0 Dependencies
 - **Blocked until Gate 0:** Physical staging-hub inspections and RV release certifications (`PASSED_CLEARED_FOR_OCCUPANCY`) cannot release units for occupancy until Gate 0 + Staging Hub MOUs are active.
@@ -186,7 +186,7 @@
 - **Optional:** `failed_items` (array of strings).
 
 ### (e) Reconciliation Notes
-- **15-Point vs. 18-Point:** Canonical physical release is the **15-point** manifest checklist (`03_15_POINT_QA_INSPECTION_FORM.md`); the `disaster_reactors` dashboard `18-Point RV QA` view adds extended dashboard tracking fields without altering the 15-point pass/fail gate.
+- **15-Point vs. 18-Point:** Canonical physical release is the **15-point** manifest checklist (`03_18_POINT_QA_INSPECTION_FORM.md`); the `disaster_reactors` dashboard `18-Point RV QA` view adds extended dashboard tracking fields without altering the 15-point pass/fail gate.
 
 ---
 

@@ -21,7 +21,7 @@
 3. Tow unit to staging hub (Tony Rosa Community Center, Veterans Memorial Complex, or Cocoa Relief Staging Depot) or direct to verified host site.
 
 ## Step 4 — 17-Point QA Inspection, Deep Clean & 6-Tote Loading (Squad 10 + Squad 01)
-1. Complete **`03_15_POINT_QA_INSPECTION_FORM.md`** (all life-safety items and baseline photos must pass before key release).
+1. Complete **`03_18_POINT_QA_INSPECTION_FORM.md`** (all life-safety items and baseline photos must pass before key release).
 2. **Deep Clean & Sanitize:** Thoroughly clean and sanitize the entire interior (kitchen, bath, fridge, floors, surfaces) and wash the exterior so the unit is fresh and move-in ready for the flood-displaced family.
 3. Load **`04_SIX_TOTE_1250_PACKING_MANIFEST.md`** ($1,250 total move-in kit; keep unscented bleach upright and **never** sealed inside the 5-gal bucket).
 

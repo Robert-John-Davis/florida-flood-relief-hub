@@ -40,7 +40,7 @@ Every tow pairing must pass the following mechanical checks (aligned with `squad
 - [ ] **Tires (`squad_10` #1):** DOT date codes under 5 years, no sidewall dry-rot, cold PSI verified on all trailer tires.
 - [ ] **Hitch & Coupler (`squad_10` #2):** Coupler latch mechanism locked, safety chains crossed under tongue, breakaway cable attached to tow vehicle frame (not hitch chains), and **7-pin electrical plug** verified (running lights, brake lights, turn signals).
 - [ ] **Running Gear & Brake Controller (`squad_10` #3):** Wheel bearings greased; **electric drum brakes tested with the driver's in-cab brake controller** (verify gain adjustment and manual override actuation before leaving staging lot).
-- [ ] **15-Point QA Sign-Off (`squad_10`):** Full `03_15_POINT_QA_INSPECTION_FORM.md` status is `PASSED_CLEARED_FOR_OCCUPANCY`.
+- [ ] **15-Point QA Sign-Off (`squad_10`):** Full `03_18_POINT_QA_INSPECTION_FORM.md` status is `PASSED_CLEARED_FOR_OCCUPANCY`.
 - [ ] **6-Tote Kit & Bleach Safety (`squad_01`):** `$1,250` 6-tote move-in kit loaded and secured. **CRITICAL:** Concentrated unscented bleach must remain upright and **NEVER** be sealed inside the 5-gal bucket. Enforce Strict Do-Not-Donate guardrails (no used clothing, loose bedding, used furniture, standard household TP, powder detergents, glass containers, or opened/expired goods).
 
 ---

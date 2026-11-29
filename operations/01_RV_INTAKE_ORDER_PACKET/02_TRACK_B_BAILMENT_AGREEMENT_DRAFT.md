@@ -16,7 +16,7 @@
 1. **Fixed-Term Charitable Loan:** Bailor temporarily loans the Unit to Foundation solely for emergency disaster survivor housing across the Foundation's Central, East Central, and South Florida declaration zone (IRS Pub 3833).
 2. **Disaster Insurance Rider:** Foundation shall maintain a disaster insurance rider covering physical damage and liability during the bailment period.
 3. **Return Guarantee, Wash & Cleaning Commitment:** Foundation guarantees return of the Unit in **equal or better condition** (normal wear and tear excepted), backed by Foundation's dedicated **Repair & Cleaning Reserve**. Prior to returning any loaned Unit, Foundation shall **wash the exterior and thoroughly clean/sanitize the interior**.
-4. **Pre- & Post-Bailment 17-Point Inspection & Baseline Photos:** Both parties (or Squad 10 QA) shall document Unit condition, pre-existing cosmetic damage, and mandatory baseline photos (all 4 exterior sides, roof, and interior) via `03_15_POINT_QA_INSPECTION_FORM.md` at pickup and return.
+4. **Pre- & Post-Bailment 17-Point Inspection & Baseline Photos:** Both parties (or Squad 10 QA) shall document Unit condition, pre-existing cosmetic damage, and mandatory baseline photos (all 4 exterior sides, roof, and interior) via `03_18_POINT_QA_INSPECTION_FORM.md` at pickup and return.
 5. **Mutual Extension or Track A Conversion (Optional):** If the survivor's rebuild extends past May 24, 2027, Bailor and Foundation may mutually agree in writing to extend the return date OR convert the Unit to an outright **Track A 501(c)(3) Donation**.
 6. **Early Recall / Emergency Termination:** Bailor may recall the Unit with `____` days' written notice [CONFIRM NOTICE PERIOD WITH COUNSEL].
 
