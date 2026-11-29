@@ -9,10 +9,10 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import pytest
 from fastapi.testclient import TestClient
 
-WORKSPACE_ROOT = Path("/home/antigravity")
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 OPERATIONS_DIR = WORKSPACE_ROOT / "operations"
 DRAFTS_DIR = OPERATIONS_DIR / "99_DRAFTS_SAMPLES_MOCKUPS"
-MANIFEST_PATH = WORKSPACE_ROOT / "upload" / "antigravity-master-manifest.json"
+MANIFEST_PATH = WORKSPACE_ROOT / "antigravity-master-manifest.json"
 DASHBOARD_DIR = WORKSPACE_ROOT / "disaster_reactors"
 
 if str(WORKSPACE_ROOT) not in sys.path:
@@ -176,6 +176,13 @@ def isolated_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClie
 
     for pack_file in WORKSPACE_ROOT.glob("squad_*.md"):
         shutil.copy2(pack_file, tmp_path / pack_file.name)
+
+    playbooks_src = OPERATIONS_DIR / "03_SQUAD_PLAYBOOKS"
+    if playbooks_src.exists():
+        playbooks_dst = tmp_path / "operations" / "03_SQUAD_PLAYBOOKS"
+        playbooks_dst.mkdir(parents=True, exist_ok=True)
+        for pack_file in playbooks_src.glob("squad_*.md"):
+            shutil.copy2(pack_file, playbooks_dst / pack_file.name)
 
     monkeypatch.setattr(main_mod, "BASE_DIR", tmp_path)
     monkeypatch.setattr(main_mod, "DB_PATH", temp_db)

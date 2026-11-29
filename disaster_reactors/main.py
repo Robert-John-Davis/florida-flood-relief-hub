@@ -460,11 +460,18 @@ async def serve_media(filename: str):
     return FileResponse(path=str(file_path), media_type=media_type or "application/octet-stream")
 
 
+def _resolve_pack_path(pack_name: str) -> Path:
+    playbook_path = BASE_DIR / "operations" / "03_SQUAD_PLAYBOOKS" / pack_name
+    if playbook_path.exists():
+        return playbook_path
+    return BASE_DIR / pack_name
+
+
 @app.get("/api/packs")
 async def list_packs():
     packs = []
     for fname, meta in ALLOWED_PACKS.items():
-        fpath = BASE_DIR / fname
+        fpath = _resolve_pack_path(fname)
         exists = fpath.exists()
         stat = fpath.stat() if exists else None
         packs.append(
@@ -487,7 +494,7 @@ async def list_packs():
 async def get_pack(pack_name: str):
     if pack_name not in ALLOWED_PACKS:
         raise HTTPException(status_code=404, detail="Pack file not found or not editable")
-    fpath = BASE_DIR / pack_name
+    fpath = _resolve_pack_path(pack_name)
     if not fpath.exists():
         raise HTTPException(status_code=404, detail=f"{pack_name} does not exist on disk")
     stat = fpath.stat()
@@ -505,7 +512,7 @@ async def save_pack(pack_name: str, payload: PackUpdate):
         raise HTTPException(status_code=404, detail="Pack file not found or not editable")
     if not payload.content or not payload.content.strip():
         raise HTTPException(status_code=400, detail="Pack content must not be empty or whitespace-only")
-    fpath = BASE_DIR / pack_name
+    fpath = _resolve_pack_path(pack_name)
     fpath.write_text(payload.content, encoding="utf-8")
     stat = fpath.stat()
     return {

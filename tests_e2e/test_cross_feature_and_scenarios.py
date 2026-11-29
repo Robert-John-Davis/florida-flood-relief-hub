@@ -240,7 +240,8 @@ def test_tier4_scenario_c_squad_suggestions_and_isolated_pack_edit(
 
     # Isolated pack edit lifecycle
     pack_name = "squad_02_b2b_outreach_pack.md"
-    prod_content = (workspace_root / pack_name).read_text(encoding="utf-8")
+    prod_pack_path = workspace_root / "operations" / "03_SQUAD_PLAYBOOKS" / pack_name
+    prod_content = prod_pack_path.read_text(encoding="utf-8")
 
     r_get = isolated_client.get(f"/api/packs/{pack_name}")
     assert r_get.status_code == 200
@@ -252,4 +253,4 @@ def test_tier4_scenario_c_squad_suggestions_and_isolated_pack_edit(
     assert marker in r_get2.json()["content"]
 
     # Production file must remain 100% untouched
-    assert (workspace_root / pack_name).read_text(encoding="utf-8") == prod_content
+    assert prod_pack_path.read_text(encoding="utf-8") == prod_content
