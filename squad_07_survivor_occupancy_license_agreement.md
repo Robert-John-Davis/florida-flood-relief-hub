@@ -54,8 +54,8 @@ To prevent catastrophic tank clogs, mold, or electrical damage—especially for 
 
 ---
 
-## 5. Pre-Occupancy 15-Point QA Inspection & Key Handover (Squad 10)
-Before keys are released, Squad 10 (Quality Assurance) and Licensee must jointly verify the **15-Point RV Safety & HVAC Inspection**:
+## 5. Pre-Occupancy 18-Point QA Inspection & Key Handover (Squad 10)
+Before keys are released, Squad 10 (Quality Assurance) and Licensee must jointly verify the **18-Point RV Safety & HVAC Inspection**:
 - [ ] 1. Smoke detector tested & battery verified
 - [ ] 2. Carbon monoxide (CO) detector tested
 - [ ] 3. LP/Propane leak detector & tank shutoff verified
